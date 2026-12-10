@@ -1,0 +1,31 @@
+# training runs, checkpoints, exported models
+outputs/
+*.onnx
+*.safetensors
+*.pt
+
+# experiment trackers
+wandb/
+.trackio/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# editors / OS
+.vscode/
+.DS_Store
+
+# Claude context (kept local)
+CLAUDE.md
+CLAUDE.local.md
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
