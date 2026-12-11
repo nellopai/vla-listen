@@ -97,3 +97,9 @@ remote machine, 18.6 min. **88.4% (442/500), 95% CI [85.3, 90.9]**. Per-episode 
 Reported elsewhere for SmolVLA on LIBERO-Goal: 92% (SmolVLA paper, their own training), 77.6% (2611.38676),
 72.0% (GSR, 2608.02497). Ours is close to the paper and well above the other two, with this checkpoint and LeRobot
 0.7.0. Go: the baseline is high enough that instruction changes have room to hurt and fixes room to recover.
+
+## Laptop limit (2026-12-11)
+
+A laptop rerun of tasks 3 and 6 (100 episodes, 8 parallel envs with CPU rendering) made WSL crash twice. The laptop
+check is therefore the short runs above (2 episodes with 1 env: 2/2, peak GPU ~1.1 GB; 8 episodes with 8 envs: all rollouts finished, 8/8 by the progress bar, but the process was killed before writing its json). No more parallel rollouts on the laptop: rollouts run on the remote machine, the laptop only measures the
+latency of the text-side fixes.

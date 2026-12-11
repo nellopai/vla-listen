@@ -1,0 +1,61 @@
+# LIBERO-Goal: instructions written by a person (step 2).
+#
+# For each task write how YOU would ask a robot to do it, without looking at other tasks' wording:
+#   paraphrase: 3 English rephrasings, the way a person would say it (different verbs, word order,
+#               shorter/longer, "could you ...", referring to objects differently)
+#   de, it:     1 natural German and 1 natural Italian instruction (not a word-by-word translation)
+#
+# Rules: keep the meaning unambiguous in this scene (there are several "put the bowl ..." tasks), no typos on purpose.
+# The original instruction is given for reference; it is the training sentence.
+
+tasks:
+  0:
+    original: open the middle drawer of the cabinet
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  1:
+    original: put the bowl on the stove
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  2:
+    original: put the wine bottle on top of the cabinet
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  3:
+    original: open the top drawer and put the bowl inside
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  4:
+    original: put the bowl on top of the cabinet
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  5:
+    original: push the plate to the front of the stove
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  6:
+    original: put the cream cheese in the bowl
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  7:
+    original: turn on the stove
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  8:
+    original: put the bowl on the plate
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
+  9:
+    original: put the wine bottle on the rack
+    paraphrase: ["", "", ""]
+    de: ""
+    it: ""
