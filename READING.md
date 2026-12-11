@@ -19,5 +19,13 @@ In reading order; the step that needs each item in brackets.
    under paraphrases) and how they trained SmolVLA. [step 0, 2]
 6. Optional: **LangForce** ([arXiv:2601.15197](https://arxiv.org/abs/2601.15197)), Table 6 only: without language
    a VLA still solves LIBERO-Spatial/Object/Long but not Goal (9.8%). [step 0]
+7. **Sentence-BERT** (Reimers, Gurevych, "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks", EMNLP
+   2019, [arXiv:1908.10084](https://arxiv.org/abs/1908.10084)). Sections 3 (model, pooling) and 4 (STS results):
+   why the cosine similarity of mean-pooled embeddings measures meaning. [step 3]
+8. **Multilingual sentence embeddings** (Reimers, Gurevych, "Making Monolingual Sentence Embeddings Multilingual
+   using Knowledge Distillation", EMNLP 2020, [arXiv:2004.09813](https://arxiv.org/abs/2004.09813)). Section 2
+   only: the distillation idea (a translation is trained to land on the English sentence's vector). [step 3]
+9. **Paraphrase Consensus Is Not Self-Consistency** (Li et al., [arXiv:2610.19438](https://arxiv.org/abs/2610.19438)).
+   Appendix M only: the same nearest-instruction lookup, measured as retrieval accuracy without rollouts. [step 3]
 
 Summary of the search, with what is still unchecked: [notes/00-literature.md](notes/00-literature.md).
