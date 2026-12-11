@@ -1,61 +1,66 @@
-# LIBERO-Goal: instructions written by a person (step 2).
+# LIBERO-Goal: free-form instructions (step 2).
 #
-# For each task write how YOU would ask a robot to do it, without looking at other tasks' wording:
+# For each task:
 #   paraphrase: 3 English rephrasings, the way a person would say it (different verbs, word order,
 #               shorter/longer, "could you ...", referring to objects differently)
 #   de, it:     1 natural German and 1 natural Italian instruction (not a word-by-word translation)
 #
 # Rules: keep the meaning unambiguous in this scene (there are several "put the bowl ..." tasks), no typos on purpose.
 # The original instruction is given for reference; it is the training sentence.
+#
+# Sources (matters for the paper: the LLM rewriter must not be evaluated only on LLM-written text):
+#   it:         written by a native Italian speaker (the author)
+#   paraphrase: drafted by an LLM (Claude), reviewed by the author, who rewrote 7 of 30 (tasks 4-8)
+#   de:         drafted by an LLM (Claude), reviewed by the author
 
 tasks:
   0:
     original: open the middle drawer of the cabinet
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["pull open the cabinet's middle drawer", "could you open the drawer in the middle of the cabinet?", "open the second drawer of the cabinet"]
+    de: "öffne die mittlere Schublade des Schranks"
+    it: "apri il cassetto intermedio dell'armadio"
   1:
     original: put the bowl on the stove
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the bowl onto the stove", "move the bowl over to the stove", "can you set the bowl on the cooktop?"]
+    de: "stell die Schüssel auf den Herd"
+    it: "metti la scodella sul piano cottura"
   2:
     original: put the wine bottle on top of the cabinet
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the bottle of wine on the cabinet", "put the wine on top of the cabinet, please", "lift the wine bottle and set it on top of the cabinet"]
+    de: "stell die Weinflasche oben auf den Schrank"
+    it: "metti il vino al di sopra del mobile"
   3:
     original: open the top drawer and put the bowl inside
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["open the upper drawer and place the bowl in it", "put the bowl into the top drawer after opening it", "could you open the highest drawer and put the bowl in there?"]
+    de: "öffne die oberste Schublade und leg die Schüssel hinein"
+    it: "apri il cassetto più in alto e metti la scodella dentro"
   4:
     original: put the bowl on top of the cabinet
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the bowl on the cabinet", "please put the bowl on top of the cabinet", "move the bowl onto the top of the cabinet"]
+    de: "stell die Schüssel oben auf den Schrank"
+    it: "metti la scodella al di sopra del mobile"
   5:
     original: push the plate to the front of the stove
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["slide the plate in front of the stove", "move the plate forward so it is in front of the stove", "shove the plate in front of the stove"]
+    de: "schieb den Teller vor den Herd"
+    it: "metti il piatto di fronte al piano cottura"
   6:
     original: put the cream cheese in the bowl
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the cream cheese into the bowl", "add the cream cheese box in the bowl", "can you put the cream cheese inside the bowl?"]
+    de: "leg den Frischkäse in die Schüssel"
+    it: "metti il formaggio spalmabile nella scodella"
   7:
     original: turn on the stove
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["switch the stove on", "turn the stove on, please", "stove on please"]
+    de: "schalte den Herd ein"
+    it: "accendi il fuoco"
   8:
     original: put the bowl on the plate
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the bowl onto the plate", "bowl on the plate please", "move the bowl so it sits on the plate"]
+    de: "stell die Schüssel auf den Teller"
+    it: "metti la scodella sul piatto"
   9:
     original: put the wine bottle on the rack
-    paraphrase: ["", "", ""]
-    de: ""
-    it: ""
+    paraphrase: ["place the wine bottle in the wine rack", "put the bottle of wine onto the rack", "store the wine bottle on the rack"]
+    de: "stell die Weinflasche ins Weinregal"
+    it: "metti la bottiglia di vino sul mobile del vino"

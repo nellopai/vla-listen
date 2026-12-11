@@ -25,7 +25,7 @@ Latency of the text-side fixes is measured on the laptop.
 |---|---|---|
 | 0 | Literature: what is known about VLA robustness to instruction changes; find the open angle | done (`notes/00-literature.md`) |
 | 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
-| 2 | Instruction sets: paraphrases, other languages (German, Italian, ...), plus empty, wrong-task and filler words as a short reproduction | |
+| 2 | Instruction sets: paraphrases, other languages (German, Italian, ...), plus empty, wrong-task and filler words as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task 90% named task () |
 | 3 | Test-time fixes: nearest-instruction lookup and a small local LLM rewriter; success and added latency | |
 | 4 | Training fix: fine-tune on paraphrased (and translated) instructions, several seeds | |
 | 5 | Write-up | |
