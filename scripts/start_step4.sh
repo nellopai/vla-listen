@@ -14,7 +14,7 @@ log() { echo "$(date +%F' '%H:%M:%S) $*" | tee -a $LOG; }
 fail() { log "ABORT: $*"; exit 1; }
 trap 'fail "command failed (line $LINENO)"' ERR
 
-log "start; commit $(git rev-parse --short HEAD)"
+log "start; code at commit $(git rev-parse --short HEAD 2>/dev/null || cat .synced_commit 2>/dev/null || echo unknown)"
 rm -f outputs/logs/step4_STOP
 
 # 1. disk and GPUs
