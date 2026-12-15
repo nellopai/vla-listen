@@ -1,0 +1,103 @@
+{
+ "_about": "Training paraphrases for step 4 (LIBERO-Goal tasks only; the 30 other LIBERO tasks keep their sentence). Keys are the exact dataset task strings. Drafted by an LLM (Claude) that had seen the test sets, written to avoid them (checked with scripts/check_train_paraphrases.py); to be reviewed by the author. English only: German and Italian stay unseen in training.",
+ "open the middle drawer of the cabinet": [
+  "get the middle drawer of the cabinet open",
+  "pull the middle drawer of the cabinet open",
+  "please open the middle drawer",
+  "open the drawer in the middle",
+  "could you pull out the middle drawer of the cabinet?",
+  "slide the middle cabinet drawer open",
+  "middle drawer open, please",
+  "I need the middle drawer of the cabinet opened"
+ ],
+ "put the bowl on the stove": [
+  "set the bowl on the stove",
+  "put the bowl on top of the stove",
+  "please place the bowl on the stove",
+  "transfer the bowl to the stove",
+  "could you put the bowl on the burner?",
+  "pick up the bowl and put it on the stove",
+  "I want the bowl on the stove",
+  "can you set the bowl down on the stove?"
+ ],
+ "put the wine bottle on top of the cabinet": [
+  "rest the wine bottle on top of the cabinet",
+  "get the wine bottle onto the top of the cabinet",
+  "please put the wine bottle up on the cabinet",
+  "move the bottle of wine to the top of the cabinet",
+  "could you put the wine bottle on the cabinet?",
+  "wine bottle on top of the cabinet",
+  "pick up the wine bottle and put it on the cabinet",
+  "I'd like the wine bottle on top of the cabinet"
+ ],
+ "open the top drawer and put the bowl inside": [
+  "open the top drawer, then put the bowl in it",
+  "pull out the top drawer and place the bowl inside",
+  "please open the top drawer and put the bowl in",
+  "put the bowl inside the top drawer once it is open",
+  "could you open the top drawer and set the bowl inside?",
+  "top drawer open, bowl inside",
+  "open the uppermost drawer and put the bowl into it",
+  "first open the top drawer, then put the bowl inside it"
+ ],
+ "put the bowl on top of the cabinet": [
+  "set the bowl on top of the cabinet",
+  "place the bowl on the top of the cabinet",
+  "please put the bowl up on the cabinet",
+  "move the bowl to the top of the cabinet",
+  "could you put the bowl on the cabinet?",
+  "bowl on top of the cabinet",
+  "pick up the bowl and put it on top of the cabinet",
+  "I want the bowl on the cabinet"
+ ],
+ "push the plate to the front of the stove": [
+  "push the plate in front of the stove",
+  "slide the plate toward the front of the stove",
+  "please push the plate to the front of the stove",
+  "move the plate to the front of the stove",
+  "could you push the plate so it is in front of the stove?",
+  "plate to the front of the stove",
+  "nudge the plate over to the front of the stove",
+  "push the plate forward to the stove's front"
+ ],
+ "put the cream cheese in the bowl": [
+  "put the cream cheese into the bowl",
+  "drop the cream cheese in the bowl",
+  "please put the cream cheese in the bowl",
+  "move the cream cheese box into the bowl",
+  "could you put the cream cheese into the bowl?",
+  "cream cheese in the bowl",
+  "pick up the cream cheese and put it in the bowl",
+  "set the cream cheese inside the bowl"
+ ],
+ "turn on the stove": [
+  "switch on the burner",
+  "light the stove",
+  "please turn on the stove",
+  "start the stove",
+  "could you turn on the stove?",
+  "ignite the stove",
+  "turn the burner on",
+  "fire up the stove"
+ ],
+ "put the bowl on the plate": [
+  "set the bowl on the plate",
+  "put the bowl onto the plate",
+  "please put the bowl on the plate",
+  "move the bowl onto the plate",
+  "could you put the bowl on the plate?",
+  "stack the bowl on the plate",
+  "pick up the bowl and put it on the plate",
+  "I want the bowl on top of the plate"
+ ],
+ "put the wine bottle on the rack": [
+  "set the wine bottle on the rack",
+  "place the wine bottle on the rack",
+  "please put the wine bottle on the rack",
+  "move the wine bottle to the wine rack",
+  "could you put the wine bottle on the rack?",
+  "wine bottle onto the rack",
+  "pick up the wine bottle and put it on the rack",
+  "put the bottle on the wine rack"
+ ]
+}

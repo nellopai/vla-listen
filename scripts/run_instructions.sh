@@ -1,18 +1,20 @@
 #!/bin/bash
 # Evaluate lerobot/smolvla_libero on LIBERO-Goal under an instruction condition (see scripts/eval_instructions.py).
 # Same settings as scripts/run_baseline.sh (seed, batch 25, fixed initial states), so episodes pair with the baseline.
-# Usage: scripts/run_instructions.sh CONDITION [N_EPISODES] [GPU] [TASK_IDS] [INSTRUCTIONS_JSON]
+# Usage: [POLICY=path PREFIX=run_name] scripts/run_instructions.sh CONDITION [N_EPISODES] [GPU] [TASK_IDS] [INSTRUCTIONS_JSON]
+#   POLICY: checkpoint to evaluate (default: the official lerobot/smolvla_libero); PREFIX: prepended to the output tag
 set -euo pipefail
 COND=$1; N=${2:-50}; GPU=${3:-0}; TASKS=${4:-}; FILE=${5:-}
+POLICY=${POLICY:-lerobot/smolvla_libero}; PREFIX=${PREFIX:-}
 CONDA=${CONDA_SH:-~/miniconda3/etc/profile.d/conda.sh}
 source "$CONDA"; conda activate libero
 export MUJOCO_GL=egl CUDA_VISIBLE_DEVICES=$GPU MUJOCO_EGL_DEVICE_ID=$GPU
-TAG=goal_${COND}_n$N${TASKS:+_t$(echo $TASKS | tr -dc 0-9)}
+TAG=${PREFIX:+${PREFIX}_}goal_${COND}_n$N${TASKS:+_t$(echo $TASKS | tr -dc 0-9)}
 OUT=outputs/eval/$TAG
 mkdir -p outputs/logs; rm -rf $OUT
 export VLA_ALT_LOG=$PWD/outputs/logs/$TAG.named.jsonl; rm -f $VLA_ALT_LOG
 if [[ -n $FILE ]]; then SEL=(--instructions $FILE); else SEL=(--condition $COND); fi
-python scripts/eval_instructions.py "${SEL[@]}" --policy.path=lerobot/smolvla_libero \
+python scripts/eval_instructions.py "${SEL[@]}" --policy.path=$POLICY \
   --env.type=libero --env.task=libero_goal ${TASKS:+--env.task_ids=$TASKS} \
   --eval.n_episodes=$N --eval.batch_size=25 --eval.use_async_envs=true \
   --policy.device=cuda --seed=1000 \
