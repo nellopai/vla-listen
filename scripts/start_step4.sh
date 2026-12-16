@@ -21,13 +21,16 @@ rm -f outputs/logs/step4_STOP
 free_gb=$(df -BG --output=avail . | tail -1 | tr -dc 0-9)
 (( free_gb >= 40 )) || fail "only ${free_gb} GB free, need 40"
 log "disk: ${free_gb} GB free"
-for i in $(seq 1 24); do  # wait up to 2 h for both GPUs to be free (< 2 GB used)
-  busy=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | awk '$1 > 2000' | wc -l)
-  (( busy == 0 )) && break
-  (( i == 24 )) && fail "GPUs still busy after 2 h"
-  log "waiting: $busy GPU(s) busy"; sleep 300
+# The machine is shared: other processes may hold some GPU memory. Require NEED_GB free per GPU (one full
+# fine-tuning run at batch 32, estimated 20-25 GB, plus the evaluation afterwards), not an empty GPU.
+NEED_GB=${NEED_GB:-30}
+for i in $(seq 1 24); do  # wait up to 2 h
+  short=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | awk -v n=$((NEED_GB * 1024)) '$1 < n' | wc -l)
+  (( short == 0 )) && break
+  (( i == 24 )) && fail "$short GPU(s) still below ${NEED_GB} GB free after 2 h"
+  log "waiting: $short GPU(s) below ${NEED_GB} GB free"; sleep 300
 done
-log "GPUs free"
+log "GPUs ok: free memory $(nvidia-smi --query-gpu=memory.free --format=csv,noheader | tr '\n' ' ')"
 
 # 2. dataset
 source "$CONDA_SH"; conda activate libero
