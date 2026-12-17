@@ -1,6 +1,8 @@
 # Step 4: fine-tuning on paraphrased instructions (plan and runbook, 2026-12-15)
 
-Prepared on the laptop; nothing started on the remote machine yet. Planned start: 2026-12-15, 19:00.
+Prepared on the laptop on 2026-12-15. Run on the remote machine on 2026-12-16 19:00 to 2026-12-17 06:21 (the first
+automatic start on 2026-12-15 aborted before training because another user's process held memory on one GPU; the
+GPU check was relaxed to "30 GB free" and nothing else changed). Results at the end of this file.
 
 ## Question
 
@@ -81,3 +83,63 @@ Progress: `outputs/logs/step4_gpu{0,1}.txt`; training logs `outputs/logs/train_<
 - English-only training: keeps German and Italian as a transfer test. A third arm with translated training
   sentences would answer whether multilingual training is needed; not planned yet.
 - Only LIBERO-Goal tasks get paraphrases: the test is on LIBERO-Goal, and the other suites barely need language.
+
+## Results (2026-12-17)
+
+Run facts: smoke test 0.84 s/step and 28.3 GB peak memory at batch 32 (estimate was 0.8 s/step); training ~1.2 h
+and evaluation ~2.5 h per run; go/no-go passed at 20:43 (`ctrl_s1000` original 89.2% >= 80%). All 6 runs and 36
+evaluations finished. Analysis: `python scripts/collect_step4.py` -> `results/step4.csv`, `results/step4_runs.csv`.
+
+Success (%), 500 episodes per cell:
+
+| run | original | para1 | para2 | para3 | para mean | de | it |
+|---|---|---|---|---|---|---|---|
+| official checkpoint | 88.4 | 40.2 | 25.0 | 21.0 | 28.7 | 0.4 | 0.2 |
+| ctrl s1000 / s2000 / s3000 | 89.2 / 87.2 / 87.2 | 41.2 / 38.8 / 38.8 | 30.4 / 33.4 / 28.6 | 22.6 / 24.8 / 20.6 | 31.4 / 32.3 / 29.3 | 0.0 / 0.0 / 0.0 | 0.6 / 0.2 / 0.0 |
+| aug s1000 / s2000 / s3000 | 83.4 / 86.4 / 84.6 | 67.0 / 71.6 / 72.4 | 52.2 / 52.0 / 51.2 | 46.8 / 44.4 / 42.6 | 55.3 / 56.0 / 55.4 | 0.8 / 0.2 / 0.2 | 2.0 / 2.2 / 2.0 |
+
+Tests (hierarchical paired bootstrap, 10k replicates, p floor 1e-4; Holm over primary + secondary):
+
+| | comparison | instructions | difference | 95% CI | p | Holm |
+|---|---|---|---|---|---|---|
+| primary | aug - ctrl | para1-3 pooled | **+24.6** | [+21.8, +27.4] | 1e-4 | 4e-4 |
+| secondary | aug - ctrl | German | +0.4 | [+0.0, +1.0] | 0.23 | 0.23 |
+| secondary | aug - ctrl | Italian | +1.8 | [+0.7, +2.9] | 0.0016 | 0.0048 |
+| secondary | aug - ctrl | original | -3.1 | [-6.1, -0.1] | 0.044 | 0.087 |
+| descriptive | ctrl - official | original | -0.5 | [-3.3, +2.3] | 0.71 | |
+| descriptive | ctrl - official | para1-3 pooled | +2.3 | [+0.1, +4.4] | 0.041 | |
+| descriptive | aug - official | para1-3 pooled | +26.8 | [+24.3, +29.4] | 1e-4 | |
+
+What this says:
+
+- Training on 8 English paraphrases per task nearly doubles success on unseen English paraphrases (31% -> 56%),
+  consistent across seeds (spread under 1 point). It does not close the gap: 56% vs 85-88% on the training
+  sentences.
+- The control shows that 5000 more steps on the original sentences change almost nothing (-0.5 on original, +2.3
+  on paraphrases), so the gain comes from the paraphrases, not from more training.
+- Cost on the training sentences: about -3 points, not significant after Holm (raw p 0.044). Worth watching; a
+  replication with more seeds would settle it.
+- Other languages: no transfer. Italian rises from 0.3% to 2.1% (significant, but useless in practice), German
+  stays at ~0%. English paraphrases do not teach the model German or Italian; this is the case for a multilingual
+  lookup (step 3) or translated training sentences.
+
+Exploratory, after the results (`collect_step4.py`, last table; 30 test sentences, one per task and set). The
+author's hypothesis: the training paraphrases cover a limited part of the ways to say each task. Checked with word
+overlap (Jaccard on word sets, filler words removed) between each test sentence and the training sentences of its
+task:
+
+- Word overlap does not predict success (Spearman -0.09 with aug success over 30 sentences), and neither does the
+  number of words absent from training (11 sentences with no new word: aug 46%; 14 with one: 62%).
+- The clearest failures use only training words, in another form: "turn the stove on, please" 25% although
+  "please turn on the stove" was trained (same words, different order); "stove on please" 13%; "move the plate
+  forward so it is in front of the stove" 3% next to the trained "could you push the plate so it is in front of
+  the stove?"; "can you put the cream cheese inside the bowl?" 3%. "cooktop" (a word never trained) stays at 0%.
+- Some sentences get worse with augmentation: "bowl on the plate please" 91% -> 61%, "open the second drawer of
+  the cabinet" 93% -> 79%.
+- Reading: the limitation is not vocabulary coverage. The model generalises to forms close to the trained
+  strings, not to the same words rearranged, which fits the author's hypothesis in a sharper form: 8 phrasings per
+  task cover a narrow region of sentence structure. Per sentence each value comes from 150 episodes (3 seeds x
+  50), so single sentences carry ~8 points of noise; the pattern, not individual values, is the result.
+
+Open after step 4: more and more varied paraphrases (word order, short commands, questions), translated training
+sentences as a third arm, and the comparison with the test-time lookup of step 3 at equal cost.

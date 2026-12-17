@@ -32,9 +32,24 @@ what a training sentence says, even the wrong one, but one changed word can brea
 of the cabinet" drops that task from 98% to 22%. Details and per-task results: `notes/02-instructions.md`,
 per-episode data in `results/runs/`.
 
+**Fine-tuning on paraphrases** (step 4): the official checkpoint trained 5000 more steps with 8 English paraphrases
+per LIBERO-Goal task mixed in (`aug`) vs the same training with the original sentences only (`ctrl`), 3 seeds each.
+
+| instruction | ctrl | aug | aug - ctrl, 95% CI |
+|---|---|---|---|
+| English paraphrases (3 sets pooled, unseen) | 31.0% | 55.6% | **+24.6** [+21.8, +27.4] |
+| training instruction | 87.9% | 84.8% | -3.1 [-6.1, -0.1], n.s. after Holm |
+| German | 0.0% | 0.4% | +0.4 [+0.0, +1.0] |
+| Italian | 0.3% | 2.1% | +1.8 [+0.7, +2.9] |
+
+Hierarchical paired bootstrap over seeds and episodes; primary p < 1e-3 after Holm. Paraphrase training nearly
+doubles success on unseen paraphrases but leaves a large gap, and does not transfer to other languages. The
+remaining failures are not about unknown words: "turn the stove on, please" reaches 25% although "please turn on the
+stove" was trained. Details: `notes/04-paraphrase-training.md`.
+
 ## Setup
 
-**Model:** SmolVLA (`lerobot/smolvla_base`, 450M parameters), fine-tuned with [LeRobot](https://huggingface.co/docs/lerobot); step 2 uses the official LIBERO checkpoint `lerobot/smolvla_libero`.
+**Model:** SmolVLA (`lerobot/smolvla_base`, 450M parameters), fine-tuned with [LeRobot](https://huggingface.co/docs/lerobot); steps 2 and 4 start from the official LIBERO checkpoint `lerobot/smolvla_libero`.
 **Benchmark:** LIBERO-Goal (one scene, several tasks: only the instruction says which); PushT results from the first study as a single-task reference.
 **Hardware:** everything fits on an NVIDIA RTX 4060 Laptop GPU (8 GB; the policy needs ~1 GB), checked with short
 runs on the laptop. On the laptop under WSL the simulator renders on the CPU, which makes rollouts slow (~13 s per
@@ -49,7 +64,7 @@ Latency of the text-side fixes is measured on the laptop.
 | 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
 | 2 | Instruction sets: paraphrases, German, Italian, plus empty and wrong-task instructions as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task: named task done in 90% (`notes/02-instructions.md`) |
 | 3 | Test-time fixes: nearest-instruction lookup and a small local LLM rewriter; success and added latency | in progress: lookup retrieval accuracy |
-| 4 | Training fix: fine-tune on paraphrased (and translated) instructions, several seeds | |
+| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions open |
 | 5 | Write-up | |
 
 Evaluation follows the first study: fixed start positions, three training seeds for headline configurations,

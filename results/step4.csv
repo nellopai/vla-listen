@@ -1,0 +1,8 @@
+kind,comparison,instructions,a_pct,b_pct,diff_pct,ci95,p,p_holm
+primary,aug - ctrl,para1-3,55.6,31.0,24.6,"[+21.8, +27.4]",0.0001,0.0004
+secondary,aug - ctrl,de,0.4,0.0,0.4,"[+0.0, +1.0]",0.228,0.228
+secondary,aug - ctrl,it,2.1,0.3,1.8,"[+0.7, +2.9]",0.0016,0.0048
+secondary,aug - ctrl,original,84.8,87.9,-3.1,"[-6.1, -0.1]",0.0436,0.0872
+descriptive,ctrl - official,original,87.9,88.4,-0.5,"[-3.3, +2.3]",0.709,nan
+descriptive,ctrl - official,para1-3,31.0,28.7,2.3,"[+0.1, +4.4]",0.0406,nan
+descriptive,aug - official,para1-3,55.6,28.7,26.8,"[+24.3, +29.4]",0.0001,nan
