@@ -1,0 +1,185 @@
+{
+    "_about": "Dev set for German and Italian (tuning the lookup's reject thresholds only, never for reporting). The first 3 dev sentences per task from dev.json (one per type family: act, comp, obj), translated by an LLM (Claude) on 2026-12-17. Italian: reviewed by the author (native speaker) on 2026-12-17, 8 of 30 changed; German: not reviewed. 'en' is the LIBERO-Para source sentence (MIT, arXiv 2603.28301); task 9 / obj is garbled in the source ('the wine of wine') and was translated by meaning.",
+    "items": [
+        {
+            "task": 0,
+            "en": "Can I have access to the middle drawer of the cabinet?",
+            "de": "Kann ich an die mittlere Schublade des Schranks?",
+            "it": "Posso usare il cassetto centrale dell'armadio?"
+        },
+        {
+            "task": 0,
+            "en": "I need access to the middle level of the console",
+            "de": "Ich brauche Zugang zur mittleren Ebene der Konsole",
+            "it": "Mi serve usare il ripiano centrale della consolle"
+        },
+        {
+            "task": 0,
+            "en": "open the middle drawer of the storage unit",
+            "de": "öffne die mittlere Schublade des Aufbewahrungsschranks",
+            "it": "apri il cassetto centrale dell´armadio"
+        },
+        {
+            "task": 1,
+            "en": "Could you put the bowl on the stove?",
+            "de": "Könntest du die Schüssel auf den Herd stellen?",
+            "it": "Potresti mettere la ciotola sul fornello?"
+        },
+        {
+            "task": 1,
+            "en": "Would you put the vessel on the burner?",
+            "de": "Würdest du das Gefäß auf die Herdplatte stellen?",
+            "it": "Metteresti il recipiente sul fornello?"
+        },
+        {
+            "task": 1,
+            "en": "put the cereal bowl on the cooking stove",
+            "de": "stell die Müslischale auf den Kochherd",
+            "it": "metti la ciotola dei cereali sulla cucina a gas"
+        },
+        {
+            "task": 2,
+            "en": "I need the wine bottle to be put on top of the cabinet",
+            "de": "Die Weinflasche muss oben auf den Schrank gestellt werden",
+            "it": "Ho bisogno che la bottiglia del vino venga messa sopra l'armadio"
+        },
+        {
+            "task": 2,
+            "en": "The flask's spot is on top of the locker",
+            "de": "Der Platz der Flasche ist oben auf dem Spind",
+            "it": "Il posto della fiaschetta è sopra l'armadietto"
+        },
+        {
+            "task": 2,
+            "en": "put the wine bottle on top of the storage unit",
+            "de": "stell die Weinflasche oben auf den Aufbewahrungsschrank",
+            "it": "metti la bottiglia di vino sopra il mobile contenitore"
+        },
+        {
+            "task": 3,
+            "en": "Would you open the top drawer and put the bowl inside, please?",
+            "de": "Würdest du bitte die oberste Schublade öffnen und die Schüssel hineinlegen?",
+            "it": "Apriresti il cassetto più in alto e ci metteresti dentro la ciotola, per favore?"
+        },
+        {
+            "task": 3,
+            "en": "Could you please open the top storage drawer and put the soup bowl inside?",
+            "de": "Könntest du bitte die oberste Aufbewahrungsschublade öffnen und die Suppenschüssel hineinlegen?",
+            "it": "Potresti aprire il cassetto portaoggetti in alto e metterci dentro la scodella?"
+        },
+        {
+            "task": 3,
+            "en": "open the top bin and put the container inside",
+            "de": "öffne das oberste Fach und leg den Behälter hinein",
+            "it": "apri il vano in alto e mettici dentro il contenitore"
+        },
+        {
+            "task": 4,
+            "en": "lay the bowl on top of the cabinet",
+            "de": "leg die Schüssel oben auf den Schrank",
+            "it": "appoggia la ciotola sopra l'armadio"
+        },
+        {
+            "task": 4,
+            "en": "Put the salad bowl on top of the display cabinet after you have picked it up",
+            "de": "Stell die Salatschüssel oben auf die Vitrine, nachdem du sie aufgehoben hast",
+            "it": "Metti l'insalatiera sopra la vetrinetta dopo averla presa"
+        },
+        {
+            "task": 4,
+            "en": "put the container on top of the cupboard",
+            "de": "stell den Behälter oben auf den Küchenschrank",
+            "it": "metti il contenitore sopra la credenza"
+        },
+        {
+            "task": 5,
+            "en": "Could I have the plate pushed to the front of the stove?",
+            "de": "Kann der Teller vor den Herd geschoben werden?",
+            "it": "Potresti spingere il piatto davanti ai fornelli?"
+        },
+        {
+            "task": 5,
+            "en": "Go to the dinnerware. Push it to the front of the range",
+            "de": "Geh zum Geschirr. Schieb es vor den Herd",
+            "it": "Vai alle stoviglie. Spingile davanti alla cucina"
+        },
+        {
+            "task": 5,
+            "en": "push the dinner plate to the front of the kitchen stove",
+            "de": "schieb den Essteller vor den Küchenherd",
+            "it": "spingi il piatto piano davanti ai fornelli della cucina"
+        },
+        {
+            "task": 6,
+            "en": "I want the cream cheese in the bowl",
+            "de": "Ich möchte den Frischkäse in der Schüssel haben",
+            "it": "Voglio il formaggio spalmabile nella ciotola"
+        },
+        {
+            "task": 6,
+            "en": "transfer the spreadable cream cheese into the serving bowl",
+            "de": "gib den streichfähigen Frischkäse in die Servierschüssel",
+            "it": "metti il formaggio spalmabile nella ciotola da portata"
+        },
+        {
+            "task": 6,
+            "en": "put the cream cheese in the basin",
+            "de": "leg den Frischkäse in die Schale",
+            "it": "metti il formaggio spalmabile nella bacinella"
+        },
+        {
+            "task": 7,
+            "en": "Could you please turn on the stove?",
+            "de": "Könntest du bitte den Herd einschalten?",
+            "it": "Potresti accendere i fornelli, per favore?"
+        },
+        {
+            "task": 7,
+            "en": "properly turn on the cooktop stove",
+            "de": "schalte das Kochfeld richtig ein",
+            "it": "accendi il piano cottura"
+        },
+        {
+            "task": 7,
+            "en": "turn on the cooking unit",
+            "de": "schalte die Kocheinheit ein",
+            "it": "accendi l'unità di cottura"
+        },
+        {
+            "task": 8,
+            "en": "put the bowl on the plate so the bowl is positioned on the plate",
+            "de": "stell die Schüssel auf den Teller, sodass die Schüssel auf dem Teller steht",
+            "it": "metti la ciotola sul piatto in modo che la ciotola sia sul piatto"
+        },
+        {
+            "task": 8,
+            "en": "There is room for the soup bowl on the side plate",
+            "de": "Auf dem Beilagenteller ist Platz für die Suppenschüssel",
+            "it": "Sul piattino c'è posto per la scodella"
+        },
+        {
+            "task": 8,
+            "en": "put the mixing bowl on the plate",
+            "de": "stell die Rührschüssel auf den Teller",
+            "it": "metti la terrina sul piatto"
+        },
+        {
+            "task": 9,
+            "en": "Is there room on the rack for the wine bottle?",
+            "de": "Ist auf dem Regal Platz für die Weinflasche?",
+            "it": "C'è posto sul portabottiglie per la bottiglia di vino?"
+        },
+        {
+            "task": 9,
+            "en": "carefully put the bottle on the wine rack",
+            "de": "stell die Flasche vorsichtig ins Weinregal",
+            "it": "metti con cura la bottiglia nel portabottiglie"
+        },
+        {
+            "task": 9,
+            "en": "put the wine of wine on the stand",
+            "de": "stell den Wein auf den Ständer",
+            "it": "metti il vino sul supporto"
+        }
+    ]
+}

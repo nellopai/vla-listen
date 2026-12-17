@@ -117,3 +117,56 @@ Caveats: 10 sentences per language and 30 English paraphrases, so retrieval accu
 95% Wilson CI [31, 83]%); the English test paraphrases may be easier for a sentence-embedding model than for the
 policy (they keep the task's key nouns); the lookup can only ever return one of the known tasks, so it cannot
 handle a new task and will execute a wrong one on a confident mistake.
+
+## Step 3b: external paraphrases and a reject option (2026-12-17)
+
+Decisions (author): the robot should ask "please rephrase" rather than guess; both reject rules make sense
+(best similarity = "close to any known task at all?", gap to the second best = "ambiguous between two tasks?");
+dev data from public sources, not written by us.
+
+Data:
+- English: LIBERO-Para (Kim et al., arXiv 2603.28301, MIT license), 4092 paraphrases of the 10 LIBERO-Goal
+  instructions, typed by what changes (object reference, action expression, both). `scripts/extract_libero_para.py`
+  maps each file to its task by the BDDL goal (the eval index in the file names is not the task), drops 207
+  duplicates and 3 sentences equal to a training or test sentence, and splits 120 dev (12 per task, stratified over
+  obj / act / comp) and 3762 test. `data/instructions/libero_para/`. Some source sentences are odd or garbled
+  ("put the wine of wine on the stand", "Is there anything on top of the cabinet right now?"); kept as published.
+- German and Italian: no released LIBERO translation in either language was found (2606.11906 and 2606.15714 cover
+  other languages and release no data; ALLMAN's German LIBERO is not released). The first 3 dev sentences per task
+  (30) were translated by an LLM (Claude); Italian reviewed by the author (8 of 30 changed), German not reviewed
+  (`dev_translations.json`). The papers that translate LIBERO also use machine translation.
+
+Retrieval accuracy on the LIBERO-Para test split (3762 sentences, no reject):
+
+| model | candidates | all | object changed | action changed | both |
+|---|---|---|---|---|---|
+| English-only `all-MiniLM-L6-v2` | 10 Goal | 87.5% | 91.0% | 99.1% | 84.1% |
+| multilingual `paraphrase-multilingual-MiniLM-L12-v2` | 10 Goal | 84.0% | 87.2% | 98.4% | 79.9% |
+| English-only | all 40 | 82.1% | 88.8% | 98.6% | 77.1% |
+| multilingual | all 40 | 79.3% | 85.6% | 98.4% | 73.6% |
+
+So our 30/30 on para1-3 was optimistic: on a large, systematic set the lookup is right 79-88% of the time. Changed
+action wording is almost free (98-99%); a changed object name is what breaks it ("vessel", "receptacle", "hob"),
+worst when combined with a question or a hint (51-67%). The multilingual model costs 3-4 points on English.
+
+Reject option (`scripts/lookup_reject.py`, multilingual model): thresholds by grid search on dev only, maximising
+correct accepted - 5 x wrong accepted (a wrong action counts 5 rejections). Chosen: best similarity >= 0.72 and
+gap >= 0.04 (40 candidates) / >= 0.67 and >= 0.055 (10 candidates). Applied unchanged to the tests, 40 candidates:
+
+| set | n | accepted | wrong task | rejected | expected success, no reject | with reject |
+|---|---|---|---|---|---|---|
+| para1 / para2 / para3 | 10 each | 100 / 100 / 90% | 0% | 0 / 0 / 10% | 88.4% | 88.4 / 88.4 / 78.4% |
+| de | 10 | 20% | 0% | 80% | 40.4% | 15.0% |
+| it | 10 | 50% | 10% | 50% | 52.4% | 36.6% |
+| LIBERO-Para test | 3762 | 56.7% | 1.3% | 43.3% | 69.6% | 49.1% |
+
+(10 candidates: LIBERO-Para test 61.4% accepted, 1.0% wrong, success 73.7% -> 53.1%.)
+
+Reading: the reject option does what it should, wrong actions drop from ~21% to ~1% on LIBERO-Para, but it asks
+to rephrase in ~40% of cases, so success per first attempt falls. "Success with reject" counts a rejection as a
+failure; in use the person rephrases, so this is a lower bound and the cost is an extra turn, not a failed task.
+German is rejected most (80%): the multilingual similarities for German stay lower than for English. Thresholds
+from 180 dev sentences are coarse; the cost ratio 5 is a choice, not a measurement.
+
+Numbers above are after the author's review of the Italian dev sentences (before the review, 40 candidates:
+best >= 0.67, LIBERO-Para test 60.8% accepted, 2.1% wrong, success 52.0%).

@@ -1,0 +1,602 @@
+[
+ {
+  "task": 0,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Can I have access to the middle drawer of the cabinet?"
+ },
+ {
+  "task": 0,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+hint",
+  "text": "I need access to the middle level of the console"
+ },
+ {
+  "task": 0,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "open the middle drawer of the storage unit"
+ },
+ {
+  "task": 0,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Could I have access to the middle drawer of the cabinet?"
+ },
+ {
+  "task": 0,
+  "type": "comp_lexical+pragmatical_addition_deletion+embedded_imperative",
+  "text": "Can you open the middle file drawer of the storage cabinet?"
+ },
+ {
+  "task": 0,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "open the middle compartment of the cupboard"
+ },
+ {
+  "task": 0,
+  "type": "act_lexical_addition_deletion",
+  "text": "deliberately open the middle drawer of the cabinet"
+ },
+ {
+  "task": 0,
+  "type": "comp_lexical+pragmatical_addition_deletion+hint",
+  "text": "I need to get something from the middle file drawer of the filing cabinet"
+ },
+ {
+  "task": 0,
+  "type": "obj_lexical_addition_deletion",
+  "text": "open the middle storage drawer of the cabinet"
+ },
+ {
+  "task": 0,
+  "type": "act_pragmatical_hint",
+  "text": "The contents of the middle drawer of the cabinet are needed now"
+ },
+ {
+  "task": 0,
+  "type": "comp_lexical+pragmatical_addition_deletion+hint",
+  "text": "The middle storage drawer of the kitchen cabinet is still closed"
+ },
+ {
+  "task": 0,
+  "type": "obj_lexical_addition_deletion",
+  "text": "open the middle utility drawer of the cabinet"
+ },
+ {
+  "task": 1,
+  "type": "act_pragmatical_embedded_imperative",
+  "text": "Could you put the bowl on the stove?"
+ },
+ {
+  "task": 1,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+embedded_imperative",
+  "text": "Would you put the vessel on the burner?"
+ },
+ {
+  "task": 1,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the cereal bowl on the cooking stove"
+ },
+ {
+  "task": 1,
+  "type": "act_structural_coordination",
+  "text": "pick up the bowl and put it on the stove"
+ },
+ {
+  "task": 1,
+  "type": "comp_lexical+lexical_same_polarity_habitual+same_polarity_habitual",
+  "text": "deposit the pot on the range"
+ },
+ {
+  "task": 1,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the vessel on the stove"
+ },
+ {
+  "task": 1,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Can I have the bowl put on the stove?"
+ },
+ {
+  "task": 1,
+  "type": "comp_lexical+pragmatical_same_polarity_habitual+need_statement",
+  "text": "I require the vessel to be on the cooker"
+ },
+ {
+  "task": 1,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the bowl on the kitchen stove"
+ },
+ {
+  "task": 1,
+  "type": "act_lexical_same_polarity_contextual",
+  "text": "settle the bowl on the stove"
+ },
+ {
+  "task": 1,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+need_statement",
+  "text": "I require the pan to be on the hotplate"
+ },
+ {
+  "task": 1,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the bowl on the cooking stove"
+ },
+ {
+  "task": 2,
+  "type": "act_pragmatical_need_statement",
+  "text": "I need the wine bottle to be put on top of the cabinet"
+ },
+ {
+  "task": 2,
+  "type": "comp_lexical+pragmatical_same_polarity_habitual+hint",
+  "text": "The flask's spot is on top of the locker"
+ },
+ {
+  "task": 2,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the wine bottle on top of the storage unit"
+ },
+ {
+  "task": 2,
+  "type": "act_pragmatical_question_directive",
+  "text": "Can the top of the cabinet hold the wine bottle?"
+ },
+ {
+  "task": 2,
+  "type": "comp_lexical+pragmatical_same_polarity_habitual+need_statement",
+  "text": "I want the jug on top of the locker"
+ },
+ {
+  "task": 2,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the drink bottle on top of the cabinet"
+ },
+ {
+  "task": 2,
+  "type": "act_structural_subordination",
+  "text": "Put the wine bottle on top of the cabinet to put it in its designated place"
+ },
+ {
+  "task": 2,
+  "type": "comp_lexical+structural_addition_deletion+coordination",
+  "text": "Pick up the cooking wine bottle and put it on top of the cabinet"
+ },
+ {
+  "task": 2,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the flask on top of the cabinet"
+ },
+ {
+  "task": 2,
+  "type": "act_lexical_same_polarity_contextual",
+  "text": "set the wine bottle on top of the cabinet"
+ },
+ {
+  "task": 2,
+  "type": "comp_lexical+lexical_same_polarity_habitual+same_polarity_contextual",
+  "text": "settle the decanter on top of the locker"
+ },
+ {
+  "task": 2,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the beverage bottle on top of the storage unit"
+ },
+ {
+  "task": 3,
+  "type": "act_pragmatical_embedded_imperative",
+  "text": "Would you open the top drawer and put the bowl inside, please?"
+ },
+ {
+  "task": 3,
+  "type": "comp_lexical+pragmatical_addition_deletion+embedded_imperative",
+  "text": "Could you please open the top storage drawer and put the soup bowl inside?"
+ },
+ {
+  "task": 3,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "open the top bin and put the container inside"
+ },
+ {
+  "task": 3,
+  "type": "act_lexical_same_polarity_contextual",
+  "text": "open the top drawer and insert the bowl inside"
+ },
+ {
+  "task": 3,
+  "type": "comp_lexical+lexical_same_polarity_contextual+same_polarity_contextual",
+  "text": "access the top compartment and place the container inside"
+ },
+ {
+  "task": 3,
+  "type": "obj_lexical_addition_deletion",
+  "text": "open the top drawer and put the mixing bowl inside"
+ },
+ {
+  "task": 3,
+  "type": "act_structural_subordination",
+  "text": "Put the bowl inside once the top drawer is opened"
+ },
+ {
+  "task": 3,
+  "type": "comp_lexical+pragmatical_same_polarity_habitual+permission_directive",
+  "text": "Could I get the basin put inside the top receptacle?"
+ },
+ {
+  "task": 3,
+  "type": "obj_lexical_addition_deletion",
+  "text": "open the top cabinet drawer and put the soup bowl inside"
+ },
+ {
+  "task": 3,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Can I get the top drawer opened and the bowl put inside?"
+ },
+ {
+  "task": 3,
+  "type": "comp_lexical+lexical_same_polarity_contextual+same_polarity_habitual",
+  "text": "pull the top drawer and deposit the basin inside"
+ },
+ {
+  "task": 3,
+  "type": "obj_lexical_addition_deletion",
+  "text": "open the top storage drawer and put the mixing bowl inside"
+ },
+ {
+  "task": 4,
+  "type": "act_lexical_same_polarity_habitual",
+  "text": "lay the bowl on top of the cabinet"
+ },
+ {
+  "task": 4,
+  "type": "comp_lexical+structural_addition_deletion+subordination",
+  "text": "Put the salad bowl on top of the display cabinet after you have picked it up"
+ },
+ {
+  "task": 4,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the container on top of the cupboard"
+ },
+ {
+  "task": 4,
+  "type": "act_pragmatical_question_directive",
+  "text": "Is there anything on top of the cabinet right now?"
+ },
+ {
+  "task": 4,
+  "type": "comp_lexical+lexical_same_polarity_contextual+same_polarity_contextual",
+  "text": "situate the container on top of the storage unit"
+ },
+ {
+  "task": 4,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the mixing bowl on top of the pantry cabinet"
+ },
+ {
+  "task": 4,
+  "type": "act_structural_subordination",
+  "text": "After you get the bowl, put it on top of the cabinet"
+ },
+ {
+  "task": 4,
+  "type": "comp_lexical+lexical_same_polarity_contextual+addition_deletion",
+  "text": "Carefully put the container on top of the cupboard"
+ },
+ {
+  "task": 4,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the bowl on top of the food cabinet"
+ },
+ {
+  "task": 4,
+  "type": "act_lexical_addition_deletion",
+  "text": "Softly put the bowl on top of the cabinet"
+ },
+ {
+  "task": 4,
+  "type": "comp_lexical+structural_same_polarity_habitual+subordination",
+  "text": "After you pick up the basin, put it on top of the closet"
+ },
+ {
+  "task": 4,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the basin on top of the cupboard"
+ },
+ {
+  "task": 5,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Could I have the plate pushed to the front of the stove?"
+ },
+ {
+  "task": 5,
+  "type": "comp_lexical+structural_same_polarity_contextual+coordination",
+  "text": "Go to the dinnerware. Push it to the front of the range"
+ },
+ {
+  "task": 5,
+  "type": "obj_lexical_addition_deletion",
+  "text": "push the dinner plate to the front of the kitchen stove"
+ },
+ {
+  "task": 5,
+  "type": "act_pragmatical_embedded_imperative",
+  "text": "Could you please push the plate to the front of the stove?"
+ },
+ {
+  "task": 5,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+question_directive",
+  "text": "Is the dinnerware supposed to be at the front of the cooktop?"
+ },
+ {
+  "task": 5,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "push the platter to the front of the stovetop"
+ },
+ {
+  "task": 5,
+  "type": "act_pragmatical_question_directive",
+  "text": "Do we need that plate to be at the front of the stove?"
+ },
+ {
+  "task": 5,
+  "type": "comp_lexical+structural_same_polarity_contextual+subordination",
+  "text": "In order to get the dinnerware to the front of the range, push it"
+ },
+ {
+  "task": 5,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "push the plate to the front of the cooking surface"
+ },
+ {
+  "task": 5,
+  "type": "act_structural_subordination",
+  "text": "In order to get the plate to the front of the stove, push it"
+ },
+ {
+  "task": 5,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+question_directive",
+  "text": "Shouldn't the saucer be at the front of the range?"
+ },
+ {
+  "task": 5,
+  "type": "obj_lexical_addition_deletion",
+  "text": "push the serving plate to the front of the cooking stove"
+ },
+ {
+  "task": 6,
+  "type": "act_pragmatical_need_statement",
+  "text": "I want the cream cheese in the bowl"
+ },
+ {
+  "task": 6,
+  "type": "comp_lexical+lexical_addition_deletion+same_polarity_contextual",
+  "text": "transfer the spreadable cream cheese into the serving bowl"
+ },
+ {
+  "task": 6,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the cream cheese in the basin"
+ },
+ {
+  "task": 6,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Can I have the cream cheese put in the bowl?"
+ },
+ {
+  "task": 6,
+  "type": "comp_lexical+pragmatical_addition_deletion+question_directive",
+  "text": "Is the cream cheese supposed to go in the prep bowl?"
+ },
+ {
+  "task": 6,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the cheese in the mixing bowl"
+ },
+ {
+  "task": 6,
+  "type": "act_structural_coordination",
+  "text": "Get the cream cheese. Then, put it in the bowl"
+ },
+ {
+  "task": 6,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+permission_directive",
+  "text": "Could I get the dairy product put in the bowl?"
+ },
+ {
+  "task": 6,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the cream cheese in the vessel"
+ },
+ {
+  "task": 6,
+  "type": "act_structural_coordination",
+  "text": "First get the cream cheese, and then put it in the bowl"
+ },
+ {
+  "task": 6,
+  "type": "comp_lexical+lexical_same_polarity_habitual+same_polarity_contextual",
+  "text": "transfer the cheese spread into the vessel"
+ },
+ {
+  "task": 6,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the ingredient in the vessel"
+ },
+ {
+  "task": 7,
+  "type": "act_pragmatical_embedded_imperative",
+  "text": "Could you please turn on the stove?"
+ },
+ {
+  "task": 7,
+  "type": "comp_lexical+lexical_addition_deletion+addition_deletion",
+  "text": "properly turn on the cooktop stove"
+ },
+ {
+  "task": 7,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "turn on the cooking unit"
+ },
+ {
+  "task": 7,
+  "type": "act_lexical_addition_deletion",
+  "text": "slowly turn on the stove"
+ },
+ {
+  "task": 7,
+  "type": "comp_lexical+lexical_same_polarity_habitual+same_polarity_habitual",
+  "text": "engage the hotplate"
+ },
+ {
+  "task": 7,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "turn on the hot plate"
+ },
+ {
+  "task": 7,
+  "type": "act_structural_subordination",
+  "text": "turn on the stove so that it becomes hot"
+ },
+ {
+  "task": 7,
+  "type": "comp_lexical+lexical_same_polarity_habitual+same_polarity_contextual",
+  "text": "activate the cooker"
+ },
+ {
+  "task": 7,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "turn on the hob"
+ },
+ {
+  "task": 7,
+  "type": "act_structural_coordination",
+  "text": "Find the stove. After that, turn it on"
+ },
+ {
+  "task": 7,
+  "type": "comp_lexical+pragmatical_same_polarity_habitual+permission_directive",
+  "text": "Could I request that the range be turned on?"
+ },
+ {
+  "task": 7,
+  "type": "obj_lexical_addition_deletion",
+  "text": "turn on the portable stove"
+ },
+ {
+  "task": 8,
+  "type": "act_structural_subordination",
+  "text": "put the bowl on the plate so the bowl is positioned on the plate"
+ },
+ {
+  "task": 8,
+  "type": "comp_lexical+pragmatical_addition_deletion+hint",
+  "text": "There is room for the soup bowl on the side plate"
+ },
+ {
+  "task": 8,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the mixing bowl on the plate"
+ },
+ {
+  "task": 8,
+  "type": "act_pragmatical_hint",
+  "text": "The bowl is not on the plate yet"
+ },
+ {
+  "task": 8,
+  "type": "comp_lexical+lexical_same_polarity_contextual+same_polarity_habitual",
+  "text": "position the basin on the plate"
+ },
+ {
+  "task": 8,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the basin on the serving dish"
+ },
+ {
+  "task": 8,
+  "type": "act_lexical_addition_deletion",
+  "text": "gently put the bowl on the plate"
+ },
+ {
+  "task": 8,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+question_directive",
+  "text": "Is the plate waiting for the pot?"
+ },
+ {
+  "task": 8,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the cereal bowl on the plate"
+ },
+ {
+  "task": 8,
+  "type": "act_lexical_addition_deletion",
+  "text": "quickly put the bowl on the plate"
+ },
+ {
+  "task": 8,
+  "type": "comp_lexical+structural_same_polarity_contextual+coordination",
+  "text": "First, pick up the receptacle and then place it on the tray"
+ },
+ {
+  "task": 8,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the bowl on the side plate"
+ },
+ {
+  "task": 9,
+  "type": "act_pragmatical_question_directive",
+  "text": "Is there room on the rack for the wine bottle?"
+ },
+ {
+  "task": 9,
+  "type": "comp_lexical+lexical_addition_deletion+addition_deletion",
+  "text": "carefully put the bottle on the wine rack"
+ },
+ {
+  "task": 9,
+  "type": "obj_lexical_same_polarity_contextual",
+  "text": "put the wine of wine on the stand"
+ },
+ {
+  "task": 9,
+  "type": "act_structural_subordination",
+  "text": "When you have grasped the wine bottle, put it on the rack"
+ },
+ {
+  "task": 9,
+  "type": "comp_lexical+lexical_same_polarity_contextual+same_polarity_habitual",
+  "text": "store the container of wine on the stand"
+ },
+ {
+  "task": 9,
+  "type": "obj_lexical_same_polarity_habitual",
+  "text": "put the wine alcohol on the rack"
+ },
+ {
+  "task": 9,
+  "type": "act_pragmatical_permission_directive",
+  "text": "Would it be possible for me to have the wine bottle put on the rack?"
+ },
+ {
+  "task": 9,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+question_directive",
+  "text": "Is there room on the shelf for the bottle of wine?"
+ },
+ {
+  "task": 9,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the wine bottle on the bottle rack"
+ },
+ {
+  "task": 9,
+  "type": "act_pragmatical_question_directive",
+  "text": "Is the wine bottle supposed to be left out?"
+ },
+ {
+  "task": 9,
+  "type": "comp_lexical+pragmatical_same_polarity_contextual+question_directive",
+  "text": "Is there a place for the container of wine on the holder?"
+ },
+ {
+  "task": 9,
+  "type": "obj_lexical_addition_deletion",
+  "text": "put the bottle on the bottle rack"
+ }
+]
