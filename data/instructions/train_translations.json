@@ -1,0 +1,51 @@
+{
+ "_about": "Training pool for step 5C (translated training): 4 German + 4 Italian translations per LIBERO-Goal training sentence (keys = exact dataset task strings). Written by an LLM (Claude) on 2026-12-20 to differ in wording from the German and Italian test sets (sets/de.json, sets/it.json), which are the most literal translations; checked with scripts/train/check_train_paraphrases.py --pool. Italian: to be reviewed by the author; German: not reviewed.",
+ "open the middle drawer of the cabinet": [
+  "mach die mittlere Schublade am Schrank auf", "zieh die Schublade in der Mitte des Schranks auf",
+  "die mittlere Schrankschublade öffnen", "öffne bitte das mittlere Schubfach",
+  "apri il cassetto centrale del mobile", "apri il cassetto di mezzo dell'armadio",
+  "il cassetto in mezzo all'armadio, aprilo", "puoi aprire il cassetto centrale della credenza?"],
+ "put the bowl on the stove": [
+  "setz die Schale auf den Herd", "die Schüssel kommt auf den Herd",
+  "platziere die Schüssel auf dem Herd", "bitte die Schale auf die Herdplatte stellen",
+  "posa la ciotola sul fornello", "metti la ciotola sui fornelli",
+  "la scodella va sul fornello", "appoggia la ciotola sulla cucina"],
+ "put the wine bottle on top of the cabinet": [
+  "die Weinflasche gehört oben auf den Schrank", "setz die Flasche Wein auf den Schrank",
+  "platziere die Weinflasche auf dem Schrank", "stell die Flasche mit dem Wein obendrauf",
+  "metti la bottiglia di vino sopra l'armadio", "posa la bottiglia del vino in cima al mobile",
+  "la bottiglia di vino va sopra l'armadio", "appoggia il vino sopra la credenza"],
+ "open the top drawer and put the bowl inside": [
+  "mach die obere Schublade auf und stell die Schale hinein", "zieh die oberste Schublade auf und tu die Schüssel rein",
+  "die Schüssel in die oberste Schublade legen, nachdem du sie geöffnet hast", "öffne das oberste Schubfach und setz die Schale hinein",
+  "apri il primo cassetto in alto e mettici la ciotola", "apri il cassetto superiore e metti dentro la ciotola",
+  "metti la ciotola nel cassetto in alto dopo averlo aperto", "apri il cassetto di sopra e posa dentro la scodella"],
+ "put the bowl on top of the cabinet": [
+  "die Schale kommt oben auf den Schrank", "setz die Schüssel auf den Schrank",
+  "platziere die Schale obendrauf auf dem Schrank", "bitte die Schüssel auf den Schrank stellen",
+  "metti la ciotola sopra l'armadio", "posa la scodella in cima all'armadio",
+  "la ciotola va sopra il mobile", "appoggia la ciotola sulla credenza"],
+ "push the plate to the front of the stove": [
+  "schiebe den Teller nach vorne zum Herd", "drück den Teller vor den Herd",
+  "der Teller soll vor den Herd geschoben werden", "bring den Teller nach vorn vor den Herd",
+  "spingi il piatto davanti ai fornelli", "sposta il piatto verso la parte anteriore della cucina",
+  "fai scivolare il piatto davanti al fornello", "il piatto va spinto davanti alla cucina"],
+ "put the cream cheese in the bowl": [
+  "tu den Frischkäse in die Schale", "der Frischkäse kommt in die Schüssel",
+  "gib den Frischkäse in die Schüssel", "platziere den Frischkäse in der Schale",
+  "metti il formaggio cremoso nella ciotola", "il formaggio spalmabile va nella ciotola",
+  "posa il formaggio nella ciotola", "metti la crema di formaggio dentro la ciotola"],
+ "turn on the stove": [
+  "mach den Herd an", "den Herd einschalten", "schalt bitte den Herd an", "stell den Herd an",
+  "accendi i fornelli", "accendi il fornello", "accendi la cucina", "puoi accendere il piano cottura?"],
+ "put the bowl on the plate": [
+  "setz die Schale auf den Teller", "die Schüssel kommt auf den Teller",
+  "leg die Schüssel auf den Teller", "platziere die Schale auf dem Teller",
+  "metti la ciotola sul piatto", "posa la ciotola sopra il piatto",
+  "la scodella va sul piatto", "appoggia la ciotola sul piatto"],
+ "put the wine bottle on the rack": [
+  "leg die Weinflasche ins Regal", "die Weinflasche kommt in das Weinregal",
+  "setz die Flasche Wein auf das Gestell", "platziere die Weinflasche im Flaschenregal",
+  "metti la bottiglia di vino nel portabottiglie", "posa la bottiglia sulla rastrelliera",
+  "la bottiglia di vino va nel portavini", "appoggia il vino sul portabottiglie"]
+}

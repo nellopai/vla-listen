@@ -3,7 +3,11 @@
 # Usage (one tmux session per GPU, from the repo root):
 #   GPU=0 scripts/train/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000
 #   GPU=1 scripts/train/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000
-# Run names: aug_s<seed> (paraphrases, P_ORIG=0.5) or ctrl_s<seed> (control, P_ORIG=1.0).
+# Run names: aug_s<seed> (paraphrases, P_ORIG=0.5), ctrl_s<seed> (control, P_ORIG=1.0); step 5:
+#   multi_s<seed> (German/Italian translations, P_ORIG=0.5; waits until the Italian ones are marked as reviewed)
+#   div_s<seed> (32 diverse English paraphrases per task, P_ORIG=0.5)
+# Each run is evaluated on original, para1-3, de, it (50 episodes per task) and on the four LIBERO-Para rollout
+# sets (25 episodes per task).
 # Resumable: a finished training (checkpoint present) or evaluation (eval_info.json present) is skipped.
 # Stops before the next run (never mid-run) if outputs/logs/step4_STOP exists.
 # Progress: outputs/logs/step4_gpu<GPU>.txt
@@ -16,11 +20,28 @@ for RUN in "$@"; do
     echo "$(date +%F' '%H:%M) stop file found, not starting $RUN" >> $PROG; break
   fi
   MODE=${RUN%%_s*}; SEED=${RUN##*_s}
-  case $MODE in aug) P=0.5 ;; ctrl) P=1.0 ;; *) echo "unknown run $RUN"; exit 1 ;; esac
+  POOL=data/instructions/train_paraphrases.json
+  case $MODE in
+    aug) P=0.5 ;;
+    ctrl) P=1.0 ;;
+    multi) P=0.5; POOL=data/instructions/train_translations.json ;;
+    div) P=0.5; POOL=data/instructions/train_paraphrases_diverse.json ;;
+    *) echo "unknown run $RUN"; exit 1 ;;
+  esac
+  if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 8 h)
+    for i in $(seq 1 48); do
+      grep -q "Italian: reviewed by the author" $POOL && break
+      (( i == 1 )) && echo "$(date +%F' '%H:%M) $RUN waiting for the reviewed translations" >> $PROG
+      sleep 600
+    done
+    if ! grep -q "Italian: reviewed by the author" $POOL; then
+      echo "$(date +%F' '%H:%M) $RUN skipped: translations not reviewed" >> $PROG; continue
+    fi
+  fi
   POL=outputs/train/$RUN/checkpoints/$CK/pretrained_model
   if [[ ! -f $POL/model.safetensors ]]; then
     echo "$(date +%F' '%H:%M) $RUN train start" >> $PROG
-    P_ORIG=$P GPU=$GPU STEPS=$STEPS bash scripts/train/train.sh $RUN --seed=$SEED
+    PARAPHRASES=$POOL P_ORIG=$P GPU=$GPU STEPS=$STEPS bash scripts/train/train.sh $RUN --seed=$SEED
   fi
   echo "$(date +%F' '%H:%M) $RUN trained" >> $PROG
   for COND in original para1 para2 para3 de it; do
@@ -28,6 +49,12 @@ for RUN in "$@"; do
     FILE=; [[ $COND != original ]] && FILE=data/instructions/sets/$COND.json
     POLICY=$POL PREFIX=$RUN bash scripts/eval/run_instructions.sh $COND 50 $GPU "" $FILE
     echo "$(date +%F' '%H:%M) $RUN $COND done" >> $PROG
+  done
+  for F in data/instructions/libero_para/rollout_sets/lp_*.json; do
+    S=$(basename $F .json)
+    [[ -f outputs/eval/${RUN}_goal_${S}_n25/eval_info.json ]] && continue
+    POLICY=$POL PREFIX=$RUN bash scripts/eval/run_instructions.sh $S 25 $GPU "" $F
+    echo "$(date +%F' '%H:%M) $RUN $S done" >> $PROG
   done
 done
 echo "$(date +%F' '%H:%M) queue finished" >> $PROG
