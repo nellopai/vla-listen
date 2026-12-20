@@ -62,7 +62,10 @@ Analysis (fixed now): primary `multi` vs `ctrl` on de and it pooled (hierarchica
 Holm: `multi` vs `ctrl` on original, `multi` vs `aug` on para1-3 (does training on languages cost English
 robustness?).
 
-## D. More varied paraphrases in training (remote, 3 runs, ~11 h together with C)
+## D. More varied paraphrases in training (replaced by step 6, not run)
+
+**Not run:** on 2026-12-20 the author replaced D with the code-input runs of step 6 (`notes/06-code-input.md`); the
+pool `train_paraphrases_diverse.json` stays in the repo. Original plan kept below for the record.
 
 Why: step 4 left half of the paraphrases failing, and the failures were not unknown words but unseen sentence
 forms ("turn the stove on, please" 25% although "please turn on the stove" was trained). The author's hypothesis:
@@ -98,7 +101,8 @@ planned.
 - C and D together, 6 runs on the two GPUs, started automatically right after A (~20:15 on 2026-12-20, author's
   decision: no waiting for the next day) by `scripts/train/start_step5.sh`. Per run ~4.8 h (training ~1.2 h, six
   step-2 sets ~2.5 h, four LIBERO-Para sets ~1.1 h), three runs per GPU: done around 10:00 on 2026-12-21 if nothing
-  waits. Queue order: GPU 0 div_s1000, div_s3000, multi_s2000; GPU 1 div_s2000, multi_s1000, multi_s3000. The
+  waits. Final queue order (D replaced by step 6, translated runs first): GPU 0 multi_s1000, multi_s3000,
+  codeaug_s2000; GPU 1 multi_s2000, codeaug_s1000, codeaug_s3000; done around 15:00 on 2026-12-21. The
   `multi` runs wait (up to 16 h) until the Italian translations in `train_translations.json` are marked as
   reviewed; the first one is due around 01:00, so an unreviewed file delays GPU 1. The machine is shared: the start
   check (30 GB free per GPU) stays, and other users' jobs can delay the queue.

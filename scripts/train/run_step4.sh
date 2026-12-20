@@ -6,6 +6,7 @@
 # Run names: aug_s<seed> (paraphrases, P_ORIG=0.5), ctrl_s<seed> (control, P_ORIG=1.0); step 5:
 #   multi_s<seed> (German/Italian translations, P_ORIG=0.5; waits up to 16 h until the Italian ones are marked as reviewed)
 #   div_s<seed> (32 diverse English paraphrases per task, P_ORIG=0.5)
+#   code_s<seed>, codeaug_s<seed> (step 6: multilingual code input, see scripts/code_input; encoder from CODE_ENCODER)
 # Each run is evaluated on original, para1-3, de, it (50 episodes per task) and on the four LIBERO-Para rollout
 # sets (25 episodes per task).
 # Resumable: a finished training (checkpoint present) or evaluation (eval_info.json present) is skipped.
@@ -26,8 +27,11 @@ for RUN in "$@"; do
     ctrl) P=1.0 ;;
     multi) P=0.5; POOL=data/instructions/train_translations.json ;;
     div) P=0.5; POOL=data/instructions/train_paraphrases_diverse.json ;;
+    code) P=1.0 ;;      # step 6: multilingual code input, training sentences only
+    codeaug) P=0.5 ;;   # step 6: multilingual code input, same data as aug (the input is the only difference)
     *) echo "unknown run $RUN"; exit 1 ;;
   esac
+  if [[ $MODE == code* ]]; then export CODE_INPUT=1; else unset CODE_INPUT; fi  # read by train and eval scripts
   if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 16 h)
     for i in $(seq 1 96); do
       grep -q "Italian: reviewed by the author" $POOL && break

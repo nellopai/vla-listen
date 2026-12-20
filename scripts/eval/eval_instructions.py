@@ -110,6 +110,15 @@ if __name__ == "__main__":
     print(f"[eval_instructions] condition={CONDITION}")
     for i in range(10):
         print(f"[eval_instructions]   task {i}: {_instruction(i)!r}")
+    # Step 6: code-input checkpoints (run names code*) need the code input installed before the policy is built,
+    # and ordinary checkpoints must not get it (loading is non-strict, so a mismatch would fail silently).
+    policy_path = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--policy.path=")), "")
+    is_code = "/code" in policy_path
+    if is_code != (os.environ.get("CODE_INPUT") == "1"):
+        sys.exit(f"[eval_instructions] CODE_INPUT={os.environ.get('CODE_INPUT')} does not match policy {policy_path}")
+    if is_code:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code_input"))
+        import code_smolvla  # noqa: F401  (installs the code input, CODE_INPUT=1)
     from lerobot.scripts.lerobot_eval import main
 
     main()

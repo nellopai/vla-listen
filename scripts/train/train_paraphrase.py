@@ -23,6 +23,9 @@ from collections import Counter
 
 import lerobot.scripts.lerobot_train as lerobot_train
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code_input"))
+import code_smolvla  # noqa: E402,F401  (step 6: installs the code input if CODE_INPUT=1, otherwise does nothing)
+
 P_ORIG = float(os.environ.get("P_ORIG", "0.5"))
 POOLS = {k: v for k, v in json.load(open(os.environ.get("PARAPHRASES", "data/instructions/train_paraphrases.json"))).items()
          if not k.startswith("_")}

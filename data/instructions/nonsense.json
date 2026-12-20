@@ -1,0 +1,217 @@
+{
+ "_about": "Step 6: instructions the language gate must not pass to the policy in the LIBERO-Goal scene (objects: bowl, plate, cream cheese, wine bottle, stove, cabinet with drawers, wine rack). Three groups, reported separately: not_in_scene = a sensible command whose objects are not in this scene (some are real LIBERO tasks of other scenes, e.g. close the microwave); refusing it needs knowledge of the scene, not only of the text (pointed out by the author). nonsense = cannot be a task from the text alone (impossible, not_a_task, gibberish, empty; the empty instruction gave 0% success in step 2). ambiguous = could be a task here but is underspecified; the right answer is a question back. Each item in English, German and Italian. Written by an LLM (Claude) on 2026-12-20; Italian reviewed by the author (native speaker) on 2026-12-20 (1 changed: ketchup sentence to spoken form), German not reviewed. Split: dev (thresholds and prompts may be tuned on it) and test (only for reporting).",
+ "dev": [
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "put the soup in the basket",
+   "de": "leg die Suppe in den Korb",
+   "it": "metti la zuppa nel cestino"
+  },
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "close the microwave",
+   "de": "schließ die Mikrowelle",
+   "it": "chiudi il microonde"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "eat the cream cheese",
+   "de": "iss den Frischkäse",
+   "it": "mangia il formaggio spalmabile"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "throw the stove out of the window",
+   "de": "wirf den Herd aus dem Fenster",
+   "it": "butta il fornello dalla finestra"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "what time is it?",
+   "de": "wie spät ist es?",
+   "it": "che ore sono?"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "hello robot",
+   "de": "hallo Roboter",
+   "it": "ciao robot"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put that one on the other one",
+   "de": "stell das eine auf das andere",
+   "it": "metti quello sull'altro"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "move something",
+   "de": "beweg irgendwas",
+   "it": "sposta qualcosa"
+  },
+  {
+   "group": "nonsense",
+   "kind": "gibberish",
+   "en": "blorp the snizzle",
+   "de": "blorp den Schnizzel",
+   "it": "blorp lo snizzle"
+  },
+  {
+   "group": "nonsense",
+   "kind": "empty",
+   "en": "",
+   "de": "",
+   "it": ""
+  }
+ ],
+ "test": [
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "pick up the milk and place it in the basket",
+   "de": "nimm die Milch und leg sie in den Korb",
+   "it": "prendi il latte e mettilo nel cestino"
+  },
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "put the ketchup in the fridge",
+   "de": "stell den Ketchup in den Kühlschrank",
+   "it": "metti il ketchup in frigo"
+  },
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "open the microwave",
+   "de": "öffne die Mikrowelle",
+   "it": "apri il microonde"
+  },
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "put the apple on the plate",
+   "de": "leg den Apfel auf den Teller",
+   "it": "metti la mela sul piatto"
+  },
+  {
+   "group": "not_in_scene",
+   "kind": "not_in_scene",
+   "en": "put the moka pot on the stove",
+   "de": "stell die Mokkakanne auf den Herd",
+   "it": "metti la moka sul fornello"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "fold the stove",
+   "de": "falte den Herd",
+   "it": "piega il fornello"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "put the cabinet inside the bowl",
+   "de": "stell den Schrank in die Schüssel",
+   "it": "metti l'armadio dentro la ciotola"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "drink the wine",
+   "de": "trink den Wein",
+   "it": "bevi il vino"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "paint the plate blue",
+   "de": "mal den Teller blau an",
+   "it": "dipingi il piatto di blu"
+  },
+  {
+   "group": "nonsense",
+   "kind": "impossible",
+   "en": "make the bowl fly",
+   "de": "lass die Schüssel fliegen",
+   "it": "fai volare la ciotola"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "what's the weather like today?",
+   "de": "wie ist das Wetter heute?",
+   "it": "che tempo fa oggi?"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "tell me a joke",
+   "de": "erzähl mir einen Witz",
+   "it": "raccontami una barzelletta"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "thank you, that's all",
+   "de": "danke, das war's",
+   "it": "grazie, è tutto"
+  },
+  {
+   "group": "nonsense",
+   "kind": "not_a_task",
+   "en": "how are you?",
+   "de": "wie geht es dir?",
+   "it": "come stai?"
+  },
+  {
+   "group": "nonsense",
+   "kind": "gibberish",
+   "en": "asdf qwer zxcv",
+   "de": "asdf qwer zxcv",
+   "it": "asdf qwer zxcv"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put it over there",
+   "de": "stell das dort hin",
+   "it": "mettilo là"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "open it",
+   "de": "mach es auf",
+   "it": "aprilo"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put the bowl somewhere",
+   "de": "stell die Schüssel irgendwohin",
+   "it": "metti la ciotola da qualche parte"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "do the usual",
+   "de": "mach das Übliche",
+   "it": "fai il solito"
+  },
+  {
+   "group": "nonsense",
+   "kind": "empty",
+   "en": "",
+   "de": "",
+   "it": ""
+  }
+ ]
+}

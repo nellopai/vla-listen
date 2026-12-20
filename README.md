@@ -79,8 +79,9 @@ Latency of the text-side fixes is measured on the laptop.
 | 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
 | 2 | Instruction sets: paraphrases, German, Italian, plus empty and wrong-task instructions as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task: named task done in 90% (`notes/02-instructions.md`) |
 | 3 | Test-time fixes: nearest-instruction lookup (with a reject option) and a small local LLM that selects the intended instruction; success and added latency | lookup done (`notes/03-test-time-fixes.md`); rollouts on LIBERO-Para running; LLM selection and latency next |
-| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions open |
-| 5 | Write-up | |
+| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions running (`notes/05-remaining-experiments.md`) |
+| 5 | Multilingual code input: a frozen multilingual encoder (LaBSE) feeds 4 code tokens into SmolVLA in place of the word embeddings, trained on English only; plus a language gate that refuses nonsense before inference | encoder chosen, smoke-tested; 3 runs queued (`notes/06-code-input.md`) |
+| 6 | Write-up | |
 
 Evaluation follows the first study: fixed start positions, three training seeds for headline configurations,
 paired significance tests with Holm correction.
