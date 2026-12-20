@@ -95,12 +95,13 @@ planned.
 - 2026-12-20 evening: A on the remote after the running LIBERO-Para queue (~18:30); B on the laptop.
 - 2026-12-20: training data for C (translations) and D (32 paraphrases per task) written and leak-checked; the
   Italian translations reviewed by the author before C starts.
-- 2026-12-21, daytime (author's decision: training also during the day): C and D together, 6 runs on the two GPUs,
-  started 07:00 by a timer (`scripts/train/start_step5.sh`). Per run ~4.8 h (training ~1.2 h, six step-2 sets
-  ~2.5 h, four LIBERO-Para sets ~1.1 h), three runs per GPU: done around 21:30. Queue order: GPU 0 div_s1000,
-  div_s3000, multi_s2000; GPU 1 div_s2000, multi_s1000, multi_s3000. The `multi` runs wait (up to 8 h) until the
-  Italian translations in `train_translations.json` are marked as reviewed; the first one is due around 12:00. The
-  machine is shared: the start check (30 GB free per GPU) stays, and other users' daytime jobs can delay the queue.
+- C and D together, 6 runs on the two GPUs, started automatically right after A (~20:15 on 2026-12-20, author's
+  decision: no waiting for the next day) by `scripts/train/start_step5.sh`. Per run ~4.8 h (training ~1.2 h, six
+  step-2 sets ~2.5 h, four LIBERO-Para sets ~1.1 h), three runs per GPU: done around 10:00 on 2026-12-21 if nothing
+  waits. Queue order: GPU 0 div_s1000, div_s3000, multi_s2000; GPU 1 div_s2000, multi_s1000, multi_s3000. The
+  `multi` runs wait (up to 16 h) until the Italian translations in `train_translations.json` are marked as
+  reviewed; the first one is due around 01:00, so an unreviewed file delays GPU 1. The machine is shared: the start
+  check (30 GB free per GPU) stays, and other users' jobs can delay the queue.
 - A (2026-12-20): starts automatically when the LIBERO-Para queue has finished (~18:30), ~1.6 h on two GPUs.
 
 ## Leak check of all pools against all evaluated sets (2026-12-20, before any step-5 result)

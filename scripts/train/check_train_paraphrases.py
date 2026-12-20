@@ -27,7 +27,8 @@ FILLER = {
            "della", "al", "sul", "nel", "nella"},
 }
 MARKERS = {"de": {"die", "der", "den", "dem", "und", "auf", "ein", "mach", "stell", "leg", "öffne", "schalt"},
-           "it": {"il", "la", "metti", "apri", "accendi", "sul", "nel", "della", "di", "va", "posa", "appoggia"}}
+           "it": {"il", "la", "metti", "apri", "accendi", "sul", "nel", "della", "di", "va", "posa", "appoggia",
+                  "del", "dei", "uno", "puoi", "accendere", "fornelli", "cottura"}}
 
 
 ENGLISH = {"the", "put", "open", "turn", "push", "place", "set", "on", "of", "and", "to", "into", "inside",

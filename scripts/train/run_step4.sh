@@ -4,7 +4,7 @@
 #   GPU=0 scripts/train/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000
 #   GPU=1 scripts/train/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000
 # Run names: aug_s<seed> (paraphrases, P_ORIG=0.5), ctrl_s<seed> (control, P_ORIG=1.0); step 5:
-#   multi_s<seed> (German/Italian translations, P_ORIG=0.5; waits until the Italian ones are marked as reviewed)
+#   multi_s<seed> (German/Italian translations, P_ORIG=0.5; waits up to 16 h until the Italian ones are marked as reviewed)
 #   div_s<seed> (32 diverse English paraphrases per task, P_ORIG=0.5)
 # Each run is evaluated on original, para1-3, de, it (50 episodes per task) and on the four LIBERO-Para rollout
 # sets (25 episodes per task).
@@ -28,8 +28,8 @@ for RUN in "$@"; do
     div) P=0.5; POOL=data/instructions/train_paraphrases_diverse.json ;;
     *) echo "unknown run $RUN"; exit 1 ;;
   esac
-  if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 8 h)
-    for i in $(seq 1 48); do
+  if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 16 h)
+    for i in $(seq 1 96); do
       grep -q "Italian: reviewed by the author" $POOL && break
       (( i == 1 )) && echo "$(date +%F' '%H:%M) $RUN waiting for the reviewed translations" >> $PROG
       sleep 600
