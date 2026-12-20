@@ -1,6 +1,6 @@
 """Check that the step-4 training paraphrases do not leak test sentences.
 
-Usage: python scripts/check_train_paraphrases.py      (exit code 1 if a pair is too close)
+Usage: python scripts/train/check_train_paraphrases.py      (exit code 1 if a pair is too close)
 
 For every test sentence (data/instructions/sets/*.json) and every training paraphrase of the same task, compare the
 sets of words after dropping politeness and filler words (Jaccard). A paraphrase leaks if it is close (>= THRESHOLD)

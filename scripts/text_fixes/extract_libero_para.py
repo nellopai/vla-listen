@@ -1,6 +1,6 @@
 """Extract the LIBERO-Para instructions and split them into a dev set and an external test set.
 
-Usage: python scripts/extract_libero_para.py      (after downloading HAI-Lab/LIBERO-Para, see below)
+Usage: python scripts/text_fixes/extract_libero_para.py      (after downloading HAI-Lab/LIBERO-Para, see below)
 
 LIBERO-Para (Kim et al., arXiv 2603.28301, MIT license, https://huggingface.co/datasets/HAI-Lab/LIBERO-Para):
 4092 English paraphrases of the 10 LIBERO-Goal instructions, one per .bddl task file, typed by what changes

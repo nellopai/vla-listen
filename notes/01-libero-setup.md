@@ -1,5 +1,7 @@
 # Step 1: LIBERO-Goal setup on the laptop (2026-12-11)
 
+**Status: done.** Baseline 88.4% (official `lerobot/smolvla_libero`, 10 tasks x 50 episodes).
+
 ## Environment
 
 - Separate conda env `libero` (Python 3.12, ffmpeg 7.1.1), `pip install "lerobot[libero,smolvla]==0.7.0"`.
@@ -71,7 +73,7 @@ in `tmux`, because background jobs die when the Claude session restarts.
 Same env (`libero`, conda-forge only, same package versions) under `~/vla-listen-run`. Native Linux EGL renders on
 the GPU: **21 ms per env step** (laptop: 138-190 ms). With 25 async envs ~7.5 steps/s for the whole batch, so the
 full baseline (10 tasks x 50 episodes) takes ~15 min instead of ~2 h. Long runs use `tmux` there.
-Script: `scripts/run_baseline.sh [N_EPISODES] [GPU]` (set `CONDA_SH` to the remote conda).
+Script: `scripts/eval/run_baseline.sh [N_EPISODES] [GPU]` (set `CONDA_SH` to the remote conda).
 
 Plan: the laptop for smoke tests and latency of the text-side fixes; the remote machine for all rollouts.
 

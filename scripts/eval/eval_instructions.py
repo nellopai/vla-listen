@@ -1,9 +1,9 @@
 """lerobot-eval on LIBERO with the language instruction replaced, and optional tracking of another task's goal.
 
 Usage:
-  python scripts/eval_instructions.py --condition empty      [lerobot-eval args...]
-  python scripts/eval_instructions.py --condition wrongtask  [lerobot-eval args...]
-  python scripts/eval_instructions.py --instructions file.json [lerobot-eval args...]   # {"<task_id>": "text"}
+  python scripts/eval/eval_instructions.py --condition empty      [lerobot-eval args...]
+  python scripts/eval/eval_instructions.py --condition wrongtask  [lerobot-eval args...]
+  python scripts/eval/eval_instructions.py --instructions file.json [lerobot-eval args...]   # {"<task_id>": "text"}
 
 Conditions (LIBERO-Goal task ids 0-9):
   original   the training instruction (sanity check: must match the baseline)

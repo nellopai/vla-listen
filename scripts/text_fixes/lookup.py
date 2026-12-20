@@ -1,6 +1,6 @@
 """Step 3a: nearest-training-instruction lookup. Retrieval accuracy per instruction set (laptop, no simulator).
 
-Usage: python scripts/lookup.py --model sentence-transformers/all-MiniLM-L6-v2 [--candidates goal|all] [--device cuda]
+Usage: python scripts/text_fixes/lookup.py --model sentence-transformers/all-MiniLM-L6-v2 [--candidates goal|all] [--device cuda]
 
 For every instruction in data/instructions/sets/*.json (task id -> text), find the most similar training
 instruction (cosine similarity of sentence embeddings) and check whether it is the training instruction of the

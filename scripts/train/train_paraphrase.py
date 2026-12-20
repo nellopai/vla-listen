@@ -1,6 +1,6 @@
 """lerobot-train with instruction augmentation: LIBERO-Goal samples get a random paraphrase of their instruction.
 
-Usage: python scripts/train_paraphrase.py [lerobot-train args...]     (normally via scripts/train.sh)
+Usage: python scripts/train/train_paraphrase.py [lerobot-train args...]     (normally via scripts/train/train.sh)
 Environment:
   P_ORIG       probability of keeping the training sentence (default 0.5); 1.0 = control run, nothing replaced
   PARAPHRASES  pool file (default data/instructions/train_paraphrases.json): {training sentence: [paraphrases]}
@@ -8,7 +8,7 @@ Environment:
 Why: step 2 showed that SmolVLA reacts to its 40 training strings, not to their meaning. Seeing several phrasings
 per task in training should make the text side map them together. Only tasks with a pool (the 10 LIBERO-Goal tasks)
 are changed; the other 30 LIBERO tasks keep their sentence. The test sentences (data/instructions/sets/) are never
-used here (checked by scripts/check_train_paraphrases.py).
+used here (checked by scripts/train/check_train_paraphrases.py).
 
 How: lerobot-train passes every batch through _preprocess_dataset_batch (LeRobot 0.7, lerobot/scripts/lerobot_train.py)
 before the tokenizer reads batch["task"]; we replace entries of that list there. Runs in the main process, so

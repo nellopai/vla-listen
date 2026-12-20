@@ -1,6 +1,6 @@
 """Step 2: success per instruction condition on LIBERO-Goal, paired with the baseline.
 
-Usage: python scripts/collect_instructions.py      (after outputs/fetch_remote.sh, from the repo root)
+Usage: python scripts/analysis/collect_instructions.py      (after outputs/fetch_remote.sh, from the repo root)
 
 - Copies outputs/eval/goal_<cond>_n50/eval_info.json to results/runs/goal_<cond>_n50.json (and the wrong-task
   named-goal log), so results/runs/ holds every per-episode result.

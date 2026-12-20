@@ -1,6 +1,6 @@
 # Step 2: SmolVLA under changed instructions (2026-12-11)
 
-All eight conditions run on 2026-12-11; interpretation still a draft.
+**Status: done.** All eight conditions run on 2026-12-11; results in `results/instructions.csv`.
 
 ## Question
 
@@ -28,15 +28,15 @@ and reviewed by the author.
 
 ## How
 
-`scripts/eval_instructions.py` wraps `lerobot-eval`: it patches `LiberoEnv.__init__` to overwrite
+`scripts/eval/eval_instructions.py` wraps `lerobot-eval`: it patches `LiberoEnv.__init__` to overwrite
 `task_description` (the string the policy reads every step). For wrongtask it also checks, after every step, the
 BDDL goal predicates of the *named* task in the current scene (all ten goals use objects present in every
 LIBERO-Goal episode) and logs the first step at which they hold (`results/runs/goal_wrongtask_n50.named.jsonl`).
 The logged `episode` is the initial-state index actually used (read before LeRobot adds the reset stride);
 checked: 0-49, each once per task.
 
-Runs: `scripts/run_instructions.sh`, on the remote machine (NVIDIA GPU with 48 GB), ~19 min per condition, two
-conditions in parallel on two GPUs. Analysis: `scripts/collect_instructions.py` -> `results/instructions.csv`.
+Runs: `scripts/eval/run_instructions.sh`, on the remote machine (NVIDIA GPU with 48 GB), ~19 min per condition, two
+conditions in parallel on two GPUs. Analysis: `scripts/analysis/collect_instructions.py` -> `results/instructions.csv`.
 
 Statistics: exact McNemar test per condition against the baseline (paired episodes), Holm correction over
 empty, wrongtask, para1-3, de, it (family fixed before those results). Wilson 95% intervals for single rates.

@@ -1,6 +1,8 @@
-# Step 3 (plan): test-time fixes in front of a frozen SmolVLA
+# Step 3: test-time fixes in front of a frozen SmolVLA
 
-Draft for discussion, nothing run yet. Decisions marked **[decide]** are open.
+**Status (2026-12-20): lookup done (3a: retrieval accuracy, 3b: LIBERO-Para and reject option, results at the
+end); rollouts on LIBERO-Para sets running; LLM selection and latency next.** The plan below was written
+before any result (2026-12-11); decisions marked **[decide]** were taken as recorded in the result sections.
 
 ## Idea
 
@@ -43,7 +45,7 @@ many rollouts step 3 needs, and what can be measured on the laptop alone?
   choice must be tuned on separate dev instructions, e.g. a small extra set written for this purpose. **[decide]**
   who writes it, and in which languages.
 
-## Predictions for step 3a (before running `scripts/lookup.py`)
+## Predictions for step 3a (before running `scripts/text_fixes/lookup.py`)
 
 Retrieval accuracy, top-1, 10 Goal candidates (chance: 10%):
 
@@ -79,7 +81,7 @@ matches between similar tasks (bowl on stove / plate / cabinet) and instructions
 
 ## Results step 3a: lookup retrieval accuracy (2026-12-17, laptop GPU, no simulator)
 
-`scripts/lookup.py` (embed/lookup written by Claude at the author's request, mean pooling with the attention mask
+`scripts/text_fixes/lookup.py` (embed/lookup written by Claude at the author's request, mean pooling with the attention mask
 as in Sentence-BERT, cosine similarity, top-1). Correct matches out of the sentences per set:
 
 | model | candidates | para1-3 (30) | de (10) | it (10) |
@@ -126,7 +128,7 @@ dev data from public sources, not written by us.
 
 Data:
 - English: LIBERO-Para (Kim et al., arXiv 2603.28301, MIT license), 4092 paraphrases of the 10 LIBERO-Goal
-  instructions, typed by what changes (object reference, action expression, both). `scripts/extract_libero_para.py`
+  instructions, typed by what changes (object reference, action expression, both). `scripts/text_fixes/extract_libero_para.py`
   maps each file to its task by the BDDL goal (the eval index in the file names is not the task), drops 207
   duplicates and 3 sentences equal to a training or test sentence, and splits 120 dev (12 per task, stratified over
   obj / act / comp) and 3762 test. `data/instructions/libero_para/`. Some source sentences are odd or garbled
@@ -149,7 +151,7 @@ So our 30/30 on para1-3 was optimistic: on a large, systematic set the lookup is
 action wording is almost free (98-99%); a changed object name is what breaks it ("vessel", "receptacle", "hob"),
 worst when combined with a question or a hint (51-67%). The multilingual model costs 3-4 points on English.
 
-Reject option (`scripts/lookup_reject.py`, multilingual model): thresholds by grid search on dev only, maximising
+Reject option (`scripts/text_fixes/lookup_reject.py`, multilingual model): thresholds by grid search on dev only, maximising
 correct accepted - 5 x wrong accepted (a wrong action counts 5 rejections). Chosen: best similarity >= 0.72 and
 gap >= 0.04 (40 candidates) / >= 0.67 and >= 0.055 (10 candidates). Applied unchanged to the tests, 40 candidates:
 

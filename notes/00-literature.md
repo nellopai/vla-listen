@@ -1,5 +1,7 @@
 # Step 0: literature on VLA language robustness (searched 2026-12-10)
 
+**Status: done.** Later additions (LIBERO-Para, multilingual LIBERO papers) are in step 3.
+
 Titles, authors and arXiv IDs checked on the arXiv abstract pages; details beyond the abstract from the HTML full
 text. "No venue" = none listed on arXiv. Items marked *unchecked* still need verification before citing.
 

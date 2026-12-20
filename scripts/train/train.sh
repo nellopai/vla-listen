@@ -1,6 +1,6 @@
 #!/bin/bash
 # Step 4: continue fine-tuning lerobot/smolvla_libero on lerobot/libero (all 40 tasks), with or without paraphrases.
-# Usage: P_ORIG=0.5 GPU=0 STEPS=5000 scripts/train.sh RUN_NAME --seed=1000 [extra lerobot-train args]
+# Usage: P_ORIG=0.5 GPU=0 STEPS=5000 scripts/train/train.sh RUN_NAME --seed=1000 [extra lerobot-train args]
 #   P_ORIG=1.0 -> control: identical run, training sentences only (separates "more training" from "paraphrases")
 #
 # Choices:
@@ -11,13 +11,13 @@
 #   - Batch 32 (pusht-vla: full fine-tuning at batch 32 used 16.4 GB with one small camera; LIBERO has two 256x256).
 #   - Same rename map as the evaluation: dataset cameras image/image2 -> the policy's camera1/camera2.
 set -euo pipefail
-RUN=${1:?usage: scripts/train.sh RUN_NAME [args]}; shift
+RUN=${1:?usage: scripts/train/train.sh RUN_NAME [args]}; shift
 STEPS=${STEPS:-5000}; GPU=${GPU:-0}
 CONDA=${CONDA_SH:-~/miniconda3/etc/profile.d/conda.sh}
 source "$CONDA"; conda activate libero
 export CUDA_VISIBLE_DEVICES=$GPU P_ORIG=${P_ORIG:-0.5}
 mkdir -p outputs/logs
-python scripts/train_paraphrase.py \
+python scripts/train/train_paraphrase.py \
   --policy.path=lerobot/smolvla_libero \
   --dataset.repo_id=lerobot/libero \
   --rename_map='{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}' \

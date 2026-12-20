@@ -1,5 +1,5 @@
 {
- "_about": "Training paraphrases for step 4 (LIBERO-Goal tasks only; the 30 other LIBERO tasks keep their sentence). Keys are the exact dataset task strings. Drafted by an LLM (Claude) that had seen the test sets, written to avoid them (checked with scripts/check_train_paraphrases.py); to be reviewed by the author. English only: German and Italian stay unseen in training.",
+ "_about": "Training paraphrases for step 4 (LIBERO-Goal tasks only; the 30 other LIBERO tasks keep their sentence). Keys are the exact dataset task strings. Drafted by an LLM (Claude) that had seen the test sets, written to avoid them (checked with scripts/train/check_train_paraphrases.py); to be reviewed by the author. English only: German and Italian stay unseen in training.",
  "open the middle drawer of the cabinet": [
   "get the middle drawer of the cabinet open",
   "pull the middle drawer of the cabinet open",

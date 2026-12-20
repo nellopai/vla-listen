@@ -47,6 +47,21 @@ doubles success on unseen paraphrases but leaves a large gap, and does not trans
 remaining failures are not about unknown words: "turn the stove on, please" reaches 25% although "please turn on the
 stove" was trained. Details: `notes/04-paraphrase-training.md`.
 
+**Instruction lookup** (step 3, no rollouts needed): a sentence-embedding model maps the user's instruction to the
+nearest training instruction. A correct match gives the policy exactly its training sentence, so expected success
+follows from step 2; with a reject option the robot asks to rephrase when unsure (thresholds tuned on separate dev
+sentences). Multilingual model `paraphrase-multilingual-MiniLM-L12-v2`, all 40 LIBERO instructions as candidates:
+
+| instruction set | correct match | wrong task, no reject | wrong task, with reject | asks to rephrase |
+|---|---|---|---|---|
+| our English paraphrases (30) | 100% | 0% | 0% | 3% |
+| [LIBERO-Para](https://huggingface.co/datasets/HAI-Lab/LIBERO-Para) test split (3762) | 79% | 21% | 1.3% | 43% |
+| German (10) | 50% | 50% | 0% | 80% |
+| Italian (10) | 60% | 40% | 10% | 50% |
+
+Rewording the action is almost free for the lookup (98% on LIBERO-Para); renamed objects ("vessel", "hob") are
+what breaks it. Details: `notes/03-test-time-fixes.md`.
+
 ## Setup
 
 **Model:** SmolVLA (`lerobot/smolvla_base`, 450M parameters), fine-tuned with [LeRobot](https://huggingface.co/docs/lerobot); steps 2 and 4 start from the official LIBERO checkpoint `lerobot/smolvla_libero`.
@@ -63,13 +78,42 @@ Latency of the text-side fixes is measured on the laptop.
 | 0 | Literature: what is known about VLA robustness to instruction changes; find the open angle | done (`notes/00-literature.md`) |
 | 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
 | 2 | Instruction sets: paraphrases, German, Italian, plus empty and wrong-task instructions as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task: named task done in 90% (`notes/02-instructions.md`) |
-| 3 | Test-time fixes: nearest-instruction lookup and a small local LLM rewriter; success and added latency | in progress: lookup retrieval accuracy |
+| 3 | Test-time fixes: nearest-instruction lookup (with a reject option) and a small local LLM that selects the intended instruction; success and added latency | lookup done (`notes/03-test-time-fixes.md`); rollouts on LIBERO-Para running; LLM selection and latency next |
 | 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions open |
 | 5 | Write-up | |
 
 Evaluation follows the first study: fixed start positions, three training seeds for headline configurations,
 paired significance tests with Holm correction.
 
+## Repository layout
+
+```
+data/instructions/      training sentences (libero_train.json), step-4 training paraphrases, test sets (sets/),
+                        LIBERO-Para dev/test split, German/Italian dev translations, rollout sets (libero_para/)
+scripts/eval/           rollouts: baseline, instruction conditions, LIBERO-Para sets (remote GPU)
+scripts/train/          step 4: paraphrase fine-tuning, run queue, unattended start, leak check
+scripts/text_fixes/     lookup, reject thresholds, LIBERO-Para extraction (laptop, no simulator)
+scripts/analysis/       results tables and significance tests from results/runs/
+results/                per-episode results (runs/) and summary tables (*.csv)
+notes/                  one note per step: plan, decisions, predictions, results
+```
+
+## Reproduce
+
+Environment: conda env with Python 3.12 and LeRobot 0.7.0 with the `libero` and `smolvla` extras; exact versions in
+`requirements-lock.txt`. Run everything from the repository root. Rollout scripts take a GPU index and write to
+`outputs/` (not committed); the analysis scripts read the copies in `results/runs/`.
+
+1. Baseline and instruction conditions (step 2): `bash scripts/eval/run_baseline.sh`,
+   `bash scripts/eval/run_instructions.sh <condition>`, then `python scripts/analysis/collect_instructions.py`.
+2. Paraphrase fine-tuning (step 4): `python scripts/train/check_train_paraphrases.py`, then
+   `GPU=0 bash scripts/train/run_step4.sh aug_s1000 ctrl_s1000 ...` (trains and evaluates each run), then
+   `python scripts/analysis/collect_step4.py`.
+3. Lookup (step 3): `python scripts/text_fixes/extract_libero_para.py` (after downloading LIBERO-Para, see the
+   script), `python scripts/text_fixes/lookup.py --model <model> --candidates all`,
+   `python scripts/text_fixes/lookup_reject.py`.
+
 ## License
 
-To be added.
+Code and our instruction sets: MIT (`LICENSE`). Sentences from LIBERO-Para (`data/instructions/libero_para/`): MIT,
+by their authors (see the LICENSE file in that folder).

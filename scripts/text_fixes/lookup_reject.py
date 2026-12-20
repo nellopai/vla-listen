@@ -1,8 +1,8 @@
 """Step 3b: lookup with a reject option ("please rephrase"), thresholds tuned on dev, then applied to the tests.
 
-Usage: python scripts/lookup_reject.py [--candidates goal|all] [--cost 5]
+Usage: python scripts/text_fixes/lookup_reject.py [--candidates goal|all] [--cost 5]
 
-Two reject rules on the cosine similarities of the lookup (scripts/lookup.py):
+Two reject rules on the cosine similarities of the lookup (scripts/text_fixes/lookup.py):
   - best < T_ABS:            the sentence is not close to any known instruction (unknown or out-of-scope request)
   - best - second < T_GAP:   two known instructions are about equally close (ambiguous between tasks)
 The robot asks to rephrase if either rule fires.

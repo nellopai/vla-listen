@@ -1,5 +1,7 @@
 # Step 4: fine-tuning on paraphrased instructions (plan and runbook, 2026-12-15)
 
+**Status: done** (results at the end). Check on paraphrases not written by us (LIBERO-Para) running, see step 3.
+
 Prepared on the laptop on 2026-12-15. Run on the remote machine on 2026-12-16 19:00 to 2026-12-17 06:21 (the first
 automatic start on 2026-12-15 aborted before training because another user's process held memory on one GPU; the
 GPU check was relaxed to "30 GB free" and nothing else changed). Results at the end of this file.
@@ -21,12 +23,12 @@ training? This is the expensive comparison point for the cheap test-time fixes o
   - `ctrl`: identical run with the training sentences only (`P_ORIG=1.0`). Needed because more training alone could
     change the results: the comparison is `aug` vs `ctrl`, not `aug` vs the official checkpoint.
 - **Recipe:** everything trainable (as the checkpoint), lr 1e-4, 1000 warmup steps, cosine decay over 5000 steps,
-  batch 32 (160k samples, ~0.6 epochs). `scripts/train.sh`, hook `scripts/train_paraphrase.py`.
+  batch 32 (160k samples, ~0.6 epochs). `scripts/train/train.sh`, hook `scripts/train/train_paraphrase.py`.
 - **Seeds:** 1000, 2000, 3000 per arm (6 runs).
 - **Evaluation:** each run on original, para1-3, de, it; 10 tasks x 50 episodes, the same fixed initial states and
-  seed as step 2 (`scripts/run_instructions.sh` with `POLICY`/`PREFIX`).
+  seed as step 2 (`scripts/eval/run_instructions.sh` with `POLICY`/`PREFIX`).
 - **Training paraphrases:** English only, so German and Italian test transfer to unseen languages. Drafted by an LLM
-  (Claude) that had seen the test sets; `scripts/check_train_paraphrases.py` checks that no paraphrase is closer to a
+  (Claude) that had seen the test sets; `scripts/train/check_train_paraphrases.py` checks that no paraphrase is closer to a
   test sentence than the original training sentence already is (0 of 80 flagged). To be reviewed by the author.
 
 ## Analysis (fixed before the results)
@@ -47,7 +49,7 @@ training? This is the expensive comparison point for the cheap test-time fixes o
 
 ## Automatic start
 
-`scripts/start_step4.sh` does steps 1-6 below unattended, started at 19:00 by a timer on the remote machine (tmux
+`scripts/train/start_step4.sh` does steps 1-6 below unattended, started at 19:00 by a timer on the remote machine (tmux
 session `s4start`). It aborts before the queues if a check fails; log `outputs/logs/step4_start.log`. Step 4 (a
 time decision) is not automated: the measured s/step is logged, and the queues start regardless. The go/no-go of
 step 6 is automatic: below 80% for `ctrl_s1000` on the original instructions it writes `outputs/logs/step4_STOP`,
@@ -60,16 +62,16 @@ On the remote machine (`~/vla-listen-run/repo`, a copy of the repo synced with r
 
 1. `df -h ~` (need ~40 GB); `nvidia-smi` (both GPUs free).
 2. Dataset: `conda activate libero && python -c "from lerobot.datasets.lerobot_dataset import LeRobotDataset; LeRobotDataset('lerobot/libero')"` (1.9 GB).
-3. Smoke test, ~5 min, GPU 0: `STEPS=20 P_ORIG=0.5 GPU=0 bash scripts/train.sh smoke --seed=1` -> check in the log:
+3. Smoke test, ~5 min, GPU 0: `STEPS=20 P_ORIG=0.5 GPU=0 bash scripts/train/train.sh smoke --seed=1` -> check in the log:
    `[paraphrase-aug]` lines (replacements happen), loss decreasing, s/step, peak memory (`nvidia-smi`).
    Then a 1-task evaluation of the smoke checkpoint:
-   `POLICY=outputs/train/smoke/checkpoints/000020/pretrained_model PREFIX=smoke bash scripts/run_instructions.sh para1 25 0 '[0]' data/instructions/sets/para1.json`
+   `POLICY=outputs/train/smoke/checkpoints/000020/pretrained_model PREFIX=smoke bash scripts/eval/run_instructions.sh para1 25 0 '[0]' data/instructions/sets/para1.json`
    (25 episodes = one batch of the fixed batch size 25)
    (checks that a local checkpoint loads in the evaluation). Then `rm -rf outputs/train/smoke outputs/eval/smoke_*`.
 4. If s/step is far from 0.8 (time per run > 4 h): decide on STEPS or fewer seeds before starting.
 5. Start, one tmux session per GPU:
-   - `tmux new -s s4g0 'CONDA_SH=... GPU=0 bash scripts/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000'`
-   - `tmux new -s s4g1 'CONDA_SH=... GPU=1 bash scripts/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000'`
+   - `tmux new -s s4g0 'CONDA_SH=... GPU=0 bash scripts/train/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000'`
+   - `tmux new -s s4g1 'CONDA_SH=... GPU=1 bash scripts/train/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000'`
    Seed 1000 of both arms comes first, so the first comparison is ready after ~3 h.
 6. Go/no-go around 22:00: `ctrl_s1000` on the original instructions should stay near 88%. A large drop means the
    continued training hurts (lr too high for an already trained model): stop the queues and rethink before seeds
@@ -88,7 +90,7 @@ Progress: `outputs/logs/step4_gpu{0,1}.txt`; training logs `outputs/logs/train_<
 
 Run facts: smoke test 0.84 s/step and 28.3 GB peak memory at batch 32 (estimate was 0.8 s/step); training ~1.2 h
 and evaluation ~2.5 h per run; go/no-go passed at 20:43 (`ctrl_s1000` original 89.2% >= 80%). All 6 runs and 36
-evaluations finished. Analysis: `python scripts/collect_step4.py` -> `results/step4.csv`, `results/step4_runs.csv`.
+evaluations finished. Analysis: `python scripts/analysis/collect_step4.py` -> `results/step4.csv`, `results/step4_runs.csv`.
 
 Success (%), 500 episodes per cell:
 

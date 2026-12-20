@@ -1,6 +1,6 @@
 """Step 4: fine-tuning on paraphrases (aug) vs the same training without them (ctrl), 3 seeds each.
 
-Usage: python scripts/collect_step4.py      (after outputs/fetch_remote.sh, from the repo root)
+Usage: python scripts/analysis/collect_step4.py      (after outputs/fetch_remote.sh, from the repo root)
 
 - Copies outputs/eval/<arm>_s<seed>_goal_<cond>_n50/eval_info.json to results/runs/, so results/runs/ holds every
   per-episode result. Writes results/step4.csv (tests) and results/step4_runs.csv (success per run and set).

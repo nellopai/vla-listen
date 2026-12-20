@@ -1,6 +1,6 @@
 #!/bin/bash
 # Step 4, unattended start on the remote machine: checks, smoke tests, then both GPU queues and the go/no-go gate.
-# Usage (from the repo root): CONDA_SH=... bash scripts/start_step4.sh
+# Usage (from the repo root): CONDA_SH=... bash scripts/train/start_step4.sh
 # Log: outputs/logs/step4_start.log. Any failed check aborts before the queues start.
 #
 # Go/no-go gate (fixed before any step-4 result): when ctrl_s1000 has been evaluated on the original instructions,
@@ -40,19 +40,19 @@ log "dataset ready"
 
 # 3. smoke test: 20 training steps, then one evaluation batch with the smoke checkpoint
 rm -rf outputs/train/smoke outputs/eval/smoke_*
-STEPS=20 P_ORIG=0.5 GPU=0 bash scripts/train.sh smoke --seed=1 --log_freq=5 > /dev/null 2>&1 || fail "smoke training"
+STEPS=20 P_ORIG=0.5 GPU=0 bash scripts/train/train.sh smoke --seed=1 --log_freq=5 > /dev/null 2>&1 || fail "smoke training"
 grep -q "\[paraphrase-aug\] after 1 batches" outputs/logs/train_smoke.log || fail "augmentation did not fire"
 log "smoke training ok: $(grep -a -o 'step:20 .*' outputs/logs/train_smoke.log | grep -o -E 'loss:[0-9.]+|updt_s:[0-9.]+|mem_gb:[0-9.]+' | tr '\n' ' ')"
 POLICY=outputs/train/smoke/checkpoints/000020/pretrained_model PREFIX=smoke \
-  bash scripts/run_instructions.sh para1 25 0 '[0]' data/instructions/sets/para1.json > /dev/null 2>&1 || fail "smoke evaluation"
+  bash scripts/eval/run_instructions.sh para1 25 0 '[0]' data/instructions/sets/para1.json > /dev/null 2>&1 || fail "smoke evaluation"
 [[ -f outputs/eval/smoke_goal_para1_n25_t0/eval_info.json ]] || fail "smoke evaluation wrote no eval_info.json"
 log "smoke evaluation ok: $(python -c "import json; print(json.load(open('outputs/eval/smoke_goal_para1_n25_t0/eval_info.json'))['overall']['pc_success'])")% on task 0 (untrained-for-this, just a load check)"
 rm -rf outputs/train/smoke outputs/eval/smoke_*
 
 # 4. queues, one tmux session per GPU, seed 1000 of both arms first
 # (tmux sessions do not inherit this shell's environment: pass CONDA_SH explicitly)
-tmux new -d -s s4g0 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=0 bash scripts/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000 2>&1 | tee -a outputs/logs/step4_gpu0.console"
-tmux new -d -s s4g1 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=1 bash scripts/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000 2>&1 | tee -a outputs/logs/step4_gpu1.console"
+tmux new -d -s s4g0 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=0 bash scripts/train/run_step4.sh aug_s1000 ctrl_s2000 aug_s3000 2>&1 | tee -a outputs/logs/step4_gpu0.console"
+tmux new -d -s s4g1 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=1 bash scripts/train/run_step4.sh ctrl_s1000 aug_s2000 ctrl_s3000 2>&1 | tee -a outputs/logs/step4_gpu1.console"
 log "queues started (tmux s4g0, s4g1)"
 
 # 5. go/no-go gate on ctrl_s1000 / original
