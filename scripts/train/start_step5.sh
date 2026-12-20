@@ -3,8 +3,8 @@
 # Usage (from the repo root): CONDA_SH=... bash scripts/train/start_step5.sh
 # Log: outputs/logs/step5_start.log. Any failed check aborts before the queues start.
 # Same recipe and checks as scripts/train/start_step4.sh; no go/no-go gate (the control arm is already known).
-# Order: the three diverse-paraphrase runs (D) start first; translated runs (C) wait in scripts/train/run_step4.sh
-# until the Italian translations are marked as reviewed.
+# Order: the three translated runs (C) first, the diverse-paraphrase runs (D) last (can be cancelled for step 6);
+# translated runs wait in scripts/train/run_step4.sh until the Italian translations are marked as reviewed.
 set -euo pipefail
 export CONDA_SH=${CONDA_SH:-~/miniconda3/etc/profile.d/conda.sh}
 LOG=outputs/logs/step5_start.log; mkdir -p outputs/logs
@@ -49,6 +49,6 @@ log "smoke evaluation ok"
 rm -rf outputs/train/smoke outputs/eval/smoke_*
 
 # 4. queues, one tmux session per GPU (tmux does not inherit this shell's environment: pass CONDA_SH explicitly)
-tmux new -d -s s5g0 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=0 bash scripts/train/run_step4.sh div_s1000 div_s3000 multi_s2000 2>&1 | tee -a outputs/logs/step4_gpu0.console"
-tmux new -d -s s5g1 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=1 bash scripts/train/run_step4.sh div_s2000 multi_s1000 multi_s3000 2>&1 | tee -a outputs/logs/step4_gpu1.console"
+tmux new -d -s s5g0 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=0 bash scripts/train/run_step4.sh multi_s1000 multi_s3000 div_s2000 2>&1 | tee -a outputs/logs/step4_gpu0.console"
+tmux new -d -s s5g1 -c "$PWD" "CONDA_SH=$CONDA_SH GPU=1 bash scripts/train/run_step4.sh multi_s2000 div_s1000 div_s3000 2>&1 | tee -a outputs/logs/step4_gpu1.console"
 log "queues started (tmux s5g0, s5g1)"
