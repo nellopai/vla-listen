@@ -116,3 +116,18 @@ sets, with German and Italian compared within their language. Results: translati
 one LIBERO-Para rollout sentence: "cream cheese in the bowl" ~ "The cream cheese belongs in the bowl" (lp_act,
 task 6). **Fixed now:** comparisons of `aug` with any arm on the LIBERO-Para sets are reported without lp_act task 6
 (and with it, as a sensitivity check).
+
+## Results C and A (2026-12-21, `scripts/analysis/collect_step5.py`)
+
+**C (multi, 3 seeds):** de 43.0%, it 19.0% (ctrl 0.0 / 0.3). Primary multi - ctrl on de+it +30.9 [+28.3, +33.5],
+Holm p 3e-4. Costs: original -8.9 vs ctrl [-12.7, -5.3]; para1-3 -23.0 vs aug (multi saw no English paraphrases,
+32.6% = ctrl level). The author predicted ~35% on de/it: measured 31%. German > Italian although the Italian
+translations were reviewed by a native speaker (not investigated yet).
+
+**A (measured lookup, official checkpoint, MiniLM, 40 candidates):** measured success equals the estimate within
+2.4 points on every set (para1-3 88.4%, de 40.4%, it 51.8%, LIBERO-Para sets 51-90%). Wrongly matched tasks: 0/650
+episodes successful, also when the chosen sentence came from another suite. Lookup + reject (step-3 thresholds):
+de 15.6%, it 35.4%, LIBERO-Para sets 36-90%.
+Pipeline check not exact: on correctly matched tasks 96.0% of episodes are identical to the `original` run (100% on
+para1-3, 90-93% elsewhere), so rollouts are not bit-reproducible across runs with a different set of sentences;
+the means agree. Cause not investigated yet (open).

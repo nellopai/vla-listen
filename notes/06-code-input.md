@@ -1,6 +1,6 @@
 # Step 6: multilingual code input and language gate
 
-Status: code written and smoke-tested on the laptop (2026-12-20); 3 training runs (codeaug) queued on the remote machine after the C runs. Gate evaluation on the nonsense set: not run yet.
+Status: 3 codeaug runs trained and (nearly all) evaluated on the remote machine (2026-12-21 morning), not collected yet; gate evaluated (below).
 
 ## Goal
 
@@ -69,7 +69,65 @@ Written by Claude; Italian reviewed by the author (1 changed), German not review
 
 | question | author's prediction |
 |---|---|
-| codeaug on DE/IT zero-shot: close to its English paraphrase level? | |
-| codeaug vs aug on English paraphrases | |
-| codeaug vs multi (trained on translations) on DE/IT | |
-| gate: share of nonsense refused / valid wrongly refused | |
+| codeaug on DE/IT zero-shot: close to its English paraphrase level? | clearly less: the adapter only learned from English embeddings |
+| codeaug vs aug on English paraphrases | better: an encoder should generalise more than the word embeddings |
+| codeaug vs multi (trained on translations) on DE/IT | multi reaches about 35% on DE/IT |
+| A: lookup-mapped LIBERO-Para episodes | "I do not know" |
+| gate: share of nonsense refused / valid wrongly refused | 50% of the nonsense set refused (all groups together); 25% of valid instructions wrongly refused |
+
+Predictions given by the author on 2026-12-21 at ~09:00, before any C, A or code-input result was shown; the gate prediction on 2026-12-21 at ~09:15, before the gate was written.
+
+## Gate results (2026-12-21, `scripts/text_fixes/gate.py`, laptop)
+
+No training: frozen encoder, the scene's 10 LIBERO-Goal sentences as candidates, the step-3 rules (refuse if best
+similarity < T_ABS or gap to the second < T_GAP), thresholds by grid search on dev (180 valid + 30 invalid
+sentences), maximising correct accepted - 5 x (wrong task accepted + invalid accepted). Test: 20 invalid items x 3
+languages, and the valid test sets.
+
+| | LaBSE (T_ABS 0.63, T_GAP 0.035) | MiniLM (T_ABS 0.71, T_GAP 0.055) |
+|---|---|---|
+| refused: not_in_scene (15) | 7% | 100% |
+| refused: nonsense (33) | 82% | 94% |
+| refused: ambiguous (12) | 100% | 92% |
+| refused: all invalid (60) | 67% | 95% |
+| valid refused: para1-3 / de / it | 7% / 10% / 10% | 3% / 80% / 40% |
+| valid refused: LIBERO-Para test (3762) | 50% | 43% |
+| valid accepted as wrong task: LIBERO-Para test | 1.2% | 0.7% |
+| expected success: de / it / LIBERO-Para test | 80 / 81 / 43% | 13 / 42 / 50% |
+
+Reading:
+- LaBSE gives high similarities across languages, so it accepts German and Italian (MiniLM refuses 80% of German),
+  but for the same reason it also passes sensible commands about objects that are not in the scene: "put the
+  ketchup in the fridge" -> "put the cream cheese in the bowl" (0.76), "put the apple on the plate" -> "put the bowl
+  on the plate" (0.86). Impossible actions on scene objects pass too ("fold the stove" -> "turn on the stove").
+  A similarity threshold sees sentence form, not whether the objects exist.
+- MiniLM refuses almost all invalid items, but mostly because it refuses a lot in general (all non-English
+  sentences sit low); its separation of invalid from valid is not better, its threshold is just stricter.
+- With 30 invalid dev sentences the thresholds are coarse; the per-group numbers rest on 12-33 test sentences.
+- Against the prediction (50% refused, 25% valid refused): LaBSE refuses more invalid items (67%) and fewer valid
+  ones on our sets (7-10%), but 50% on LIBERO-Para. Refusing not_in_scene commands needs knowledge of the objects,
+  the LLM selection (step 5B) can test that.
+
+## Results (2026-12-21, `scripts/analysis/collect_step5.py`, 3 seeds per arm)
+
+| arm | original | para1-3 | de | it | LIBERO-Para (4 sets) |
+|---|---|---|---|---|---|
+| official | 88.4 | 28.7 | 0.4 | 0.2 | 14.8 |
+| ctrl | 87.9 | 31.0 | 0.0 | 0.3 | 16.7 |
+| aug (EN paraphrases) | 84.8 | 55.6 | 0.4 | 2.1 | 38.1 |
+| multi (DE/IT translations, step 5C) | 78.9 | 32.6 | 43.0 | 19.0 | 22.6 |
+| **codeaug** (LaBSE code input, EN only) | 80.3 | **72.9** | **63.2** | **57.3** | **51.5** |
+
+Tests (hierarchical paired bootstrap, Holm within the family; results/step5.csv):
+
+| comparison | set | diff | 95% CI | Holm p |
+|---|---|---|---|---|
+| **primary** codeaug - aug | de+it | +59.0 | [+55.8, +62.1] | 5e-4 |
+| codeaug - aug | para1-3 | +17.3 | [+14.6, +20.2] | 5e-4 |
+| codeaug - aug | original | -4.5 | [-8.0, -1.2] | 0.010 |
+| codeaug - aug | LIBERO-Para (without lp_act task 6) | +13.9 | [+9.4, +18.5] | 5e-4 |
+| codeaug - multi | de+it | +29.2 | [+25.9, +32.5] | 5e-4 |
+
+Against the predictions: codeaug on DE/IT is below its English paraphrase level (60 vs 73), as predicted, but far
+from "clearly less" in absolute terms: zero-shot German/Italian goes from ~1% to 60%. Better than aug on English
+paraphrases: confirmed (+17). Cost: -4.5 points on the training sentence.

@@ -1,0 +1,9 @@
+family,kind,comparison,instructions,a_pct,b_pct,diff_pct,ci95,p,p_holm
+C,primary,multi - ctrl,de+it,31.0,0.1,30.9,"[+28.3, +33.5]",0.0001,0.0003
+C,secondary,multi - ctrl,original,78.9,87.9,-8.9,"[-12.7, -5.3]",0.0001,0.0003
+C,secondary,multi - aug,para1-3,32.6,55.6,-23.0,"[-25.5, -20.5]",0.0001,0.0003
+step6,primary,codeaug - aug,de+it,60.2,1.2,59.0,"[+55.8, +62.1]",0.0001,0.0005
+step6,secondary,codeaug - aug,para1-3,72.9,55.6,17.3,"[+14.6, +20.2]",0.0001,0.0005
+step6,secondary,codeaug - aug,original,80.3,84.8,-4.5,"[-8.0, -1.2]",0.0098,0.0098
+step6,secondary,codeaug - aug,LIBERO-Para*,52.0,38.1,13.9,"[+9.4, +18.5]",0.0001,0.0005
+step6,secondary,codeaug - multi,de+it,60.2,31.0,29.2,"[+25.9, +32.5]",0.0001,0.0005
