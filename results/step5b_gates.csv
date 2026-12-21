@@ -1,0 +1,5 @@
+comparison,measure,a,b,p,p_holm,ci95_cluster
+LLM - gate labse,invalid refused,81.6667,66.6667,0.0931,0.0931,"[-7, +37]"
+LLM - gate labse,valid handled correctly,99.0909,89.0909,0.001,0.0029,
+LLM - gate minilm,invalid refused,81.6667,95.0,0.0386,0.0771,"[-25, -2]"
+LLM - gate minilm,valid handled correctly,99.0909,54.5455,0.0,0.0,

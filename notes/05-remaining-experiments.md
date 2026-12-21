@@ -204,3 +204,22 @@ step, so 1 s is a pause before the robot moves, not a slower control loop. Pessi
 Against the author's predictions: "better on English, worse on the other languages" -> the reverse: on LIBERO-Para
 fewer correct (69 vs 79%) but far fewer wrong tasks (3.6 vs 20.7%), on other languages clearly better (German
 100 vs 50%). "Slower": yes, ~1.1 s vs ~10 ms. "Refuses ketchup in the fridge": yes (in both candidate settings).
+
+## B: empty-instruction rule and refusal statistics (2026-12-21, post hoc, `scripts/analysis/compare_gates.py`)
+
+Rule added after the test run (post hoc, deterministic, no tuning): an empty or whitespace-only instruction is
+refused without calling the LLM. It changes only the 3 empty test items. All methods with the scene's 10 tasks:
+
+| method | not_in_scene (15) | nonsense (33) | ambiguous (12) | all invalid (60) | valid handled correctly (110) | valid wrongly refused |
+|---|---|---|---|---|---|---|
+| LLM + rule | 87 [62, 96] | 88 [73, 95] | 58 [32, 81] | 82 [70, 89] | 99.1 | 0.0 |
+| LLM, no rule | 87 | 79 | 58 | 77 | 99.1 | 0.0 |
+| LaBSE gate | 7 [1, 30] | 82 [66, 91] | 100 [76, 100] | 67 [54, 77] | 89.1 | 10.9 |
+| MiniLM gate | 100 [80, 100] | 94 [80, 98] | 92 [65, 99] | 95 [86, 98] | 54.5 | 44.5 |
+
+(% refused, Wilson 95% intervals; valid = our paraphrases, de, it, fr1-3, zh1-3.) Exact McNemar, Holm over four:
+on valid sentences the LLM is better than both gates (+10.0 vs LaBSE, p 0.003; +44.5 vs MiniLM, p 2e-13); on
+invalid refusals the differences are not significant with 60 items (vs LaBSE +15, cluster-bootstrap CI over the
+20 items [-7, +37], p 0.09; vs MiniLM -13, [-25, -2], p 0.08). Reading: the MiniLM gate refuses more invalid
+requests only because it refuses almost half of the valid ones; the LLM is the only method that accepts nearly all
+valid sentences and still refuses most invalid ones, with its weak spot on ambiguous requests (58%).

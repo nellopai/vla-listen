@@ -82,8 +82,18 @@ the one meant, or answers none (prompt chosen on dev sentences, test run once). 
 | Chinese (30) | 100 / 0 / 0 | 100 / 0 | 77 / 0 / 23 |
 | LIBERO-Para test (3762) | 69.4 / 3.6 / 27.0 | 79.3 / 20.7 | 55.4 / 1.3 / 43.3 |
 
-With only the scene's 10 tasks as candidates, the LLM refuses 87% of requests about objects that are not in the
-scene (LaBSE gate: 7%), 79% of nonsense and 58% of ambiguous requests. Latency per instruction (laptop, warm,
+With only the scene's 10 tasks as candidates, plus a rule that refuses an empty instruction (added after the test
+run), % refused with Wilson 95% intervals:
+
+| method | objects not in scene (15) | nonsense (33) | ambiguous (12) | valid handled correctly (110) |
+|---|---|---|---|---|
+| LLM + empty rule | 87 [62, 96] | 88 [73, 95] | 58 [32, 81] | **99.1%** |
+| LaBSE gate | 7 [1, 30] | 82 [66, 91] | 100 [76, 100] | 89.1% |
+| MiniLM gate | 100 [80, 100] | 94 [80, 98] | 92 [65, 99] | 54.5% |
+
+On valid sentences the LLM beats both gates (exact McNemar, Holm p 0.003 and 2e-13); the differences on invalid
+requests are not significant with 60 items. The MiniLM gate refuses more invalid requests only because it also
+refuses 45% of the valid ones. Latency per instruction (laptop, warm,
 median): LLM 1145 ms (4B) / 817 ms (2B), lookup 7-19 ms. Details: `notes/05-remaining-experiments.md`.
 
 ## Multilingual code input and training on translations
