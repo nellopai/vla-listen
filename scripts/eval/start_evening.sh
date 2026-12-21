@@ -22,8 +22,8 @@ for S in para1 para2 para3 de it fr1 fr2 fr3 zh1 zh2 zh3 lp_act lp_comp1 lp_comp
     && log "rollouts $S done" || log "rollouts $S FAILED"
 done
 
-# 2. Qwen3.5-9B selection (needs the llm env from outputs/logs/llm_env_setup.log)
-source "$CONDA_SH"; conda activate llm || { log "no llm env, 9B skipped"; exit 0; }
+# 2. Qwen3.5-9B selection (venv on top of the libero env + bitsandbytes, flash-linear-attention; see llm_env_setup.log)
+source ~/vla-listen-run/llmvenv/bin/activate || { log "no llm venv, 9B skipped"; exit 0; }
 export CUDA_VISIBLE_DEVICES=$GPU
 python scripts/text_fixes/llm_select.py --model Qwen/Qwen3.5-9B --quant 4bit --split test --answer text \
   > outputs/logs/llm9b_all.txt 2>&1 && log "9B, 40 candidates done" || log "9B, 40 candidates FAILED"
