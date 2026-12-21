@@ -5,6 +5,7 @@ The pooling follows each model's published sentence-transformers configuration (
   - mean pooling with the "query: " prefix:  intfloat/multilingual-e5-small, intfloat/multilingual-e5-base
   - CLS pooling:  BAAI/bge-m3 (dense embedding)
   - CLS pooling + Dense(768->768, tanh), the model's 2_Dense layer:  sentence-transformers/LaBSE
+  - mean pooling, English only (control):  sentence-transformers/all-mpnet-base-v2
 All outputs are L2-normalised, so a dot product is the cosine similarity.
 """
 
@@ -18,6 +19,8 @@ ENCODERS = {
     "e5-base": ("intfloat/multilingual-e5-base", "mean", "query: "),
     "bge-m3": ("BAAI/bge-m3", "cls", ""),
     "labse": ("sentence-transformers/LaBSE", "cls_dense", ""),
+    # English-only control for the mechanism ablation (step 7): same output size as LaBSE, not multilingual
+    "mpnet-en": ("sentence-transformers/all-mpnet-base-v2", "mean", ""),
 }
 _cache = {}
 
@@ -44,7 +47,7 @@ def _load(name, device):
 
 
 def dim(name):
-    return {"minilm": 384, "mpnet": 768, "e5-small": 384, "e5-base": 768, "bge-m3": 1024, "labse": 768}[name]
+    return {"minilm": 384, "mpnet": 768, "e5-small": 384, "e5-base": 768, "bge-m3": 1024, "labse": 768, "mpnet-en": 768}[name]
 
 
 @torch.no_grad()

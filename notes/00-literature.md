@@ -90,3 +90,33 @@ states) or LADEV (2410.05191; SimplerEnv, RT-1/Octo/OpenVLA) tests SmolVLA. But 
 paired tests; a rollout comparison of fixes (paraphrase training vs. nearest-instruction lookup vs. a small local
 LLM rewriter) on paraphrased and multilingual instructions, with latency on consumer hardware. Already done:
 empty and wrong-task diagnosis (2611.38676), canonicalization on LIBERO-plus tags (2610.11231).
+
+## Third check (2026-12-21): frozen text encoders and multilingual fixes (for the code-input result)
+
+Read on the arXiv HTML pages (parts from a model summary of the truncated text are marked *unverified*).
+
+- **GSR** (Yin, Zhang et al., arXiv 2608.02497, Aug 2026, no venue) is the closest method: **frozen T5-large**
+  token states injected into SmolVLM's language positions (projection 1024 -> 960 + gated grounding attention;
+  native text replaced by a fixed sentence). SmolVLA on LIBERO-Para: native 72.0 / 4.5% (canonical / paraphrased),
+  native + T5 76.0 / 13.5%, GSR 78.0 / 49.1%. English only, no other languages; one training seed per
+  configuration; McNemar tests and bootstrap CIs *unverified*.
+- **Beyond English** (Chen, Li, Cao et al., arXiv 2606.15714, Jun 2026, no venue): LIBERO and SimplerEnv in zh, fr,
+  ru, ar and code-switched; OpenVLA-OFT, pi0.5, GR00T-style heads and others, no SmolVLA. OpenVLA-OFT drops ~29
+  points per language on average, **-89 on LIBERO-Goal**. Fix (MPCA): co-training with **translated** data plus a
+  loss aligning multilingual hidden states in a PCA subspace (*unverified* details: 50k translated COCO-VQA, LIBERO
+  averages en/zh/fr ~95/91/90). Needs target-language training data; no seeds or tests.
+- **When Does Language Matter?** (Dong et al., arXiv 2606.11906, ACL 2026): 10 languages, -30 to -50%; fix aligns
+  hidden states at language-sensitive steps (already listed above).
+- **DEM** (Sun, Liang, Zeng et al., arXiv 2609.18374, Sep 2026): frozen NeoBERT token states as the policy's
+  language input (RoboCasa, real xArm); encoder ablation: none 11.3%, one-hot 37.4%, T5-base 44.5%, multilingual
+  mmBERT 50.6%, NeoBERT frozen 55.6% (one training run each). English paraphrases in training, no other languages.
+- Older: RT-1 (frozen Universal Sentence Encoder), Octo (frozen T5), BC-Z (multilingual sentence encoder,
+  *unchecked*): pooled or token sentence embeddings were the standard language input before VLAs.
+
+**Where step 6 stands after this check:** a frozen text encoder in place of the VLM's own text input is not new
+(GSR for SmolVLA on paraphrases; DEM; pre-VLA policies). New, as far as we found: (1) **zero-shot cross-lingual
+transfer** with a frozen multilingual sentence encoder and English-only training (Beyond English and the ACL
+paper train on or align with translated data); (2) the direct comparison with training on translations
+(codeaug 60% vs multi 31% on de/it); (3) a pooled sentence vector as 4 code tokens (GSR and DEM use token
+sequences); (4) several training seeds and paired tests on SmolVLA. Must cite GSR prominently and compare with its
+SmolVLA LIBERO-Para numbers (different protocol: their native SmolVLA reaches only 72% canonical).

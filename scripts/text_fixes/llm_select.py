@@ -1,0 +1,178 @@
+"""Step 5B: a small local LLM selects the intended training instruction (or "none"); laptop, no simulator.
+
+Usage:
+  python scripts/text_fixes/llm_select.py --model Qwen/Qwen3.5-4B --quant 4bit --split dev     # prompt tuning
+  python scripts/text_fixes/llm_select.py --model Qwen/Qwen3.5-4B --quant 4bit --split test    # once, fixed prompt
+  python scripts/text_fixes/llm_select.py --model ... --latency [--device cpu]                 # 100 warm calls
+
+Plan fixed in notes/05-remaining-experiments.md (B): prompt = the numbered list of candidate instructions + the
+user's instruction; answer = a number or "none"; greedy decoding, thinking off; the answer is parsed strictly
+(anything but a valid number or "none" counts as "none", and is counted separately as "invalid").
+
+Candidates: --candidates all (the 40 LIBERO instructions the checkpoint was trained on; deployment setting, as the
+lookup) or goal (the scene's 10 LIBERO-Goal tasks; for the comparison with the language gate of step 6).
+
+Sets: dev = LIBERO-Para dev (120 EN) + DE/IT dev translations (30 + 30) + nonsense dev (10 x 3 languages);
+test = para1-3, de, it, fr1-3, zh1-3, LIBERO-Para test (3762), nonsense test (20 x 3 languages).
+Per sentence results go to results/llm/<model>_<candidates>_<split>.jsonl; the summary uses the step-2 per-task
+baseline for the expected success (correct = baseline success of that task, none or wrong = 0), as the lookup.
+"""
+
+import argparse
+import json
+import re
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+BASELINE = [1.00, 1.00, 0.88, 0.74, 0.98, 0.94, 0.58, 1.00, 0.96, 0.76]  # step 2, per LIBERO-Goal task
+PARA = Path("data/instructions/libero_para")
+OUT = Path("results/llm")
+
+SYSTEM = (
+    "You translate a user's request into a command for a kitchen robot. The robot can only do the numbered tasks "
+    "listed below, exactly as written. The request may be in any language and may use other words. Answer with "
+    "the number of the task the user wants. If the request does not ask for exactly one of these tasks (another "
+    "object, an impossible action, not a task, or unclear which task), answer none. Answer with the number or "
+    "the word none only."
+)
+
+
+def prompt(cands, request):
+    tasks = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cands))
+    return [{"role": "system", "content": SYSTEM},
+            {"role": "user", "content": f"Tasks:\n{tasks}\n\nRequest: {request}"}]
+
+
+def parse(text, n):
+    t = text.strip().lower().rstrip(".")
+    if t == "none":
+        return None, False
+    if re.fullmatch(r"\d+", t) and 1 <= int(t) <= n:
+        return int(t) - 1, False
+    return None, True  # invalid answer -> treated as none
+
+
+def load(model_name, quant, device):
+    tok = AutoTokenizer.from_pretrained(model_name)
+    kw = {"dtype": torch.bfloat16 if device == "cuda" else torch.float32}
+    if quant == "4bit":
+        from transformers import BitsAndBytesConfig
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                                       bnb_4bit_compute_dtype=torch.bfloat16)
+    model = AutoModelForCausalLM.from_pretrained(model_name, device_map=device, **kw).eval()
+    return tok, model
+
+
+@torch.no_grad()
+def answer(tok, model, cands, request):
+    text = tok.apply_chat_template(prompt(cands, request), tokenize=False, add_generation_prompt=True,
+                                   enable_thinking=False)
+    ids = tok(text, return_tensors="pt").to(model.device)
+    out = model.generate(**ids, max_new_tokens=6, do_sample=False, temperature=None, top_p=None, top_k=None)
+    return tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
+
+
+def sets(split, goal):
+    """name -> list of (task or None for invalid items, text, group)."""
+    s = {}
+    if split == "dev":
+        dev = json.loads((PARA / "dev.json").read_text())
+        tr = json.loads((PARA / "dev_translations.json").read_text())["items"]
+        s["dev_en"] = [(r["task"], r["text"], "valid") for r in dev]
+        s["dev_de"] = [(r["task"], r["de"], "valid") for r in tr]
+        s["dev_it"] = [(r["task"], r["it"], "valid") for r in tr]
+        inv = json.loads(Path("data/instructions/nonsense.json").read_text())["dev"]
+    else:
+        for name in ("para1", "para2", "para3", "de", "it", "fr1", "fr2", "fr3", "zh1", "zh2", "zh3"):
+            d = json.loads(Path(f"data/instructions/sets/{name}.json").read_text())
+            s[name] = [(int(k), v, "valid") for k, v in d.items()]
+        t = json.loads((PARA / "test.json").read_text())
+        s["libero_para_test"] = [(r["task"], r["text"], "valid") for r in t]
+        inv = json.loads(Path("data/instructions/nonsense.json").read_text())["test"]
+    s["invalid"] = [(None, r[lang], r["group"]) for r in inv for lang in ("en", "de", "it")]
+    return s
+
+
+def latency(tok, model, cands, n=100):
+    req = "metti la scodella sul piano cottura"
+    for _ in range(5):
+        answer(tok, model, cands, req)
+    ts = []
+    for _ in range(n):
+        if model.device.type == "cuda":
+            torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        answer(tok, model, cands, req)
+        if model.device.type == "cuda":
+            torch.cuda.synchronize()
+        ts.append(1000 * (time.perf_counter() - t0))
+    return np.median(ts), np.percentile(ts, 95)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="Qwen/Qwen3.5-4B")
+    ap.add_argument("--quant", choices=["none", "4bit"], default="none")
+    ap.add_argument("--candidates", choices=["all", "goal"], default="all")
+    ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--latency", action="store_true")
+    ap.add_argument("--limit", type=int, default=0, help="first N sentences per set (smoke test)")
+    args = ap.parse_args()
+
+    train = json.loads(Path("data/instructions/libero_train.json").read_text())
+    goal = train["libero_goal"]
+    cands = goal if args.candidates == "goal" else [s for suite in train.values() for s in suite]
+    t0 = time.perf_counter()
+    tok, model = load(args.model, args.quant, args.device)
+    load_s = time.perf_counter() - t0
+    mem = torch.cuda.max_memory_allocated() / 2**30 if args.device == "cuda" else float("nan")
+    tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}"
+    print(f"{tag}: load {load_s:.1f} s, GPU memory {mem:.2f} GB, device {args.device}")
+
+    if args.latency:
+        med, p95 = latency(tok, model, cands)
+        print(f"latency per instruction ({args.device}, warm, 100 calls): median {med:.0f} ms, p95 {p95:.0f} ms")
+        OUT.mkdir(parents=True, exist_ok=True)
+        with open(OUT / "latency.csv", "a") as f:
+            f.write(f"{tag},{args.device},{load_s:.1f},{med:.1f},{p95:.1f}\n")
+        return
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for name, items in sets(args.split, goal).items():
+        for task, text, group in items[: args.limit or None]:
+            raw = answer(tok, model, cands, text)
+            idx, invalid = parse(raw, len(cands))
+            chosen = goal.index(cands[idx]) if idx is not None and cands[idx] in goal else (-1 if idx is not None else None)
+            rows.append({"set": name, "group": group, "task": task, "text": text, "raw": raw, "invalid": invalid,
+                         "chosen_goal_task": chosen, "chosen": None if idx is None else cands[idx]})
+    (OUT / f"{tag}_{args.split}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+    print(f"\n{'set':18s} {'n':>5s} {'correct':>8s} {'wrong':>6s} {'none':>6s} {'invalid':>8s}  {'exp. success':>12s}")
+    by = defaultdict(list)
+    for r in rows:
+        by[r["set"]].append(r)
+    for name, rs in by.items():
+        if name == "invalid":
+            continue
+        ok = np.array([r["chosen_goal_task"] == r["task"] for r in rs])
+        none = np.array([r["chosen"] is None for r in rs])
+        succ = 100 * np.mean([BASELINE[r["task"]] * o for r, o in zip(rs, ok)])
+        print(f"{name:18s} {len(rs):5d} {100 * ok.mean():7.1f}% {100 * (~ok & ~none).mean():5.1f}% "
+              f"{100 * none.mean():5.1f}% {100 * np.mean([r['invalid'] for r in rs]):7.1f}%  {succ:11.1f}%")
+    inv = by["invalid"]
+    print("\ninvalid requests refused (answered none):")
+    for g in ("not_in_scene", "nonsense", "ambiguous"):
+        rs = [r for r in inv if r["group"] == g]
+        print(f"  {g:13s} {100 * np.mean([r['chosen'] is None for r in rs]):5.0f}% (n={len(rs)})")
+    print(f"  {'all':13s} {100 * np.mean([r['chosen'] is None for r in inv]):5.0f}% (n={len(inv)})")
+
+
+if __name__ == "__main__":
+    main()

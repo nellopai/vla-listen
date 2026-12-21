@@ -116,6 +116,9 @@ if __name__ == "__main__":
     is_code = "/code" in policy_path
     if is_code != (os.environ.get("CODE_INPUT") == "1"):
         sys.exit(f"[eval_instructions] CODE_INPUT={os.environ.get('CODE_INPUT')} does not match policy {policy_path}")
+    want = "mpnet-en" if "/codeen" in policy_path else "labse"
+    if is_code and os.environ.get("CODE_ENCODER", "labse") != want:  # same output size: a mix-up would not fail
+        sys.exit(f"[eval_instructions] CODE_ENCODER={os.environ.get('CODE_ENCODER')} but policy {policy_path} needs {want}")
     if is_code:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code_input"))
         import code_smolvla  # noqa: F401  (installs the code input, CODE_INPUT=1)

@@ -29,9 +29,11 @@ for RUN in "$@"; do
     div) P=0.5; POOL=data/instructions/train_paraphrases_diverse.json ;;
     code) P=1.0 ;;      # step 6: multilingual code input, training sentences only
     codeaug) P=0.5 ;;   # step 6: multilingual code input, same data as aug (the input is the only difference)
+    codeen) P=0.5 ;;    # step 7 ablation: as codeaug, English-only encoder (all-mpnet-base-v2) instead of LaBSE
     *) echo "unknown run $RUN"; exit 1 ;;
   esac
   if [[ $MODE == code* ]]; then export CODE_INPUT=1; else unset CODE_INPUT; fi  # read by train and eval scripts
+  if [[ $MODE == codeen ]]; then export CODE_ENCODER=mpnet-en; else export CODE_ENCODER=labse; fi
   if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 16 h)
     for i in $(seq 1 96); do
       grep -q "Italian: reviewed by the author" $POOL && break
@@ -54,6 +56,7 @@ for RUN in "$@"; do
     POLICY=$POL PREFIX=$RUN bash scripts/eval/run_instructions.sh $COND 50 $GPU "" $FILE
     echo "$(date +%F' '%H:%M) $RUN $COND done" >> $PROG
   done
+  [[ ${SKIP_LP:-0} == 1 ]] && continue  # step 7 ablation: languages only, no LIBERO-Para sets
   for F in data/instructions/libero_para/rollout_sets/lp_*.json; do
     S=$(basename $F .json)
     [[ -f outputs/eval/${RUN}_goal_${S}_n25/eval_info.json ]] && continue

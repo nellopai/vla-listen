@@ -88,8 +88,9 @@ planned.
 |---|---|---|
 | A | measured lookup success vs estimate on LIBERO-Para | |
 | A | success when the lookup picks a sentence from another suite | |
-| B | LLM selection vs lookup on LIBERO-Para (renamed objects) | |
-| B | LLM latency on the laptop GPU, per instruction | |
+| B | LLM selection vs lookup on LIBERO-Para (renamed objects) | better on English, worse on the other languages |
+| B | LLM latency on the laptop GPU, per instruction | slower than the lookup |
+| B | LLM refuses requests about objects not in the scene ("ketchup in the fridge") | yes |
 | C | translated training on German/Italian (ctrl ~0%) | |
 | D | diverse training on our paraphrases (aug 56%) and on LIBERO-Para | |
 
@@ -137,3 +138,5 @@ differ between success and failure). On de and it, every correctly matched task 
 LIBERO-Para sets (25 episodes) are compared with the first 25 of a 50-episode run, so the stream differs from the
 second task on. Consequence: episodes are paired by initial state, not by noise; the paired bootstrap stays valid
 (the noise adds variance, no bias), but per-episode identity is only expected for identical runs.
+
+B predictions given by the author on 2026-12-21 at ~10:45, before any LLM output was seen.

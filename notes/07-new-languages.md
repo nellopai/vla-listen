@@ -1,0 +1,78 @@
+# Step 7: held-out languages (French, Chinese)
+
+Status: plan (2026-12-21). Sets written, leak-checked; back-translation checks done; rollouts started 2026-12-21 10:25 (French first, then Chinese).
+
+## Why
+
+Step 6 showed codeaug (frozen LaBSE code input, English-only training) at ~60% on German and Italian, zero-shot.
+Two weaknesses a reviewer can raise:
+1. **Selection:** LaBSE was chosen on German and Italian dev sentences (encoder screening, notes/06). The test
+   sentences were untouched, but the languages helped pick the encoder.
+2. **Few sentences:** 10 test sentences per language, one per task; the bootstrap resamples seeds and episodes, not
+   sentences, and per-sentence success ranges from 0% to 98%.
+
+A language that played no role so far answers (1); more sentences per language answer (2). French is a close,
+held-out language; Chinese has another script and no shared words with English, so success cannot come from
+overlapping tokens.
+
+## Sets (`data/instructions/sets/fr1-3.json`, `zh1-3.json`)
+
+3 sets x 10 tasks per language, 30 sentences per language, styles as para1-3: set 1 close to a direct translation,
+set 2 polite forms and questions, set 3 other words and structures (e.g. "开火", "le bol va sur la cuisinière").
+Written by an LLM (Claude) on 2026-12-21; no native-speaker review (the author speaks neither language). Checked by
+independent machine back-translation into English, done by the author before any rollout: French 2026-12-21, all
+30 sentences name the intended task (none changed); Chinese 2026-12-21, all 30 name the intended task (none
+changed; "开火" comes back as "turn on the heat"). Leak check: the English and DE/IT training pools
+contain none of them (only the known lp_act task 6 leak, unchanged).
+
+## Runs (`scripts/eval/run_new_languages.sh`, remote, no training)
+
+25 episodes per task (one batch, same seed and initial states as the LIBERO-Para sets), 6 sets per run:
+official, aug_s1000-3000, codeaug_s1000-3000 (42 evaluations, ~14 min each, ~5 h on two GPUs); multi_s1000-3000
+last in the queue if time allows (does German/Italian training help French?).
+
+## Analyses fixed before results
+
+- **Primary:** codeaug - aug on French + Chinese pooled (6 sets), hierarchical paired bootstrap over seeds and
+  episodes, as in steps 4-6.
+- **Secondary (Holm with the primary):** codeaug - aug on French; on Chinese.
+- **Sentence-level (new, answers weakness 2):** codeaug success per sentence (30 per language, mean over seeds);
+  report the spread, and a bootstrap that also resamples sentences (tasks fixed, sentence drawn among the 3 sets
+  of that task) for the codeaug - aug difference on each language. Applied to de/it as well is not possible (one
+  sentence per task).
+- Descriptive: codeaug on French/Chinese vs its level on German/Italian (60%) and on English paraphrases (73%).
+- Lookup and gate (laptop, no rollouts): LaBSE lookup accuracy and gate refusals on the new sets, with the
+  thresholds fixed in step 6.
+
+## Predictions (author, before results)
+
+| question | prediction |
+|---|---|
+| codeaug on French | no clue |
+| codeaug on Chinese | no clue |
+| aug (English word embeddings) on French / Chinese | no clue |
+| multi (DE/IT training) on French | |
+
+## Mechanism ablation: English-only encoder (`codeen`, planned 2026-12-21)
+
+Question: is the multilingual transfer of codeaug caused by the multilingual encoder, or by the code-token input
+itself (fewer tokens, an adapter, a pooled sentence vector)? `codeen` = codeaug with `all-mpnet-base-v2` (English
+only, same 768-d output as LaBSE) instead of LaBSE; same data (step-4 English pool, P_ORIG 0.5), recipe (5000 steps)
+and seeds 1000/2000/3000. Evaluated on original, para1-3, de, it (50 episodes per task) and fr1-3, zh1-3 (25).
+LIBERO-Para sets skipped (the question is about languages). Start: `scripts/train/start_step7.sh` (smoke test,
+then each GPU starts after its language evaluations; done around 01:00 on 2026-12-22).
+
+Analyses fixed before results:
+- **Primary:** codeaug - codeen on de + it + fr + zh pooled (hierarchical paired bootstrap; the four languages
+  concatenated per run). If the encoder is the cause, codeen should fall towards aug (~1%).
+- **Secondary (Holm with the primary):** codeen - aug on English paraphrases (does the code input alone help
+  English robustness?); codeaug - codeen on English paraphrases.
+- Caveat to state: all-mpnet-base-v2 differs from LaBSE in more than language coverage (training data, size,
+  pooling), so this isolates "multilingual encoder vs English encoder", not language coverage alone.
+
+| question | author's prediction |
+|---|---|
+| codeen on German/Italian/French/Chinese | no clue |
+| codeen on English paraphrases (codeaug 73%, aug 56%) | no clue |
+
+Predictions above given by the author on 2026-12-21 at ~10:45 ("no clue"), before any step-7 result was shown.
