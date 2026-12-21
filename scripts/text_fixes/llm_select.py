@@ -33,7 +33,7 @@ BASELINE = [1.00, 1.00, 0.88, 0.74, 0.98, 0.94, 0.58, 1.00, 0.96, 0.76]  # step 
 PARA = Path("data/instructions/libero_para")
 OUT = Path("results/llm")
 
-SYSTEM_TEXT = (  # version 3 (dev, final): v1 refused renamed objects; v2 refused when similar tasks existed
+SYSTEM_TEXT_V3 = (  # version 3 (dev): v1 refused renamed objects; v2 refused when similar tasks existed
     "You translate a user's request into a command for a kitchen robot. The robot can only do the tasks listed "
     "below, exactly as written. The request may be in any language. It may be polite, indirect or a question, and "
     "it may call an object by another name, a synonym or a more specific description; that is still the same "
@@ -43,6 +43,15 @@ SYSTEM_TEXT = (  # version 3 (dev, final): v1 refused renamed objects; v2 refuse
     "look similar, pick the closest one. Answer with the copied task or "
     "the word none only."
 )
+
+SYSTEM_TEXT_V4 = (  # version 4 (post hoc, tuned on dev incl. ambiguous_dev.json): explicit rule for vague requests
+    SYSTEM_TEXT_V3.replace(" Answer with the copied task or the word none only.", "")
+    + " A request is vague, and the answer is none, when it uses words like it, this, that, there or the other one "
+    "without naming the object, when it names an object but not where it should go, or when it could mean two or "
+    "more different tasks (for example a drawer without saying which one). Answer with the copied task or the "
+    "word none only."
+)
+SYSTEM_TEXT = SYSTEM_TEXT_V3
 
 SYSTEM = (
     "You translate a user's request into a command for a kitchen robot. The robot can only do the numbered tasks "
@@ -114,6 +123,7 @@ def sets(split, goal):
         s["dev_de"] = [(r["task"], r["de"], "valid") for r in tr]
         s["dev_it"] = [(r["task"], r["it"], "valid") for r in tr]
         inv = json.loads(Path("data/instructions/nonsense.json").read_text())["dev"]
+        inv += json.loads(Path("data/instructions/ambiguous_dev.json").read_text())["dev"]  # prompt v4 tuning
     else:
         for name in ("para1", "para2", "para3", "de", "it", "fr1", "fr2", "fr3", "zh1", "zh2", "zh3"):
             d = json.loads(Path(f"data/instructions/sets/{name}.json").read_text())
@@ -150,11 +160,13 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--latency", action="store_true")
     ap.add_argument("--answer", choices=["number", "text"], default="number")
+    ap.add_argument("--prompt", choices=["v3", "v4"], default="v3", help="copy-answer prompt version")
     ap.add_argument("--skip", default="", help="comma-separated sets to leave out, e.g. libero_para_test")
     ap.add_argument("--limit", type=int, default=0, help="first N sentences per set (smoke test)")
     args = ap.parse_args()
-    global ANSWER
+    global ANSWER, SYSTEM_TEXT
     ANSWER = args.answer
+    SYSTEM_TEXT = SYSTEM_TEXT_V4 if args.prompt == "v4" else SYSTEM_TEXT_V3
 
     train = json.loads(Path("data/instructions/libero_train.json").read_text())
     goal = train["libero_goal"]
@@ -163,7 +175,7 @@ def main():
     tok, model = load(args.model, args.quant, args.device)
     load_s = time.perf_counter() - t0
     mem = torch.cuda.max_memory_allocated() / 2**30 if args.device == "cuda" else float("nan")
-    tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}_{args.answer}"
+    tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}_{args.answer}{'_v4' if args.prompt == 'v4' else ''}"
     print(f"{tag}: load {load_s:.1f} s, GPU memory {mem:.2f} GB, device {args.device}")
 
     if args.latency:

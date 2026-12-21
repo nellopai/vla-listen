@@ -1,0 +1,20 @@
+Qwen3.5-4B-4bit_goal_text_v4: load 9.0 s, GPU memory 3.13 GB, device cuda
+
+set                    n  correct  wrong   none  invalid  exp. success
+para1                 10   100.0%   0.0%   0.0%     0.0%         88.4%
+para2                 10   100.0%   0.0%   0.0%     0.0%         88.4%
+para3                 10    90.0%   0.0%  10.0%     0.0%         78.4%
+de                    10   100.0%   0.0%   0.0%     0.0%         88.4%
+it                    10    90.0%  10.0%   0.0%     0.0%         80.8%
+fr1                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+fr2                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+fr3                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh1                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh2                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh3                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+
+invalid requests refused (answered none):
+  not_in_scene     87% (n=15)
+  nonsense         79% (n=33)
+  ambiguous       100% (n=12)
+  all              85% (n=60)

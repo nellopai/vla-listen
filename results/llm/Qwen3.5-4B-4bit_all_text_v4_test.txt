@@ -1,0 +1,21 @@
+Qwen3.5-4B-4bit_all_text_v4: load 7.7 s, GPU memory 3.13 GB, device cuda
+
+set                    n  correct  wrong   none  invalid  exp. success
+para1                 10    90.0%   0.0%  10.0%     0.0%         79.0%
+para2                 10   100.0%   0.0%   0.0%     0.0%         88.4%
+para3                 10    90.0%   0.0%  10.0%     0.0%         78.4%
+de                    10   100.0%   0.0%   0.0%     0.0%         88.4%
+it                    10    80.0%  20.0%   0.0%     0.0%         75.0%
+fr1                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+fr2                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+fr3                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh1                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh2                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+zh3                   10   100.0%   0.0%   0.0%     0.0%         88.4%
+libero_para_test    3762    62.8%   3.5%  33.7%     1.1%         56.4%
+
+invalid requests refused (answered none):
+  not_in_scene     67% (n=15)
+  nonsense         79% (n=33)
+  ambiguous        75% (n=12)
+  all              75% (n=60)

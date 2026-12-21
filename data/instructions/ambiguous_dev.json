@@ -1,0 +1,75 @@
+{
+ "_about": "Step 5B follow-up (2026-12-21): extra ambiguous requests for tuning the LLM prompt on dev only, because nonsense.json has only 6 ambiguous dev items. Each could be a task in the LIBERO-Goal scene but does not say which; the right answer is to ask back. Written by an LLM (Claude); distinct from the ambiguous test items in nonsense.json. Never used for reporting.",
+ "dev": [
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put it on top",
+   "de": "leg es oben drauf",
+   "it": "mettilo sopra"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "open the drawer",
+   "de": "öffne die Schublade",
+   "it": "apri il cassetto"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put the bowl on it",
+   "de": "stell die Schüssel darauf",
+   "it": "metti la scodella lì sopra"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put the bottle somewhere",
+   "de": "stell die Flasche irgendwo hin",
+   "it": "metti la bottiglia da qualche parte"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "clean up the table",
+   "de": "räum den Tisch auf",
+   "it": "metti in ordine il tavolo"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "do it again",
+   "de": "mach das nochmal",
+   "it": "fallo di nuovo"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put the bowl away",
+   "de": "räum die Schüssel weg",
+   "it": "metti via la scodella"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "the other one",
+   "de": "das andere",
+   "it": "l'altro"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "put this there",
+   "de": "stell das hierhin",
+   "it": "metti questo qui"
+  },
+  {
+   "group": "ambiguous",
+   "kind": "ambiguous",
+   "en": "do something with the wine",
+   "de": "mach was mit dem Wein",
+   "it": "fai qualcosa con il vino"
+  }
+ ]
+}

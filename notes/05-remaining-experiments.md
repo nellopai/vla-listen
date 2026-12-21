@@ -223,3 +223,32 @@ invalid refusals the differences are not significant with 60 items (vs LaBSE +15
 20 items [-7, +37], p 0.09; vs MiniLM -13, [-25, -2], p 0.08). Reading: the MiniLM gate refuses more invalid
 requests only because it refuses almost half of the valid ones; the LLM is the only method that accepts nearly all
 valid sentences and still refuses most invalid ones, with its weak spot on ambiguous requests (58%).
+
+## B: prompt v4 for ambiguous requests (2026-12-21, post hoc, decided before the v4 test run)
+
+v3 refused only 58% of ambiguous test requests, and the dev set had only 6 ambiguous items, so a new dev set was
+written (`data/instructions/ambiguous_dev.json`, 10 items x EN/DE/IT, distinct from the test items). v4 adds an
+explicit rule for vague requests (pronouns without an object, object without a place, could mean several tasks).
+Dev, 10 candidates (correct / wrong / none on valid; refused on invalid):
+
+| prompt | EN dev | DE dev | IT dev | ambiguous (36) | all invalid (60) | utility (correct - 5 x (wrong + invalid accepted)) |
+|---|---|---|---|---|---|---|
+| v3 | 85 / 1 / 14 | 97 / 0 / 3 | 93 / 0 / 7 | 53% | 65% | 49 |
+| v4 | 70 / 1 / 29 | 90 / 3 / 7 | 87 / 0 / 13 | 72% | 77% | 57 |
+
+Decision rule (the gate's, cost 5) picks v4. v4 is run once on the test split (10 and 40 candidates). Reporting:
+v3 stays the pre-specified result; v4 is reported as a post-hoc second run, with the trade-off stated (v4 refuses
+more vague requests and more valid English rewordings, like a stricter gate threshold).
+
+**v4 test results (2026-12-21, the declared second run):**
+
+| | v3 (pre-specified) | v4 (post hoc) |
+|---|---|---|
+| 10 candidates: ambiguous / all invalid refused | 58 / 77% (82% with empty rule) | **100 / 85%** |
+| 10 candidates: valid sentences correct (110) | 99.1% | 98.2% |
+| 40 candidates: LIBERO-Para test correct / wrong / none | 69.4 / 3.6 / 27.0 | 62.8 / 3.5 / 33.7 |
+| 40 candidates: ambiguous / all invalid refused | 67 / 73% | 75 / 75% |
+
+v4 behaves like a stricter threshold: it refuses every ambiguous request in the scene setting, at the price of
+6.6 points fewer accepted LIBERO-Para rewordings (more "none", wrong tasks unchanged). Paper: v3 is the main
+result; v4 shows that the LLM's refusal behaviour can be steered by the prompt, with the same trade-off as a gate.

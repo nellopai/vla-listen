@@ -91,7 +91,10 @@ run), % refused with Wilson 95% intervals:
 | LaBSE gate | 7 [1, 30] | 82 [66, 91] | 100 [76, 100] | 89.1% |
 | MiniLM gate | 100 [80, 100] | 94 [80, 98] | 92 [65, 99] | 54.5% |
 
-On valid sentences the LLM beats both gates (exact McNemar, Holm p 0.003 and 2e-13); the differences on invalid
+A stricter prompt (v4, tuned afterwards on extra ambiguous dev requests, test run once more) refuses 100% of the
+ambiguous test requests (85% of all invalid ones), but accepts 6.6 points fewer LIBERO-Para rewordings.
+
+On valid sentences the LLM (v3) beats both gates (exact McNemar, Holm p 0.003 and 2e-13); the differences on invalid
 requests are not significant with 60 items. The MiniLM gate refuses more invalid requests only because it also
 refuses 45% of the valid ones. Latency per instruction (laptop, warm,
 median): LLM 1145 ms (4B) / 817 ms (2B), lookup 7-19 ms. Details: `notes/05-remaining-experiments.md`.
