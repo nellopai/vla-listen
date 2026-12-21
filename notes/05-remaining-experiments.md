@@ -130,4 +130,10 @@ episodes successful, also when the chosen sentence came from another suite. Look
 de 15.6%, it 35.4%, LIBERO-Para sets 36-90%.
 Pipeline check not exact: on correctly matched tasks 96.0% of episodes are identical to the `original` run (100% on
 para1-3, 90-93% elsewhere), so rollouts are not bit-reproducible across runs with a different set of sentences;
-the means agree. Cause not investigated yet (open).
+the means agree. Cause (checked 2026-12-21): the run is seeded once, and SmolVLA draws its flow-matching noise
+from the global RNG, so a task's episodes depend on how many random numbers the earlier tasks used (episode lengths
+differ between success and failure). On de and it, every correctly matched task before the first wrong match is
+100% identical to `original`, every later one differs (78-96%; tasks that always succeed agree anyway). The
+LIBERO-Para sets (25 episodes) are compared with the first 25 of a 50-episode run, so the stream differs from the
+second task on. Consequence: episodes are paired by initial state, not by noise; the paired bootstrap stays valid
+(the noise adds variance, no bias), but per-episode identity is only expected for identical runs.

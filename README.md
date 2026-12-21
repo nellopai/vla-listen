@@ -62,6 +62,24 @@ sentences). Multilingual model `paraphrase-multilingual-MiniLM-L12-v2`, all 40 L
 Rewording the action is almost free for the lookup (98% on LIBERO-Para); renamed objects ("vessel", "hob") are
 what breaks it. Details: `notes/03-test-time-fixes.md`.
 
+**Multilingual code input** (plan step 5): a frozen multilingual sentence encoder (LaBSE) turns the instruction into 4
+"code tokens" that replace SmolVLA's word embeddings; only a small adapter is trained, with the same English data
+and recipe as `aug`. Compared with training on German/Italian translations (`multi`). 3 seeds per arm:
+
+| instruction | ctrl | aug (EN paraphrases) | multi (DE/IT translations) | **codeaug** (code input, EN only) |
+|---|---|---|---|---|
+| training instruction | 87.9% | 84.8% | 78.9% | 80.3% |
+| English paraphrases (ours) | 31.0% | 55.6% | 32.6% | **72.9%** |
+| German / Italian | 0.0 / 0.3% | 0.4 / 2.1% | 43.0 / 19.0% | **63.2 / 57.3%** |
+| LIBERO-Para (4 rollout sets) | 16.7% | 38.1% | 22.6% | **51.5%** |
+
+codeaug - aug on German + Italian: **+59.0** [+55.8, +62.1] (primary, Holm p < 1e-3); on English paraphrases +17.3,
+on LIBERO-Para +13.9, on the training sentence -4.5 [-8.0, -1.2]. Trained on English only, the policy follows
+German and Italian instructions zero-shot. The measured lookup (official checkpoint rolled out with the sentence
+the lookup returns) matches its estimate on every set, and a wrong match never succeeded (0/650 episodes). A
+training-free language gate on the same encoder refuses gibberish and ambiguous requests but not sensible requests
+about objects that are not in the scene. Details: `notes/05-remaining-experiments.md`, `notes/06-code-input.md`.
+
 ## Setup
 
 **Model:** SmolVLA (`lerobot/smolvla_base`, 450M parameters), fine-tuned with [LeRobot](https://huggingface.co/docs/lerobot); steps 2 and 4 start from the official LIBERO checkpoint `lerobot/smolvla_libero`.
@@ -78,9 +96,9 @@ Latency of the text-side fixes is measured on the laptop.
 | 0 | Literature: what is known about VLA robustness to instruction changes; find the open angle | done (`notes/00-literature.md`) |
 | 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
 | 2 | Instruction sets: paraphrases, German, Italian, plus empty and wrong-task instructions as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task: named task done in 90% (`notes/02-instructions.md`) |
-| 3 | Test-time fixes: nearest-instruction lookup (with a reject option) and a small local LLM that selects the intended instruction; success and added latency | lookup done (`notes/03-test-time-fixes.md`); rollouts on LIBERO-Para running; LLM selection and latency next |
-| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions running (`notes/05-remaining-experiments.md`) |
-| 5 | Multilingual code input: a frozen multilingual encoder (LaBSE) feeds 4 code tokens into SmolVLA in place of the word embeddings, trained on English only; plus a language gate that refuses nonsense before inference | encoder chosen, smoke-tested; 3 runs queued (`notes/06-code-input.md`) |
+| 3 | Test-time fixes: nearest-instruction lookup (with a reject option) and a small local LLM that selects the intended instruction; success and added latency | lookup done and measured in rollouts (`notes/03-test-time-fixes.md`, `notes/05-remaining-experiments.md`); LLM selection and latency next |
+| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions: German/Italian 31% (`notes/05-remaining-experiments.md`) |
+| 5 | Multilingual code input: a frozen multilingual encoder (LaBSE) feeds 4 code tokens into SmolVLA in place of the word embeddings, trained on English only; plus a language gate that refuses nonsense before inference | done: German/Italian 1% -> 60% zero-shot, paraphrases 56% -> 73%; gate evaluated (`notes/06-code-input.md`) |
 | 6 | Write-up | |
 
 Evaluation follows the first study: fixed start positions, three training seeds for headline configurations,
@@ -93,7 +111,8 @@ data/instructions/      training sentences (libero_train.json), step-4 training 
                         LIBERO-Para dev/test split, German/Italian dev translations, rollout sets (libero_para/)
 scripts/eval/           rollouts: baseline, instruction conditions, LIBERO-Para sets (remote GPU)
 scripts/train/          step 4: paraphrase fine-tuning, run queue, unattended start, leak check
-scripts/text_fixes/     lookup, reject thresholds, LIBERO-Para extraction (laptop, no simulator)
+scripts/text_fixes/     lookup, reject thresholds, language gate, LIBERO-Para extraction (laptop, no simulator)
+scripts/code_input/     step 6: multilingual encoders, code-input patch for SmolVLA, encoder screening
 scripts/analysis/       results tables and significance tests from results/runs/
 results/                per-episode results (runs/) and summary tables (*.csv)
 notes/                  one note per step: plan, decisions, predictions, results
@@ -113,6 +132,9 @@ Environment: conda env with Python 3.12 and LeRobot 0.7.0 with the `libero` and 
 3. Lookup (step 3): `python scripts/text_fixes/extract_libero_para.py` (after downloading LIBERO-Para, see the
    script), `python scripts/text_fixes/lookup.py --model <model> --candidates all`,
    `python scripts/text_fixes/lookup_reject.py`.
+4. Translated training, measured lookup, code input (steps 5-6): `CONDA_SH=... bash scripts/train/start_step5.sh` on
+   the GPU machine, then `python scripts/analysis/collect_step5.py`; language gate:
+   `python scripts/text_fixes/gate.py --encoder labse`.
 
 ## License
 
