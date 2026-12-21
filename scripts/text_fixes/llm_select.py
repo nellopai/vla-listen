@@ -33,6 +33,17 @@ BASELINE = [1.00, 1.00, 0.88, 0.74, 0.98, 0.94, 0.58, 1.00, 0.96, 0.76]  # step 
 PARA = Path("data/instructions/libero_para")
 OUT = Path("results/llm")
 
+SYSTEM_TEXT = (  # version 3 (dev, final): v1 refused renamed objects; v2 refused when similar tasks existed
+    "You translate a user's request into a command for a kitchen robot. The robot can only do the tasks listed "
+    "below, exactly as written. The request may be in any language. It may be polite, indirect or a question, and "
+    "it may call an object by another name, a synonym or a more specific description; that is still the same "
+    "object. Choose the one task the user most likely means and answer by copying it word for word. Answer none "
+    "only if the request is not a task, clearly asks for an object or action that appears in none of the tasks "
+    "(not just another word for one of them), or does not say which object or place is meant. If several tasks "
+    "look similar, pick the closest one. Answer with the copied task or "
+    "the word none only."
+)
+
 SYSTEM = (
     "You translate a user's request into a command for a kitchen robot. The robot can only do the numbered tasks "
     "listed below, exactly as written. The request may be in any language and may use other words. Answer with "
@@ -42,14 +53,30 @@ SYSTEM = (
 )
 
 
+ANSWER = "number"  # set from --answer: "number" (plan) or "text" (copy the task; chosen on dev, see notes/05)
+
+
 def prompt(cands, request):
+    if ANSWER == "text":
+        tasks = "\n".join(f"- {c}" for c in cands)
+        return [{"role": "system", "content": SYSTEM_TEXT},
+                {"role": "user", "content": f"Tasks:\n{tasks}\n\nRequest: {request}"}]
     tasks = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cands))
     return [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Tasks:\n{tasks}\n\nRequest: {request}"}]
 
 
-def parse(text, n):
+def norm(t):
+    return re.sub(r"\s+", " ", t.strip().lower().strip("\"'`-* ").rstrip("."))
+
+
+def parse(text, n, cands=None):
     t = text.strip().lower().rstrip(".")
+    if ANSWER == "text":
+        if norm(text) == "none":
+            return None, False
+        hits = [i for i, c in enumerate(cands) if norm(c) == norm(text)]
+        return (hits[0], False) if hits else (None, True)  # only an exact copy counts
     if t == "none":
         return None, False
     if re.fullmatch(r"\d+", t) and 1 <= int(t) <= n:
@@ -73,7 +100,7 @@ def answer(tok, model, cands, request):
     text = tok.apply_chat_template(prompt(cands, request), tokenize=False, add_generation_prompt=True,
                                    enable_thinking=False)
     ids = tok(text, return_tensors="pt").to(model.device)
-    out = model.generate(**ids, max_new_tokens=6, do_sample=False, temperature=None, top_p=None, top_k=None)
+    out = model.generate(**ids, max_new_tokens=6 if ANSWER == "number" else 32, do_sample=False, temperature=None, top_p=None, top_k=None)
     return tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
@@ -122,8 +149,12 @@ def main():
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--latency", action="store_true")
+    ap.add_argument("--answer", choices=["number", "text"], default="number")
+    ap.add_argument("--skip", default="", help="comma-separated sets to leave out, e.g. libero_para_test")
     ap.add_argument("--limit", type=int, default=0, help="first N sentences per set (smoke test)")
     args = ap.parse_args()
+    global ANSWER
+    ANSWER = args.answer
 
     train = json.loads(Path("data/instructions/libero_train.json").read_text())
     goal = train["libero_goal"]
@@ -132,7 +163,7 @@ def main():
     tok, model = load(args.model, args.quant, args.device)
     load_s = time.perf_counter() - t0
     mem = torch.cuda.max_memory_allocated() / 2**30 if args.device == "cuda" else float("nan")
-    tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}"
+    tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}_{args.answer}"
     print(f"{tag}: load {load_s:.1f} s, GPU memory {mem:.2f} GB, device {args.device}")
 
     if args.latency:
@@ -146,9 +177,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     for name, items in sets(args.split, goal).items():
+        if name in args.skip.split(","):
+            continue
         for task, text, group in items[: args.limit or None]:
             raw = answer(tok, model, cands, text)
-            idx, invalid = parse(raw, len(cands))
+            idx, invalid = parse(raw, len(cands), cands)
             chosen = goal.index(cands[idx]) if idx is not None and cands[idx] in goal else (-1 if idx is not None else None)
             rows.append({"set": name, "group": group, "task": task, "text": text, "raw": raw, "invalid": invalid,
                          "chosen_goal_task": chosen, "chosen": None if idx is None else cands[idx]})

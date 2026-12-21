@@ -140,3 +140,67 @@ second task on. Consequence: episodes are paired by initial state, not by noise;
 (the noise adds variance, no bias), but per-episode identity is only expected for identical runs.
 
 B predictions given by the author on 2026-12-21 at ~10:45, before any LLM output was seen.
+
+## B: LLM selection, prompt chosen on dev (2026-12-21)
+
+Script `scripts/text_fixes/llm_select.py`, env `llm` (clone of `lerobot` + bitsandbytes, flash-linear-attention;
+`causal-conv1d` did not build, so Qwen3.5's convolution runs a slower reference kernel: latency is pessimistic).
+Models (Hub checked 2026-12-21, Apache-2.0, 201 languages): Qwen3.5-2B (bf16, 3.5 GB) and Qwen3.5-4B (4-bit NF4,
+3.1 GB) on the laptop; Qwen3.5-9B on the remote GPU still to do. 40 candidates, greedy, thinking off.
+
+**Deviation from the plan:** the plan asked for a task number. On dev the models confused list positions (2B:
+"put the bowl on the stove" = no. 22 answered as "2", a LIBERO-Spatial task; 27% wrong tasks on English). Changed
+before any test run to copying the chosen task word for word; only an exact copy (case and punctuation ignored)
+counts, anything else = none ("invalid"). Same strictness, the output is still one of the 40 training sentences.
+
+Dev results (correct / wrong / none, %; invalid requests refused):
+
+| model, prompt | EN dev (120) | DE dev (30) | IT dev (30) | invalid refused (30) |
+|---|---|---|---|---|
+| 2B, number, v1 | 32 / 27 / 41 | 27 / 30 / 43 | 30 / 27 / 43 | 70% |
+| 2B, copy, v1 | 34 / 8 / 58 | 23 / 20 / 57 | 40 / 33 / 27 | 60% |
+| 4B, number, v1 | 40 / 3 / 58 | 77 / 0 / 23 | 63 / 17 / 20 | 87% |
+| 4B, copy, v1 | 55 / 2 / 43 | 73 / 7 / 20 | 73 / 10 / 17 | 73% |
+| 4B, copy, v2 (synonyms are the same object) | 58 / 0 / 43 | 87 / 3 / 10 | 77 / 7 / 17 | 73% |
+| **4B, copy, v3 (final)** | **67 / 0 / 33** | **87 / 3 / 10** | **77 / 7 / 17** | **73%** |
+
+v1 refused renamed objects ("put the basin on top of the cupboard") as "another object"; v2 says that synonyms and
+more specific descriptions are the same object (no example words, to avoid giving the model LIBERO-Para's
+vocabulary); v3 drops "fits several tasks equally" (it fired on near-duplicates from other suites, "pick up the
+bowl and put it on the stove" -> none) for "does not say which object or place". Three prompt versions in total,
+all on dev; the test split is run once with v3 and the 4B model.
+
+## B results (2026-12-21, test split run once, Qwen3.5-4B 4-bit, prompt v3, `results/step5b.csv`)
+
+Selection with 40 candidates, correct / wrong task / none (%), paired with the lookup (MiniLM, 40 candidates):
+
+| set | LLM | lookup | lookup + reject |
+|---|---|---|---|
+| para1-3 (30) | 97 / 0 / 3 | 100 / 0 | 97 / 0 / 3 |
+| German (10) | 100 / 0 / 0 | 50 / 50 | 20 / 0 / 80 |
+| Italian (10) | 80 / 20 / 0 | 60 / 40 | 40 / 10 / 50 |
+| French fr1-3 (30) | 100 / 0 / 0 | 80 / 20 | 20 / 0 / 80 |
+| Chinese zh1-3 (30) | 100 / 0 / 0 | 100 / 0 | 77 / 0 / 23 |
+| LIBERO-Para test (3762) | 69.4 / 3.6 / 27.0 | 79.3 / 20.7 | 55.4 / 1.3 / 43.3 |
+
+Exact McNemar on "correct", LLM vs lookup without reject, Holm over 12 sets: only LIBERO-Para significant (lookup
+right and LLM not: 749 sentences; the reverse: 379; Holm p 2e-27), mostly because the LLM says "none" where the
+lookup guesses right. The small sets (10 sentences) cannot reach significance. Against the lookup with reject (the
+fair "may refuse" comparison): more correct (69 vs 55%) at a similar wrong rate (3.6 vs 1.3%).
+
+Expected success (step-2 per-task baseline; the estimate matched rollouts for the lookup, see A): our paraphrases
+85.1%, German 88.4%, Italian 75.0%, French and Chinese 88.4%, LIBERO-Para 4 rollout sets 69.5% (lookup 69.3%
+estimated), LIBERO-Para test 62.3% (lookup 69.6%, lookup + reject 49.1%).
+
+Invalid requests refused: with 40 candidates 73% (milk/basket and moka-pot requests are real tasks of other LIBERO
+suites, so accepting them is right in that setting); **with the scene's 10 tasks: not_in_scene 87%, nonsense 79%,
+ambiguous 58%, all 77%** (LaBSE gate 7 / 82 / 100%, 67%). The LLM accepts the empty instruction (picks a task) and
+some impossible ones ("piega il fornello" -> turn on the stove); an empty-string rule would fix the first.
+
+Latency on the laptop (warm, 100 calls, per instruction): Qwen3.5-4B 4-bit 1145 ms median (p95 1262), Qwen3.5-2B
+817 ms; lookup MiniLM 8 ms (GPU) / 9 ms (CPU), LaBSE 7 / 19 ms. The LLM runs once per instruction, not per control
+step, so 1 s is a pause before the robot moves, not a slower control loop. Pessimistic: causal-conv1d kernel missing.
+
+Against the author's predictions: "better on English, worse on the other languages" -> the reverse: on LIBERO-Para
+fewer correct (69 vs 79%) but far fewer wrong tasks (3.6 vs 20.7%), on other languages clearly better (German
+100 vs 50%). "Slower": yes, ~1.1 s vs ~10 ms. "Refuses ketchup in the fridge": yes (in both candidate settings).

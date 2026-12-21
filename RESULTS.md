@@ -69,6 +69,23 @@ what breaks it. Details: `notes/03-test-time-fixes.md`.
 
 A wrongly matched instruction never led to success (0/650 episodes), also when it came from another LIBERO suite.
 
+## LLM selection
+
+A local LLM (Qwen3.5-4B, 4-bit, 3.1 GB GPU memory) reads the 40 training instructions and the request and copies
+the one meant, or answers none (prompt chosen on dev sentences, test run once). Correct / wrong task / none (%):
+
+| set | LLM | lookup | lookup + reject |
+|---|---|---|---|
+| our English paraphrases (30) | 97 / 0 / 3 | 100 / 0 | 97 / 0 / 3 |
+| German / Italian (10 each) | 100 / 0 / 0, 80 / 20 / 0 | 50 / 50, 60 / 40 | 20 / 0 / 80, 40 / 10 / 50 |
+| French (30) | 100 / 0 / 0 | 80 / 20 | 20 / 0 / 80 |
+| Chinese (30) | 100 / 0 / 0 | 100 / 0 | 77 / 0 / 23 |
+| LIBERO-Para test (3762) | 69.4 / 3.6 / 27.0 | 79.3 / 20.7 | 55.4 / 1.3 / 43.3 |
+
+With only the scene's 10 tasks as candidates, the LLM refuses 87% of requests about objects that are not in the
+scene (LaBSE gate: 7%), 79% of nonsense and 58% of ambiguous requests. Latency per instruction (laptop, warm,
+median): LLM 1145 ms (4B) / 817 ms (2B), lookup 7-19 ms. Details: `notes/05-remaining-experiments.md`.
+
 ## Multilingual code input and training on translations
 
 **Multilingual code input** (plan step 5): a frozen multilingual sentence encoder (LaBSE) turns the instruction into 4

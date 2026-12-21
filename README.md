@@ -14,6 +14,9 @@ compare cheap fixes on the text side, with three training seeds and paired signi
   and Italian. Training on German and Italian translations reaches 31% there.
 - **Looking up the nearest training sentence** (no training, a sentence-embedding model) is the best fix for
   English rewording, but maps 40-50% of the German and Italian sentences to the wrong task.
+- **A small local LLM that picks the intended training sentence** (Qwen3.5-4B, 4-bit, 3 GB) handles German,
+  Italian, French and Chinese almost perfectly and refuses most requests about objects that are not in the scene,
+  but costs ~1 s per instruction and says "I don't know" more often on English rewording.
 - **A frozen multilingual sentence encoder as the language input** (LaBSE, a small adapter trained on the same
   English data): **German and Italian 0% -> 60% zero-shot**, English paraphrases 73%, at -4.5 points on the
   training sentence.
@@ -28,9 +31,11 @@ Success (%), LIBERO-Goal, 500 episodes per set (250 for LIBERO-Para sets); train
 | paraphrase training (English) | 84.8 | 55.6 | 38.1 | 0.4 | 2.1 |
 | training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 |
 | lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 |
+| LLM picks the training sentence (Qwen3.5-4B, local)† | 88.4* | 85.1 | 69.5 | **88.4** | **75.0** |
 | **multilingual code input** (English training only) | 80.3 | 72.9 | 51.5 | **63.2** | **57.3** |
 
-\* the training sentence maps to itself. English paraphrases: our 3 sets of 10 (the lookup matches all 30, so this
+\* the training sentence maps to itself. † estimated from the per-task baseline (a correct pick gives the training
+sentence; for the lookup this estimate matched rollouts within 2.4 points), ~1.1 s per instruction on the laptop GPU. English paraphrases: our 3 sets of 10 (the lookup matches all 30, so this
 column flatters it); LIBERO-Para: 4 sets of an independent paraphrase benchmark. Code input vs paraphrase training
 on German + Italian: +59.0 points [95% CI +55.8, +62.1], Holm p < 0.001. All tables, tests, the language gate and
 the lookup with a reject option: **[RESULTS.md](RESULTS.md)**.
@@ -51,9 +56,10 @@ Latency of the text-side fixes is measured on the laptop.
 
 - **Done:** diagnosis (step 2), lookup with reject option (step 3), paraphrase training (step 4), training on
   translations and measured lookup (step 5), multilingual code input and language gate (step 6).
-- **Running:** held-out languages French and Chinese (30 sentences each); ablation with an English-only encoder in
-  place of LaBSE (is the multilingual encoder the cause?).
-- **Next:** a small local LLM that selects the intended instruction (Qwen3.5 2B/4B, laptop) with latency; write-up.
+- **Done (step 5B):** a small local LLM (Qwen3.5-4B) that selects the intended instruction, with latency.
+- **Running:** held-out languages French and Chinese for the trained policies (30 sentences each); ablation with an
+  English-only encoder in place of LaBSE (is the multilingual encoder the cause?).
+- **Next:** write-up.
 
 Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:
 `notes/`.
