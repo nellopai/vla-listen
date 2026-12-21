@@ -1,84 +1,42 @@
 # vla-listen
 
-**Making a small VLA robust to how you phrase the task.** Small vision-language-action (VLA) policies such as
-SmolVLA fail when the instruction is reworded (recent work: 72% to 4.5% success under paraphrases on LIBERO). We
-keep the policy fixed and work on the text side: we compare cheap fixes (nearest-training-instruction lookup with a
-sentence-embedding model, a small local LLM that rewrites the instruction, and fine-tuning on paraphrased
-instructions) on paraphrased and multilingual instructions, with several training seeds, paired tests and the
-latency each fix adds on a laptop GPU.
+**Does a small robot policy understand the instruction, or only recognise it?** We test SmolVLA, a 450M
+vision-language-action model, on LIBERO-Goal: one kitchen scene, ten tasks, and only the sentence says which. We
+compare cheap fixes on the text side, with three training seeds and paired significance tests.
 
-Follow-up to [pusht-vla](https://github.com/nellopai/pusht-vla)
-([arXiv:2612.05650](https://arxiv.org/abs/2612.05650)), which found that SmolVLA fine-tuned on PushT collapses
-without its training instruction (0% success with an empty instruction) even though the task has a single, fixed
-instruction.
+![Same Italian instruction, same start: left, SmolVLA fine-tuned on English paraphrases times out; right, with a frozen multilingual sentence encoder it puts the bowl on the stove](media/it_side_by_side.gif)
 
-## Results so far
+## Key findings
 
-SmolVLA fine-tuned on LIBERO (official checkpoint `lerobot/smolvla_libero`), LIBERO-Goal, 10 tasks x 50 episodes
-per condition, fixed initial states (episodes paired across conditions), one checkpoint. Only the instruction text
-changes.
+- **SmolVLA recognises sentences, it does not understand them.** 88% with the training sentence, 21-40% when it is
+  reworded, 0% in German or Italian; given another task's sentence, it does that task (90%).
+- **Training on paraphrases helps English only:** 31% -> 56% on unseen English paraphrases, still ~1% in German
+  and Italian. Training on German and Italian translations reaches 31% there.
+- **Looking up the nearest training sentence** (no training, a sentence-embedding model) is the best fix for
+  English rewording, but maps 40-50% of the German and Italian sentences to the wrong task.
+- **A frozen multilingual sentence encoder as the language input** (LaBSE, a small adapter trained on the same
+  English data): **German and Italian 0% -> 60% zero-shot**, English paraphrases 73%, at -4.5 points on the
+  training sentence.
 
-| instruction | success | 95% CI |
-|---|---|---|
-| training instruction (baseline) | 88.4% | [85.3, 90.9] |
-| English paraphrases (3 sets) | 40.2% / 25.0% / 21.0% | [36.0, 44.6] / [21.4, 29.0] / [17.7, 24.8] |
-| German | 0.4% | [0.1, 1.4] |
-| Italian | 0.2% | [0.0, 1.1] |
-| empty | 0.0% | [0.0, 0.8] |
-| another task's instruction | 0.0% on the episode's task; **the named task is done in 90.2%** | |
+## Main results
 
-All drops are significant (exact McNemar test against the baseline, Holm-corrected, p < 1e-56). The policy does
-what a training sentence says, even the wrong one, but one changed word can break it: "please put the bowl on top
-of the cabinet" drops that task from 98% to 22%. Details and per-task results: `notes/02-instructions.md`,
-per-episode data in `results/runs/`.
+Success (%), LIBERO-Goal, 500 episodes per set (250 for LIBERO-Para sets); trained rows are means over 3 seeds.
 
-**Fine-tuning on paraphrases** (step 4): the official checkpoint trained 5000 more steps with 8 English paraphrases
-per LIBERO-Goal task mixed in (`aug`) vs the same training with the original sentences only (`ctrl`), 3 seeds each.
+| fix | training sentence | English paraphrases | [LIBERO-Para](https://huggingface.co/datasets/HAI-Lab/LIBERO-Para) | German | Italian |
+|---|---|---|---|---|---|
+| none (official checkpoint) | 88.4 | 28.7 | 14.8 | 0.4 | 0.2 |
+| paraphrase training (English) | 84.8 | 55.6 | 38.1 | 0.4 | 2.1 |
+| training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 |
+| lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 |
+| **multilingual code input** (English training only) | 80.3 | 72.9 | 51.5 | **63.2** | **57.3** |
 
-| instruction | ctrl | aug | aug - ctrl, 95% CI |
-|---|---|---|---|
-| English paraphrases (3 sets pooled, unseen) | 31.0% | 55.6% | **+24.6** [+21.8, +27.4] |
-| training instruction | 87.9% | 84.8% | -3.1 [-6.1, -0.1], n.s. after Holm |
-| German | 0.0% | 0.4% | +0.4 [+0.0, +1.0] |
-| Italian | 0.3% | 2.1% | +1.8 [+0.7, +2.9] |
+\* the training sentence maps to itself. English paraphrases: our 3 sets of 10 (the lookup matches all 30, so this
+column flatters it); LIBERO-Para: 4 sets of an independent paraphrase benchmark. Code input vs paraphrase training
+on German + Italian: +59.0 points [95% CI +55.8, +62.1], Holm p < 0.001. All tables, tests, the language gate and
+the lookup with a reject option: **[RESULTS.md](RESULTS.md)**.
 
-Hierarchical paired bootstrap over seeds and episodes; primary p < 1e-3 after Holm. Paraphrase training nearly
-doubles success on unseen paraphrases but leaves a large gap, and does not transfer to other languages. The
-remaining failures are not about unknown words: "turn the stove on, please" reaches 25% although "please turn on the
-stove" was trained. Details: `notes/04-paraphrase-training.md`.
-
-**Instruction lookup** (step 3, no rollouts needed): a sentence-embedding model maps the user's instruction to the
-nearest training instruction. A correct match gives the policy exactly its training sentence, so expected success
-follows from step 2; with a reject option the robot asks to rephrase when unsure (thresholds tuned on separate dev
-sentences). Multilingual model `paraphrase-multilingual-MiniLM-L12-v2`, all 40 LIBERO instructions as candidates:
-
-| instruction set | correct match | wrong task, no reject | wrong task, with reject | asks to rephrase |
-|---|---|---|---|---|
-| our English paraphrases (30) | 100% | 0% | 0% | 3% |
-| [LIBERO-Para](https://huggingface.co/datasets/HAI-Lab/LIBERO-Para) test split (3762) | 79% | 21% | 1.3% | 43% |
-| German (10) | 50% | 50% | 0% | 80% |
-| Italian (10) | 60% | 40% | 10% | 50% |
-
-Rewording the action is almost free for the lookup (98% on LIBERO-Para); renamed objects ("vessel", "hob") are
-what breaks it. Details: `notes/03-test-time-fixes.md`.
-
-**Multilingual code input** (plan step 5): a frozen multilingual sentence encoder (LaBSE) turns the instruction into 4
-"code tokens" that replace SmolVLA's word embeddings; only a small adapter is trained, with the same English data
-and recipe as `aug`. Compared with training on German/Italian translations (`multi`). 3 seeds per arm:
-
-| instruction | ctrl | aug (EN paraphrases) | multi (DE/IT translations) | **codeaug** (code input, EN only) |
-|---|---|---|---|---|
-| training instruction | 87.9% | 84.8% | 78.9% | 80.3% |
-| English paraphrases (ours) | 31.0% | 55.6% | 32.6% | **72.9%** |
-| German / Italian | 0.0 / 0.3% | 0.4 / 2.1% | 43.0 / 19.0% | **63.2 / 57.3%** |
-| LIBERO-Para (4 rollout sets) | 16.7% | 38.1% | 22.6% | **51.5%** |
-
-codeaug - aug on German + Italian: **+59.0** [+55.8, +62.1] (primary, Holm p < 1e-3); on English paraphrases +17.3,
-on LIBERO-Para +13.9, on the training sentence -4.5 [-8.0, -1.2]. Trained on English only, the policy follows
-German and Italian instructions zero-shot. The measured lookup (official checkpoint rolled out with the sentence
-the lookup returns) matches its estimate on every set, and a wrong match never succeeded (0/650 episodes). A
-training-free language gate on the same encoder refuses gibberish and ambiguous requests but not sensible requests
-about objects that are not in the scene. Details: `notes/05-remaining-experiments.md`, `notes/06-code-input.md`.
+Follow-up to [pusht-vla](https://github.com/nellopai/pusht-vla) ([arXiv:2612.05650](https://arxiv.org/abs/2612.05650)),
+where SmolVLA on PushT collapsed without its training instruction although the task never changes.
 
 ## Setup
 
@@ -89,20 +47,16 @@ runs on the laptop. On the laptop under WSL the simulator renders on the CPU, wh
 episode with 8 parallel environments), so the full rollouts run on an NVIDIA GPU with 48 GB (~2 s per episode).
 Latency of the text-side fixes is measured on the laptop.
 
-## Plan
+## Status
 
-| Step | What | Status |
-|---|---|---|
-| 0 | Literature: what is known about VLA robustness to instruction changes; find the open angle | done (`notes/00-literature.md`) |
-| 1 | LIBERO-Goal: setup, reproduce the SmolVLA baseline, check it runs on the laptop GPU (8 GB) (go/no-go) | done: 88.4% (`notes/01-libero-setup.md`) |
-| 2 | Instruction sets: paraphrases, German, Italian, plus empty and wrong-task instructions as a short reproduction | done: paraphrases 21-40%, German/Italian ~0%, wrong task: named task done in 90% (`notes/02-instructions.md`) |
-| 3 | Test-time fixes: nearest-instruction lookup (with a reject option) and a small local LLM that selects the intended instruction; success and added latency | lookup done and measured in rollouts (`notes/03-test-time-fixes.md`, `notes/05-remaining-experiments.md`); LLM selection and latency next |
-| 4 | Training fix: fine-tune on paraphrased instructions, 3 seeds per arm | done: paraphrases 31% -> 56%, no transfer to German/Italian (`notes/04-paraphrase-training.md`); translated instructions: German/Italian 31% (`notes/05-remaining-experiments.md`) |
-| 5 | Multilingual code input: a frozen multilingual encoder (LaBSE) feeds 4 code tokens into SmolVLA in place of the word embeddings, trained on English only; plus a language gate that refuses nonsense before inference | done: German/Italian 1% -> 60% zero-shot, paraphrases 56% -> 73%; gate evaluated (`notes/06-code-input.md`) |
-| 6 | Write-up | |
+- **Done:** diagnosis (step 2), lookup with reject option (step 3), paraphrase training (step 4), training on
+  translations and measured lookup (step 5), multilingual code input and language gate (step 6).
+- **Running:** held-out languages French and Chinese (30 sentences each); ablation with an English-only encoder in
+  place of LaBSE (is the multilingual encoder the cause?).
+- **Next:** a small local LLM that selects the intended instruction (Qwen3.5 2B/4B, laptop) with latency; write-up.
 
-Evaluation follows the first study: fixed start positions, three training seeds for headline configurations,
-paired significance tests with Holm correction.
+Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:
+`notes/`.
 
 ## Repository layout
 
@@ -112,9 +66,10 @@ data/instructions/      training sentences (libero_train.json), step-4 training 
 scripts/eval/           rollouts: baseline, instruction conditions, LIBERO-Para sets (remote GPU)
 scripts/train/          step 4: paraphrase fine-tuning, run queue, unattended start, leak check
 scripts/text_fixes/     lookup, reject thresholds, language gate, LIBERO-Para extraction (laptop, no simulator)
-scripts/code_input/     step 6: multilingual encoders, code-input patch for SmolVLA, encoder screening
+scripts/code_input/     multilingual encoders, code-input patch for SmolVLA, encoder screening
 scripts/analysis/       results tables and significance tests from results/runs/
 results/                per-episode results (runs/) and summary tables (*.csv)
+media/                  GIF in this README (made with scripts/analysis/make_it_gif.py)
 notes/                  one note per step: plan, decisions, predictions, results
 ```
 
