@@ -252,3 +252,7 @@ more vague requests and more valid English rewordings, like a stricter gate thre
 v4 behaves like a stricter threshold: it refuses every ambiguous request in the scene setting, at the price of
 6.6 points fewer accepted LIBERO-Para rewordings (more "none", wrong tasks unchanged). Paper: v3 is the main
 result; v4 shows that the LLM's refusal behaviour can be steered by the prompt, with the same trade-off as a gate.
+
+LLM on the laptop CPU (2026-12-21, Qwen3.5-2B, fp32, env lerobot without the GPU kernels, warm, 100 calls): median
+6615 ms per instruction (p95 6761). The 4-bit 4B model cannot run on the CPU (bitsandbytes). So the LLM front end
+needs a GPU for interactive use; the lookup and the code input run on the CPU in 9-19 ms.
