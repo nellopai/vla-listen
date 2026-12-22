@@ -69,7 +69,9 @@ def cube(arm, conds):
 
 
 def flat(arm, conds):
-    return cube(arm, conds).reshape(len((None,) if arm == "official" else SEEDS), -1)
+    """seeds x all episodes; sets may differ in episodes per task (50 for de/it, 25 for fr/zh)"""
+    seeds = (None,) if arm == "official" else SEEDS
+    return np.stack([np.concatenate([load(name(arm, s, c)).ravel() for c in conds]) for s in seeds])
 
 
 def sentence_bootstrap(a, b, n_boot=10_000):

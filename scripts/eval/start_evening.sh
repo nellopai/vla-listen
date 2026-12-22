@@ -13,7 +13,8 @@ log() { echo "$(date +%F' '%H:%M) $*" >> $PROG; }
 log "start"
 
 # 1. rollouts of the LLM-selected sentences
-for S in para1 para2 para3 de it fr1 fr2 fr3 zh1 zh2 zh3 lp_act lp_comp1 lp_comp2 lp_obj; do
+# SETS overrides the list; ROLLOUTS_ONLY=1 skips part 2 (rerun 2026-12-22 after the 20:00 run hit a full GPU).
+for S in ${SETS:-para1 para2 para3 de it fr1 fr2 fr3 zh1 zh2 zh3 lp_act lp_comp1 lp_comp2 lp_obj}; do
   case $S in para*|de|it) N=50 ;; *) N=25 ;; esac
   IDS=$(python3 -c "import json; t=json.load(open('data/instructions/llm_sets/tasks.json'))['$S']; print('' if len(t)==10 else '['+','.join(map(str,t))+']')")
   TAG=llm_goal_${S}_n$N${IDS:+_t$(echo $IDS | tr -dc 0-9)}
@@ -21,6 +22,8 @@ for S in para1 para2 para3 de it fr1 fr2 fr3 zh1 zh2 zh3 lp_act lp_comp1 lp_comp
   PREFIX=llm bash scripts/eval/run_instructions.sh $S $N $GPU "$IDS" data/instructions/llm_sets/llm_$S.json > /dev/null 2>&1 \
     && log "rollouts $S done" || log "rollouts $S FAILED"
 done
+
+[[ ${ROLLOUTS_ONLY:-0} == 1 ]] && { log "rollouts finished (GPU $GPU)"; exit 0; }
 
 # 2. Qwen3.5-9B selection (venv on top of the libero env + bitsandbytes, flash-linear-attention; see llm_env_setup.log)
 source ~/vla-listen-run/llmvenv/bin/activate || { log "no llm venv, 9B skipped"; exit 0; }

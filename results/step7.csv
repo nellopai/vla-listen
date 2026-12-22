@@ -1,2 +1,7 @@
 family,kind,comparison,instructions,a_pct,b_pct,diff_pct,ci95,p,p_holm
-step7-partial,secondary,codeaug - aug,fr,54.3,1.4,52.9,"[+49.0, +56.8]",0.0001,0.0001
+step7,primary,codeaug - aug,fr+zh,60.3,1.0,59.2,"[+56.6, +61.8]",0.0001,0.0003
+step7,secondary,codeaug - aug,fr,54.3,1.4,52.9,"[+48.9, +56.8]",0.0001,0.0003
+step7,secondary,codeaug - aug,zh,66.3,0.7,65.6,"[+62.5, +68.7]",0.0001,0.0003
+ablation,primary,codeaug - codeen,de+it+fr+zh,60.3,1.4,58.9,"[+56.7, +60.9]",0.0001,0.0003
+ablation,secondary,codeen - aug,para1-3,75.4,55.6,19.8,"[+17.3, +22.4]",0.0001,0.0003
+ablation,secondary,codeaug - codeen,para1-3,72.9,75.4,-2.5,"[-5.2, +0.0]",0.0554,0.0554

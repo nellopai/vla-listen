@@ -76,3 +76,28 @@ Analyses fixed before results:
 | codeen on English paraphrases (codeaug 73%, aug 56%) | no clue |
 
 Predictions above given by the author on 2026-12-21 at ~10:45 ("no clue"), before any step-7 result was shown.
+
+## Results (2026-12-22, all seeds; `scripts/analysis/collect_step7.py`, `results/step7*.csv`)
+
+| | official | aug | codeaug | codeen (English-only encoder) |
+|---|---|---|---|---|
+| French | 0.4 | 1.4 | 54.3 | 2.0 |
+| Chinese | 0.1 | 0.7 | 66.3 | 1.3 |
+| English paraphrases | | 55.6 | 72.9 | 75.4 |
+| original sentence | | 84.8 | 80.3 | 79.5 |
+
+- Primary step 7: codeaug - aug on fr+zh +59.2 [+56.6, +61.8], Holm p 0.0003. Sentence bootstrap: fr [+43.2, +62.0], zh [+59.5, +71.2].
+- Primary ablation: codeaug - codeen on de+it+fr+zh +58.9 [+56.7, +60.9]. The gain comes from the encoder's
+  multilingual training, not from the adapter or the code tokens. On English paraphrases codeen is slightly better
+  (-2.5, [-5.2, +0.0], p 0.055).
+- Weakest sentences: task 4/2 (on top of the cabinet) in French, task 5 (push the plate) in Chinese.
+- Author's prediction was "no clue" for both.
+
+## Qwen3.5-9B selection (2026-12-21, prompt v3, `results/llm/llm9b_*.txt`)
+
+LIBERO-Para (40 candidates): correct 80.2%, wrong 9.5%, none 10.3% (4B: 69.4 / 3.6 / 27.0). Foreign sets 90-100%
+correct. Invalid refused (10 candidates) 88%, ambiguous 100%. Latency 870 ms median (4B 1145 ms). Bigger model
+accepts more and also picks the wrong task more often: another operating point, not a strict improvement.
+
+LLM rollouts of the 20:00 queue failed (GPU 1 out of memory next to the ablation training); rerun 2026-12-22 09:14 on
+both GPUs (`start_evening.sh` with SETS and ROLLOUTS_ONLY).
