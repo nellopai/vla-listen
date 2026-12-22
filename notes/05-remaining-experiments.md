@@ -256,3 +256,22 @@ result; v4 shows that the LLM's refusal behaviour can be steered by the prompt, 
 LLM on the laptop CPU (2026-12-21, Qwen3.5-2B, fp32, env lerobot without the GPU kernels, warm, 100 calls): median
 6615 ms per instruction (p95 6761). The 4-bit 4B model cannot run on the CPU (bitsandbytes). So the LLM front end
 needs a GPU for interactive use; the lookup and the code input run on the CPU in 9-19 ms.
+
+## B measured: rollouts of the LLM-selected sentences (2026-12-22, `scripts/analysis/collect_llm_rollouts.py`)
+
+Official checkpoint, sentence returned by Qwen3.5-4B (prompt v3, 40 candidates); refused tasks score 0.
+Measured = estimate within 2 points on every set (LIBERO-Para mean 69.0 vs 69.5 estimated): the per-task baseline
+transfers, as for the lookup. Combined system "LLM first; if it answers none, the raw sentence goes to codeaug"
+(computed from the two rollout sets, separate episodes):
+
+| | LLM | LLM -> codeaug | codeaug | lookup |
+|---|---|---|---|---|
+| English paraphrases | 85.4 | 88.1 | 72.9 | 88.4 |
+| LIBERO-Para | 69.0 | **80.0** [78.3, 81.8] | 51.5 | 70.9 |
+| German / Italian | 88.4 / 75.0 | 88.4 / 75.0 | 63.2 / 57.3 | 40.4 / 51.8 |
+| French / Chinese | 90.5 / 90.4 | 90.5 / 90.4 | 54.3 / 66.3 | - |
+
+The fallback is the best system on every set, but it gives up the LLM's refusals: an invalid request the LLM refuses
+would be executed by codeaug. Two operating points: LLM alone (safe, asks to rephrase) or LLM -> codeaug (most
+successes). Behind the LLM the official checkpoint is the right policy (88.4 on the training sentence vs 80.3).
+Post hoc: the fallback was decided after the rollouts, from data already collected.

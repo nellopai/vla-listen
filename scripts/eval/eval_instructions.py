@@ -110,7 +110,10 @@ if __name__ == "__main__":
     print(f"[eval_instructions] condition={CONDITION}")
     print(f"[eval_instructions] suite={os.environ.get('SUITE', 'libero_goal')}")
     for i in range(10):
-        print(f"[eval_instructions]   task {i}: {_instruction(i)!r}")
+        try:
+            print(f"[eval_instructions]   task {i}: {_instruction(i)!r}")
+        except KeyError:  # instruction file covers a subset of tasks (LLM-selected sets: refused tasks left out)
+            print(f"[eval_instructions]   task {i}: (not in the file, not evaluated)")
     # Step 6: code-input checkpoints (run names code*) need the code input installed before the policy is built,
     # and ordinary checkpoints must not get it (loading is non-strict, so a mismatch would fail silently).
     policy_path = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--policy.path=")), "")

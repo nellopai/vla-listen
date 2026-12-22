@@ -156,6 +156,21 @@ in every language, the training sentence included (59%, 43%): motor difficulty. 
 of the stove") is the language-specific failure: 69-72% in English, 20% in other languages, with task 1 ("put the
 bowl on the stove") as the nearest wrong task. Details: `notes/07-new-languages.md`, `results/step7_errors.csv`.
 
+## LLM selection, measured, and the combined system
+
+Rollouts with the official checkpoint on the sentence the 4B LLM returns (prompt v3, 40 candidates; refused = 0)
+match the estimate within 2 points on every set. "LLM -> codeaug" sends the raw sentence to the code-input policy
+when the LLM answers "none" (computed from the same rollouts; post hoc).
+
+| | LLM | LLM -> codeaug | codeaug | lookup |
+|---|---|---|---|---|
+| English paraphrases | 85.4 | 88.1 | 72.9 | 88.4 |
+| LIBERO-Para | 69.0 | **80.0** [78.3, 81.8] | 51.5 | 70.9 |
+| German / Italian | 88.4 / 75.0 | 88.4 / 75.0 | 63.2 / 57.3 | 40.4 / 51.8 |
+| French / Chinese | 90.5 / 90.4 | 90.5 / 90.4 | 54.3 / 66.3 | - |
+
+The fallback trades the LLM's refusals for successes: an invalid request the LLM refuses would be executed.
+
 ## LLM size: Qwen3.5-9B
 
 Prompt v3, 4-bit, 40 candidates (estimates from the selection, as for the 4B):

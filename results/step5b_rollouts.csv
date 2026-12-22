@@ -1,0 +1,25 @@
+group,system,success,ci_lo,ci_hi
+English paraphrases,llm,85.4,83.9,86.9
+English paraphrases,fallback,88.1,86.7,89.6
+English paraphrases,codeaug,72.9,71.3,74.5
+English paraphrases,lookup,88.4,86.9,89.8
+LIBERO-Para,llm,69.0,67.4,70.5
+LIBERO-Para,fallback,80.0,78.3,81.8
+LIBERO-Para,codeaug,51.5,49.1,53.8
+LIBERO-Para,lookup,70.9,69.3,72.5
+German,llm,88.4,85.8,90.8
+German,fallback,88.4,86.0,90.8
+German,codeaug,63.2,61.3,65.1
+German,lookup,40.4,38.2,42.6
+Italian,llm,75.0,73.2,76.8
+Italian,fallback,75.0,73.2,76.8
+Italian,codeaug,57.3,54.3,60.1
+Italian,lookup,51.8,49.6,53.8
+French,llm,90.5,88.5,92.4
+French,fallback,90.5,88.7,92.4
+French,codeaug,54.3,51.9,56.6
+French,lookup,nan,nan,nan
+Chinese,llm,90.4,88.4,92.3
+Chinese,fallback,90.4,88.5,92.4
+Chinese,codeaug,66.3,64.4,68.1
+Chinese,lookup,nan,nan,nan
