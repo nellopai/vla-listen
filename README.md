@@ -18,26 +18,31 @@ compare cheap fixes on the text side, with three training seeds and paired signi
   Italian, French and Chinese almost perfectly and refuses most requests about objects that are not in the scene,
   but costs ~1 s per instruction and says "I don't know" more often on English rewording.
 - **A frozen multilingual sentence encoder as the language input** (LaBSE, a small adapter trained on the same
-  English data): **German and Italian 0% -> 60% zero-shot**, English paraphrases 73%, at -4.5 points on the
-  training sentence.
+  English data): **German, Italian, French and Chinese 0% -> 54-66% zero-shot**, English paraphrases 73%, at -4.5
+  points on the training sentence. French and Chinese played no part in choosing the encoder.
+- **The multilingual training of the encoder is the cause:** the same setup with an English-only encoder stays at
+  ~1% in all four languages, while it does as well on English paraphrases.
 
 ## Main results
 
 Success (%), LIBERO-Goal, 500 episodes per set (250 for LIBERO-Para sets); trained rows are means over 3 seeds.
 
-| fix | training sentence | English paraphrases | [LIBERO-Para](https://huggingface.co/datasets/HAI-Lab/LIBERO-Para) | German | Italian |
-|---|---|---|---|---|---|
-| none (official checkpoint) | 88.4 | 28.7 | 14.8 | 0.4 | 0.2 |
-| paraphrase training (English) | 84.8 | 55.6 | 38.1 | 0.4 | 2.1 |
-| training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 |
-| lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 |
-| LLM picks the training sentence (Qwen3.5-4B, local)† | 88.4* | 85.1 | 69.5 | **88.4** | **75.0** |
-| **multilingual code input** (English training only) | 80.3 | 72.9 | 51.5 | **63.2** | **57.3** |
+| fix | training sentence | English paraphrases | [LIBERO-Para](https://huggingface.co/datasets/HAI-Lab/LIBERO-Para) | German | Italian | French | Chinese |
+|---|---|---|---|---|---|---|---|
+| none (official checkpoint) | 88.4 | 28.7 | 14.8 | 0.4 | 0.2 | 0.4 | 0.1 |
+| paraphrase training (English) | 84.8 | 55.6 | 38.1 | 0.4 | 2.1 | 1.4 | 0.7 |
+| training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 | – | – |
+| lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 | – | – |
+| LLM picks the training sentence (Qwen3.5-4B, local)† | 88.4* | 85.1 | 69.5 | **88.4** | **75.0** | **88.4** | **88.4** |
+| **multilingual code input** (English training only) | 80.3 | 72.9 | 51.5 | **63.2** | **57.3** | **54.3** | **66.3** |
+| code input with an English-only encoder (ablation) | 79.5 | 75.4 | – | 1.6 | 0.5 | 2.0 | 1.3 |
 
 \* the training sentence maps to itself. † estimated from the per-task baseline (a correct pick gives the training
 sentence; for the lookup this estimate matched rollouts within 2.4 points), ~1.1 s per instruction on the laptop GPU. English paraphrases: our 3 sets of 10 (the lookup matches all 30, so this
 column flatters it); LIBERO-Para: 4 sets of an independent paraphrase benchmark. Code input vs paraphrase training
-on German + Italian: +59.0 points [95% CI +55.8, +62.1], Holm p < 0.001. All tables, tests, the language gate and
+on German + Italian: +59.0 points [95% CI +55.8, +62.1]; on the held-out French + Chinese: +59.2 [+56.6, +61.8];
+multilingual vs English-only encoder on all four languages: +58.9 [+56.7, +60.9]; all Holm p < 0.001. French and
+Chinese: 30 sentences each, 250 episodes per set; LLM rollouts (measured, not estimated) are running. All tables, tests, the language gate and
 the lookup with a reject option: **[RESULTS.md](RESULTS.md)**.
 
 Follow-up to [pusht-vla](https://github.com/nellopai/pusht-vla) ([arXiv:2612.05650](https://arxiv.org/abs/2612.05650)),
@@ -55,10 +60,10 @@ Latency of the text-side fixes is measured on the laptop.
 ## Status
 
 - **Done:** diagnosis (step 2), lookup with reject option (step 3), paraphrase training (step 4), training on
-  translations and measured lookup (step 5), multilingual code input and language gate (step 6).
-- **Done (step 5B):** a small local LLM (Qwen3.5-4B) that selects the intended instruction, with latency.
-- **Running:** held-out languages French and Chinese for the trained policies (30 sentences each); ablation with an
-  English-only encoder in place of LaBSE (is the multilingual encoder the cause?).
+  translations, measured lookup and a small local LLM that selects the instruction (step 5), multilingual code input
+  and language gate (step 6), held-out languages French and Chinese and the English-only encoder ablation (step 7).
+- **Running:** rollouts of the LLM-selected sentences; LIBERO-Object (does the code input harm another suite?);
+  a second multilingual encoder (multilingual-E5); code tokens added to the words instead of replacing them.
 - **Next:** write-up.
 
 Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:

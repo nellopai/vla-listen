@@ -30,10 +30,13 @@ for RUN in "$@"; do
     code) P=1.0 ;;      # step 6: multilingual code input, training sentences only
     codeaug) P=0.5 ;;   # step 6: multilingual code input, same data as aug (the input is the only difference)
     codeen) P=0.5 ;;    # step 7 ablation: as codeaug, English-only encoder (all-mpnet-base-v2) instead of LaBSE
+    codee5) P=0.5 ;;    # step 8: as codeaug, second multilingual encoder (multilingual-e5-base) instead of LaBSE
+    codehyb) P=0.5 ;;   # step 8: as codeaug, code tokens added to the words instead of replacing them
     *) echo "unknown run $RUN"; exit 1 ;;
   esac
   if [[ $MODE == code* ]]; then export CODE_INPUT=1; else unset CODE_INPUT; fi  # read by train and eval scripts
-  if [[ $MODE == codeen ]]; then export CODE_ENCODER=mpnet-en; else export CODE_ENCODER=labse; fi
+  case $MODE in codeen) export CODE_ENCODER=mpnet-en ;; codee5) export CODE_ENCODER=e5-base ;; *) export CODE_ENCODER=labse ;; esac
+  if [[ $MODE == codehyb ]]; then export CODE_MODE=hybrid; else export CODE_MODE=replace; fi
   if [[ $MODE == multi ]]; then  # the Italian translations must be reviewed by the author first (wait up to 16 h)
     for i in $(seq 1 96); do
       grep -q "Italian: reviewed by the author" $POOL && break
@@ -46,6 +49,11 @@ for RUN in "$@"; do
   fi
   POL=outputs/train/$RUN/checkpoints/$CK/pretrained_model
   if [[ ! -f $POL/model.safetensors ]]; then
+    # shared machine: wait until NEED_GB of GPU memory is free (other users' jobs can arrive at any time)
+    while (( $(nvidia-smi --id=$GPU --query-gpu=memory.free --format=csv,noheader,nounits) < ${NEED_GB:-0} * 1024 )); do
+      [[ -z ${WAITED:-} ]] && echo "$(date +%F' '%H:%M) $RUN waiting for ${NEED_GB} GB free" >> $PROG; WAITED=1; sleep 300
+    done; unset WAITED
+    rm -rf outputs/train/$RUN  # incomplete run from a crash: lerobot-train refuses an existing output dir
     echo "$(date +%F' '%H:%M) $RUN train start" >> $PROG
     PARAPHRASES=$POOL P_ORIG=$P GPU=$GPU STEPS=$STEPS bash scripts/train/train.sh $RUN --seed=$SEED
   fi
@@ -56,6 +64,13 @@ for RUN in "$@"; do
     POLICY=$POL PREFIX=$RUN bash scripts/eval/run_instructions.sh $COND 50 $GPU "" $FILE
     echo "$(date +%F' '%H:%M) $RUN $COND done" >> $PROG
   done
+  if [[ ${NEW_LANG:-0} == 1 ]]; then  # step 8: French and Chinese (25 episodes per task)
+    for COND in fr1 fr2 fr3 zh1 zh2 zh3; do
+      [[ -f outputs/eval/${RUN}_goal_${COND}_n25/eval_info.json ]] && continue
+      POLICY=$POL PREFIX=$RUN bash scripts/eval/run_instructions.sh $COND 25 $GPU "" data/instructions/sets/$COND.json
+      echo "$(date +%F' '%H:%M) $RUN $COND done" >> $PROG
+    done
+  fi
   [[ ${SKIP_LP:-0} == 1 ]] && continue  # step 7 ablation: languages only, no LIBERO-Para sets
   for F in data/instructions/libero_para/rollout_sets/lp_*.json; do
     S=$(basename $F .json)

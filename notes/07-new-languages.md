@@ -101,3 +101,27 @@ accepts more and also picks the wrong task more often: another operating point, 
 
 LLM rollouts of the 20:00 queue failed (GPU 1 out of memory next to the ablation training); rerun 2026-12-22 09:14 on
 both GPUs (`start_evening.sh` with SETS and ROLLOUTS_ONLY).
+
+## Error analysis (2026-12-22, `scripts/analysis/error_analysis.py`, `results/step7_errors.csv`)
+
+Question: do the sentences on which codeaug fails already confuse the frozen encoder? Margin per sentence = cosine
+to its own training sentence minus the best cosine to another task's training sentence.
+
+- LaBSE puts 96% of the 80 foreign sentences closest to the right task, and the margin does not predict codeaug's
+  success (Spearman rho +0.08, permutation p 0.45). The failures are not encoder confusions.
+- Contrast: the English-only encoder puts 89% of the foreign sentences closer to a wrong task, and its margin does
+  predict codeen's success (rho +0.74 over all 110 sentences).
+- Per task (codeaug, mean over seeds):
+
+| task | original | English paraphrases | foreign (de, it, fr, zh) |
+|---|---|---|---|
+| 3 open top drawer, bowl inside | 59 | 43 | 40 |
+| 5 push the plate to the front of the stove | 69 | 72 | **20** |
+| 6 cream cheese in the bowl | 43 | 32 | 27 |
+| others | 75-97 | 70-90 | 60-90 |
+
+  Two kinds of failure: tasks 3 and 6 are hard for the policy whatever the sentence (motor difficulty), task 5 is
+  language-specific: fine in English, 20% in other languages, although the encoder still ranks the right task first.
+  For task 5 the nearest wrong task is almost always task 1 ("put the bowl on the stove"): the foreign sentences
+  land between the two in embedding space, and the adapter, trained on English only, reads them as task 1 often
+  enough. Testable later with the named-goal tracking (does the robot put the bowl on the stove?).

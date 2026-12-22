@@ -119,6 +119,57 @@ the lookup returns) matches its estimate on every set, and a wrong match never s
 training-free language gate on the same encoder refuses gibberish and ambiguous requests but not sensible requests
 about objects that are not in the scene. Details: `notes/05-remaining-experiments.md`, `notes/06-code-input.md`.
 
+## Held-out languages: French and Chinese (step 7)
+
+Same policies, 30 sentences per language (3 sets of 10, checked by back-translation), 25 episodes per task,
+3 seeds. French and Chinese were not used to choose the encoder.
+
+| | French | Chinese |
+|---|---|---|
+| official checkpoint | 0.4 | 0.1 |
+| paraphrase training (`aug`) | 1.4 | 0.7 |
+| multilingual code input (`codeaug`) | 54.3 | 66.3 |
+| English-only encoder (`codeen`) | 2.0 | 1.3 |
+
+- `codeaug` - `aug` on French + Chinese (planned primary test): +59.2 points [95% CI +56.6, +61.8], Holm p < 0.001.
+  Resampling seeds, sentences and episodes: French [+43.2, +62.0], Chinese [+59.5, +71.2].
+- Per sentence the code input varies: French median 60% (0-95%), Chinese median 80% (7-95%). Weakest: "put the bowl
+  on top of the cabinet" in French, "push the plate to the front of the stove" in Chinese.
+
+## Mechanism: English-only encoder (step 7 ablation)
+
+`codeen` is `codeaug` with `sentence-transformers/all-mpnet-base-v2` (English only, same 768-d output) in place of
+LaBSE; everything else is identical (data, adapter, 4 code tokens, seeds).
+
+| | training sentence | English paraphrases | German | Italian | French | Chinese |
+|---|---|---|---|---|---|---|
+| `codeaug` (LaBSE) | 80.3 | 72.9 | 63.2 | 57.3 | 54.3 | 66.3 |
+| `codeen` (English-only) | 79.5 | 75.4 | 1.6 | 0.5 | 2.0 | 1.3 |
+
+`codeaug` - `codeen` on the four languages: +58.9 [+56.7, +60.9]; on English paraphrases -2.5 [-5.2, +0.0]
+(p = 0.055). The gain in other languages comes from the encoder's multilingual training, not from the adapter or
+the code tokens.
+
+**Error analysis.** LaBSE ranks the right task first for 96% of the foreign sentences, and its margin does not
+predict the policy's success (Spearman +0.08, p 0.45): the failures are not encoder confusions. Tasks 3 and 6 fail
+in every language, the training sentence included (59%, 43%): motor difficulty. Task 5 ("push the plate to the front
+of the stove") is the language-specific failure: 69-72% in English, 20% in other languages, with task 1 ("put the
+bowl on the stove") as the nearest wrong task. Details: `notes/07-new-languages.md`, `results/step7_errors.csv`.
+
+## LLM size: Qwen3.5-9B
+
+Prompt v3, 4-bit, 40 candidates (estimates from the selection, as for the 4B):
+
+| | 4B | 9B |
+|---|---|---|
+| LIBERO-Para correct / wrong / "none" | 69.4 / 3.6 / 27.0 | 80.2 / 9.5 / 10.3 |
+| German, Italian, French, Chinese correct | 80-100 | 90-100 |
+| invalid requests refused (10 candidates) | 77 | 88 |
+| latency per instruction (warm, median) | 1145 ms | 870 ms |
+
+The 9B model accepts more rewordings but also picks the wrong task more often: another operating point, not a
+strict improvement.
+
 ## Language gate
 
 **Language gate** (no training): the instruction is refused before inference when it is not close enough to one of

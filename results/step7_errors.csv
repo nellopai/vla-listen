@@ -1,0 +1,221 @@
+arm,encoder,set,task,sentence,margin,nearest_other_task,success
+codeaug,labse,para1,0,pull open the cabinet's middle drawer,0.307,3,90.0
+codeaug,labse,para1,1,place the bowl onto the stove,0.0653,8,95.3
+codeaug,labse,para1,2,place the bottle of wine on the cabinet,0.015,9,79.3
+codeaug,labse,para1,3,open the upper drawer and place the bowl in it,0.3138,4,42.7
+codeaug,labse,para1,4,place the bowl on the cabinet,0.0595,8,94.7
+codeaug,labse,para1,5,slide the plate in front of the stove,0.2213,1,70.0
+codeaug,labse,para1,6,place the cream cheese into the bowl,0.245,1,45.3
+codeaug,labse,para1,7,switch the stove on,0.2313,1,96.7
+codeaug,labse,para1,8,place the bowl onto the plate,0.0943,1,89.3
+codeaug,labse,para1,9,place the wine bottle in the wine rack,0.064,2,66.7
+codeaug,labse,para2,0,could you open the drawer in the middle of the cabinet?,0.2356,3,95.3
+codeaug,labse,para2,1,move the bowl over to the stove,0.0686,5,92.0
+codeaug,labse,para2,2,"put the wine on top of the cabinet, please",0.0686,4,82.0
+codeaug,labse,para2,3,put the bowl into the top drawer after opening it,0.1373,4,34.0
+codeaug,labse,para2,4,please put the bowl on top of the cabinet,0.0872,2,91.3
+codeaug,labse,para2,5,move the plate forward so it is in front of the stove,0.2789,4,74.0
+codeaug,labse,para2,6,add the cream cheese box in the bowl,0.2037,2,15.3
+codeaug,labse,para2,7,"turn the stove on, please",0.1485,1,80.7
+codeaug,labse,para2,8,bowl on the plate please,0.0848,1,88.0
+codeaug,labse,para2,9,put the bottle of wine onto the rack,0.0769,2,70.0
+codeaug,labse,para3,0,open the second drawer of the cabinet,0.196,3,80.7
+codeaug,labse,para3,1,can you set the bowl on the cooktop?,0.0231,8,74.0
+codeaug,labse,para3,2,lift the wine bottle and set it on top of the cabinet,0.0871,9,84.0
+codeaug,labse,para3,3,could you open the highest drawer and put the bowl in there?,0.257,0,52.7
+codeaug,labse,para3,4,move the bowl onto the top of the cabinet,0.0813,2,85.3
+codeaug,labse,para3,5,shove the plate in front of the stove,0.199,1,73.3
+codeaug,labse,para3,6,can you put the cream cheese inside the bowl?,0.2033,2,34.0
+codeaug,labse,para3,7,stove on please,0.103,1,54.7
+codeaug,labse,para3,8,move the bowl so it sits on the plate,0.0747,4,82.0
+codeaug,labse,para3,9,store the wine bottle on the rack,0.0744,2,74.0
+codeaug,labse,de,0,öffne die mittlere Schublade des Schranks,0.2769,3,87.3
+codeaug,labse,de,1,stell die Schüssel auf den Herd,0.0616,8,90.7
+codeaug,labse,de,2,stell die Weinflasche oben auf den Schrank,0.0227,9,51.3
+codeaug,labse,de,3,öffne die oberste Schublade und leg die Schüssel hinein,0.2695,4,38.0
+codeaug,labse,de,4,stell die Schüssel oben auf den Schrank,0.0759,2,83.3
+codeaug,labse,de,5,schieb den Teller vor den Herd,0.0727,1,0.0
+codeaug,labse,de,6,leg den Frischkäse in die Schüssel,0.0994,1,18.0
+codeaug,labse,de,7,schalte den Herd ein,0.2014,1,98.7
+codeaug,labse,de,8,stell die Schüssel auf den Teller,0.0451,1,90.7
+codeaug,labse,de,9,stell die Weinflasche ins Weinregal,0.063,2,74.0
+codeaug,labse,it,0,apri il cassetto intermedio dell'armadio,0.27,3,91.3
+codeaug,labse,it,1,metti la scodella sul piano cottura,0.0592,8,86.0
+codeaug,labse,it,2,metti il vino al di sopra del mobile,0.0423,9,30.7
+codeaug,labse,it,3,apri il cassetto più in alto e metti la scodella dentro,0.3041,4,38.0
+codeaug,labse,it,4,metti la scodella al di sopra del mobile,0.0851,8,23.3
+codeaug,labse,it,5,metti il piatto di fronte al piano cottura,0.0852,1,21.3
+codeaug,labse,it,6,metti il formaggio spalmabile nella scodella,0.1769,1,29.3
+codeaug,labse,it,7,accendi il fuoco,0.2702,1,94.7
+codeaug,labse,it,8,metti la scodella sul piatto,0.0498,1,91.3
+codeaug,labse,it,9,metti la bottiglia di vino sul mobile del vino,0.0244,2,66.7
+codeaug,labse,fr1,0,ouvre le tiroir du milieu du meuble,0.2581,3,92.0
+codeaug,labse,fr1,1,mets le bol sur la cuisinière,0.0597,8,94.7
+codeaug,labse,fr1,2,mets la bouteille de vin sur le meuble,-0.0103,9,6.7
+codeaug,labse,fr1,3,ouvre le tiroir du haut et mets le bol dedans,0.284,4,38.7
+codeaug,labse,fr1,4,mets le bol sur le meuble,-0.0343,8,0.0
+codeaug,labse,fr1,5,pousse l'assiette devant la cuisinière,0.1322,1,18.7
+codeaug,labse,fr1,6,mets le fromage à la crème dans le bol,0.2392,1,54.7
+codeaug,labse,fr1,7,allume la cuisinière,0.184,1,92.0
+codeaug,labse,fr1,8,mets le bol sur l'assiette,0.0647,1,88.0
+codeaug,labse,fr1,9,mets la bouteille de vin sur le casier à bouteilles,0.0294,2,64.0
+codeaug,labse,fr2,0,peux-tu ouvrir le tiroir central du meuble ?,0.2152,3,94.7
+codeaug,labse,fr2,1,"pose le bol sur la plaque de cuisson, s'il te plaît",0.0003,8,22.7
+codeaug,labse,fr2,2,pourrais-tu poser la bouteille de vin sur le dessus du meuble ?,0.0517,9,78.7
+codeaug,labse,fr2,3,"ouvre le tiroir supérieur, puis range le bol à l'intérieur",0.2889,0,50.7
+codeaug,labse,fr2,4,"pose le bol sur le dessus du meuble, s'il te plaît",0.0702,2,60.0
+codeaug,labse,fr2,5,peux-tu glisser l'assiette jusqu'à l'avant de la cuisinière ?,0.1527,4,40.0
+codeaug,labse,fr2,6,"range le fromage frais dans le bol, s'il te plaît",0.134,1,10.7
+codeaug,labse,fr2,7,tu peux allumer la plaque ?,0.0238,8,2.7
+codeaug,labse,fr2,8,"pose le bol sur l'assiette, s'il te plaît",0.0621,1,90.7
+codeaug,labse,fr2,9,range la bouteille de vin dans le porte-bouteilles,0.036,2,61.3
+codeaug,labse,fr3,0,"le tiroir du milieu du meuble, ouvre-le",0.2177,3,93.3
+codeaug,labse,fr3,1,le bol va sur la cuisinière,0.0607,8,68.0
+codeaug,labse,fr3,2,prends la bouteille de vin et pose-la en haut du meuble,0.0412,9,85.3
+codeaug,labse,fr3,3,il faut ouvrir le tiroir le plus haut et y mettre le bol,0.2611,4,38.7
+codeaug,labse,fr3,4,place le bol en haut du meuble,0.0828,8,78.7
+codeaug,labse,fr3,5,déplace l'assiette vers l'avant de la cuisinière,0.1409,4,21.3
+codeaug,labse,fr3,6,il faut mettre le fromage frais dans le bol,0.1123,1,10.7
+codeaug,labse,fr3,7,mets la cuisinière en marche,0.1235,1,60.0
+codeaug,labse,fr3,8,place le bol sur l'assiette,0.0637,1,89.3
+codeaug,labse,fr3,9,place la bouteille sur le range-bouteilles,0.0376,2,21.3
+codeaug,labse,zh1,0,打开柜子中间的抽屉,0.2271,3,92.0
+codeaug,labse,zh1,1,把碗放到炉子上,0.1136,8,92.0
+codeaug,labse,zh1,2,把酒瓶放到柜子顶上,0.0628,9,77.3
+codeaug,labse,zh1,3,打开最上面的抽屉，把碗放进去,0.1712,4,33.3
+codeaug,labse,zh1,4,把碗放到柜子顶上,0.0788,2,89.3
+codeaug,labse,zh1,5,把盘子推到炉子前面,0.147,1,14.7
+codeaug,labse,zh1,6,把奶油奶酪放进碗里,0.246,1,30.7
+codeaug,labse,zh1,7,打开炉子,0.3009,1,86.7
+codeaug,labse,zh1,8,把碗放到盘子上,0.0465,1,92.0
+codeaug,labse,zh1,9,把酒瓶放到酒架上,0.064,2,64.0
+codeaug,labse,zh2,0,请把柜子中间那个抽屉打开,0.1429,3,86.7
+codeaug,labse,zh2,1,请把碗放在灶台上,0.0273,8,29.3
+codeaug,labse,zh2,2,你能把葡萄酒瓶放在柜子上面吗？,-0.0039,9,77.3
+codeaug,labse,zh2,3,请先打开顶层抽屉，再把碗放进去,0.1971,4,44.0
+codeaug,labse,zh2,4,麻烦把碗放到柜子上面,0.0509,1,92.0
+codeaug,labse,zh2,5,你能把盘子推到炉灶前面吗？,0.1391,1,6.7
+codeaug,labse,zh2,6,请把奶油芝士放到碗里,0.2303,1,36.0
+codeaug,labse,zh2,7,请把炉子点着,0.1738,1,92.0
+codeaug,labse,zh2,8,麻烦把碗放在盘子上,0.05,1,85.3
+codeaug,labse,zh2,9,请把葡萄酒放到酒架上,0.0841,2,60.0
+codeaug,labse,zh3,0,拉开柜子的中间抽屉,0.2755,3,82.7
+codeaug,labse,zh3,1,碗放炉子上,0.1223,8,88.0
+codeaug,labse,zh3,2,拿起酒瓶，放到柜顶,0.0376,9,93.3
+codeaug,labse,zh3,3,把最上层的抽屉拉开，然后把碗放在里面,0.1836,4,34.7
+codeaug,labse,zh3,4,把碗搁到柜子顶部,0.0852,2,90.7
+codeaug,labse,zh3,5,将盘子往前推到炉子前方,0.2117,1,36.0
+codeaug,labse,zh3,6,奶油奶酪放到碗里去,0.2585,1,28.0
+codeaug,labse,zh3,7,开火,0.3655,1,94.7
+codeaug,labse,zh3,8,将碗放在盘子上,0.0501,1,93.3
+codeaug,labse,zh3,9,将酒瓶放在酒架上,0.0657,2,65.3
+codeen,mpnet-en,para1,0,pull open the cabinet's middle drawer,0.3562,3,88.0
+codeen,mpnet-en,para1,1,place the bowl onto the stove,0.2439,8,90.0
+codeen,mpnet-en,para1,2,place the bottle of wine on the cabinet,0.1422,9,93.3
+codeen,mpnet-en,para1,3,open the upper drawer and place the bowl in it,0.2553,4,50.0
+codeen,mpnet-en,para1,4,place the bowl on the cabinet,0.2426,3,93.3
+codeen,mpnet-en,para1,5,slide the plate in front of the stove,0.3421,8,66.0
+codeen,mpnet-en,para1,6,place the cream cheese into the bowl,0.2816,8,49.3
+codeen,mpnet-en,para1,7,switch the stove on,0.3296,5,98.7
+codeen,mpnet-en,para1,8,place the bowl onto the plate,0.2781,4,91.3
+codeen,mpnet-en,para1,9,place the wine bottle in the wine rack,0.1945,2,68.7
+codeen,mpnet-en,para2,0,could you open the drawer in the middle of the cabinet?,0.3591,2,92.0
+codeen,mpnet-en,para2,1,move the bowl over to the stove,0.1968,8,89.3
+codeen,mpnet-en,para2,2,"put the wine on top of the cabinet, please",0.1994,9,88.7
+codeen,mpnet-en,para2,3,put the bowl into the top drawer after opening it,0.0789,4,37.3
+codeen,mpnet-en,para2,4,please put the bowl on top of the cabinet,0.2901,8,92.0
+codeen,mpnet-en,para2,5,move the plate forward so it is in front of the stove,0.3539,8,73.3
+codeen,mpnet-en,para2,6,add the cream cheese box in the bowl,0.2662,8,28.7
+codeen,mpnet-en,para2,7,"turn the stove on, please",0.3134,1,96.7
+codeen,mpnet-en,para2,8,bowl on the plate please,0.2693,1,91.3
+codeen,mpnet-en,para2,9,put the bottle of wine onto the rack,0.2678,2,63.3
+codeen,mpnet-en,para3,0,open the second drawer of the cabinet,0.3627,3,88.0
+codeen,mpnet-en,para3,1,can you set the bowl on the cooktop?,0.0134,4,92.7
+codeen,mpnet-en,para3,2,lift the wine bottle and set it on top of the cabinet,0.2131,9,89.3
+codeen,mpnet-en,para3,3,could you open the highest drawer and put the bowl in there?,0.0297,4,43.3
+codeen,mpnet-en,para3,4,move the bowl onto the top of the cabinet,0.2271,3,90.7
+codeen,mpnet-en,para3,5,shove the plate in front of the stove,0.2203,1,19.3
+codeen,mpnet-en,para3,6,can you put the cream cheese inside the bowl?,0.2604,8,36.7
+codeen,mpnet-en,para3,7,stove on please,0.2785,1,96.0
+codeen,mpnet-en,para3,8,move the bowl so it sits on the plate,0.1909,4,88.7
+codeen,mpnet-en,para3,9,store the wine bottle on the rack,0.1346,2,75.3
+codeen,mpnet-en,de,0,öffne die mittlere Schublade des Schranks,-0.0059,5,2.7
+codeen,mpnet-en,de,1,stell die Schüssel auf den Herd,-0.1349,9,0.0
+codeen,mpnet-en,de,2,stell die Weinflasche oben auf den Schrank,-0.1655,5,0.0
+codeen,mpnet-en,de,3,öffne die oberste Schublade und leg die Schüssel hinein,-0.1145,9,0.0
+codeen,mpnet-en,de,4,stell die Schüssel oben auf den Schrank,-0.0685,6,6.0
+codeen,mpnet-en,de,5,schieb den Teller vor den Herd,-0.0736,7,0.0
+codeen,mpnet-en,de,6,leg den Frischkäse in die Schüssel,-0.1115,9,0.7
+codeen,mpnet-en,de,7,schalte den Herd ein,-0.0543,9,0.7
+codeen,mpnet-en,de,8,stell die Schüssel auf den Teller,-0.0613,9,6.0
+codeen,mpnet-en,de,9,stell die Weinflasche ins Weinregal,0.0244,6,0.0
+codeen,mpnet-en,it,0,apri il cassetto intermedio dell'armadio,-0.1401,9,0.0
+codeen,mpnet-en,it,1,metti la scodella sul piano cottura,-0.111,9,0.7
+codeen,mpnet-en,it,2,metti il vino al di sopra del mobile,-0.0625,9,0.0
+codeen,mpnet-en,it,3,apri il cassetto più in alto e metti la scodella dentro,-0.0843,8,0.0
+codeen,mpnet-en,it,4,metti la scodella al di sopra del mobile,-0.0849,7,0.7
+codeen,mpnet-en,it,5,metti il piatto di fronte al piano cottura,-0.0193,9,0.0
+codeen,mpnet-en,it,6,metti il formaggio spalmabile nella scodella,-0.0372,9,0.0
+codeen,mpnet-en,it,7,accendi il fuoco,0.049,9,0.0
+codeen,mpnet-en,it,8,metti la scodella sul piatto,-0.0219,9,3.3
+codeen,mpnet-en,it,9,metti la bottiglia di vino sul mobile del vino,0.0811,2,0.7
+codeen,mpnet-en,fr1,0,ouvre le tiroir du milieu du meuble,-0.1587,9,0.0
+codeen,mpnet-en,fr1,1,mets le bol sur la cuisinière,-0.0724,9,0.0
+codeen,mpnet-en,fr1,2,mets la bouteille de vin sur le meuble,-0.0824,9,1.3
+codeen,mpnet-en,fr1,3,ouvre le tiroir du haut et mets le bol dedans,-0.1587,9,0.0
+codeen,mpnet-en,fr1,4,mets le bol sur le meuble,-0.091,9,1.3
+codeen,mpnet-en,fr1,5,pousse l'assiette devant la cuisinière,-0.1582,6,0.0
+codeen,mpnet-en,fr1,6,mets le fromage à la crème dans le bol,-0.0008,9,0.0
+codeen,mpnet-en,fr1,7,allume la cuisinière,-0.0412,9,1.3
+codeen,mpnet-en,fr1,8,mets le bol sur l'assiette,-0.0457,9,0.0
+codeen,mpnet-en,fr1,9,mets la bouteille de vin sur le casier à bouteilles,0.0758,2,5.3
+codeen,mpnet-en,fr2,0,peux-tu ouvrir le tiroir central du meuble ?,-0.107,9,4.0
+codeen,mpnet-en,fr2,1,"pose le bol sur la plaque de cuisson, s'il te plaît",-0.1195,9,0.0
+codeen,mpnet-en,fr2,2,pourrais-tu poser la bouteille de vin sur le dessus du meuble ?,-0.1032,9,0.0
+codeen,mpnet-en,fr2,3,"ouvre le tiroir supérieur, puis range le bol à l'intérieur",-0.1328,9,0.0
+codeen,mpnet-en,fr2,4,"pose le bol sur le dessus du meuble, s'il te plaît",-0.129,9,9.3
+codeen,mpnet-en,fr2,5,peux-tu glisser l'assiette jusqu'à l'avant de la cuisinière ?,-0.0712,6,0.0
+codeen,mpnet-en,fr2,6,"range le fromage frais dans le bol, s'il te plaît",-0.0573,9,1.3
+codeen,mpnet-en,fr2,7,tu peux allumer la plaque ?,-0.107,9,0.0
+codeen,mpnet-en,fr2,8,"pose le bol sur l'assiette, s'il te plaît",-0.0289,9,8.0
+codeen,mpnet-en,fr2,9,range la bouteille de vin dans le porte-bouteilles,0.0863,2,10.7
+codeen,mpnet-en,fr3,0,"le tiroir du milieu du meuble, ouvre-le",-0.1284,9,1.3
+codeen,mpnet-en,fr3,1,le bol va sur la cuisinière,-0.0952,6,0.0
+codeen,mpnet-en,fr3,2,prends la bouteille de vin et pose-la en haut du meuble,-0.1104,9,2.7
+codeen,mpnet-en,fr3,3,il faut ouvrir le tiroir le plus haut et y mettre le bol,-0.1319,9,0.0
+codeen,mpnet-en,fr3,4,place le bol en haut du meuble,-0.0989,9,5.3
+codeen,mpnet-en,fr3,5,déplace l'assiette vers l'avant de la cuisinière,-0.0154,6,0.0
+codeen,mpnet-en,fr3,6,il faut mettre le fromage frais dans le bol,-0.0218,9,1.3
+codeen,mpnet-en,fr3,7,mets la cuisinière en marche,-0.0449,6,1.3
+codeen,mpnet-en,fr3,8,place le bol sur l'assiette,-0.0506,9,1.3
+codeen,mpnet-en,fr3,9,place la bouteille sur le range-bouteilles,-0.0093,5,1.3
+codeen,mpnet-en,zh1,0,打开柜子中间的抽屉,-0.1504,8,0.0
+codeen,mpnet-en,zh1,1,把碗放到炉子上,-0.0748,9,0.0
+codeen,mpnet-en,zh1,2,把酒瓶放到柜子顶上,-0.1269,9,0.0
+codeen,mpnet-en,zh1,3,打开最上面的抽屉，把碗放进去,-0.0842,7,0.0
+codeen,mpnet-en,zh1,4,把碗放到柜子顶上,-0.1426,9,0.0
+codeen,mpnet-en,zh1,5,把盘子推到炉子前面,-0.0425,8,0.0
+codeen,mpnet-en,zh1,6,把奶油奶酪放进碗里,-0.0185,8,0.0
+codeen,mpnet-en,zh1,7,打开炉子,-0.0517,8,0.0
+codeen,mpnet-en,zh1,8,把碗放到盘子上,-0.0291,9,1.3
+codeen,mpnet-en,zh1,9,把酒瓶放到酒架上,0.0521,7,0.0
+codeen,mpnet-en,zh2,0,请把柜子中间那个抽屉打开,-0.1386,8,0.0
+codeen,mpnet-en,zh2,1,请把碗放在灶台上,-0.1013,9,0.0
+codeen,mpnet-en,zh2,2,你能把葡萄酒瓶放在柜子上面吗？,-0.1591,8,0.0
+codeen,mpnet-en,zh2,3,请先打开顶层抽屉，再把碗放进去,-0.1334,7,0.0
+codeen,mpnet-en,zh2,4,麻烦把碗放到柜子上面,-0.1045,8,0.0
+codeen,mpnet-en,zh2,5,你能把盘子推到炉灶前面吗？,-0.0385,8,0.0
+codeen,mpnet-en,zh2,6,请把奶油芝士放到碗里,-0.0134,8,0.0
+codeen,mpnet-en,zh2,7,请把炉子点着,-0.0627,8,0.0
+codeen,mpnet-en,zh2,8,麻烦把碗放在盘子上,-0.0285,9,5.3
+codeen,mpnet-en,zh2,9,请把葡萄酒放到酒架上,0.059,7,1.3
+codeen,mpnet-en,zh3,0,拉开柜子的中间抽屉,-0.1535,8,0.0
+codeen,mpnet-en,zh3,1,碗放炉子上,-0.0622,9,1.3
+codeen,mpnet-en,zh3,2,拿起酒瓶，放到柜顶,-0.0948,7,0.0
+codeen,mpnet-en,zh3,3,把最上层的抽屉拉开，然后把碗放在里面,-0.0893,8,0.0
+codeen,mpnet-en,zh3,4,把碗搁到柜子顶部,-0.1221,8,0.0
+codeen,mpnet-en,zh3,5,将盘子往前推到炉子前方,-0.0721,8,0.0
+codeen,mpnet-en,zh3,6,奶油奶酪放到碗里去,-0.016,8,1.3
+codeen,mpnet-en,zh3,7,开火,0.1158,5,26.7
+codeen,mpnet-en,zh3,8,将碗放在盘子上,-0.0291,9,1.3
+codeen,mpnet-en,zh3,9,将酒瓶放在酒架上,0.0521,7,0.0

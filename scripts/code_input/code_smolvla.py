@@ -32,6 +32,9 @@ import encoders  # noqa: E402
 
 ENCODER = os.environ.get("CODE_ENCODER", "labse")  # chosen on dev data, see scripts/code_input/screen_encoders.py
 K = int(os.environ.get("CODE_TOKENS", "4"))
+# replace: code tokens instead of the words (step 6). hybrid: the words stay, the K code tokens take the last K of the
+# 48 language positions (always padding for LIBERO instructions; checked per batch) (step 8, run names codehyb*).
+MODE = os.environ.get("CODE_MODE", "replace")
 
 
 _memo = {}
@@ -86,12 +89,18 @@ def install():
         code = self.lang_code(encode(texts, embs.device).to(self.lang_code.scale.dtype)).to(embs.dtype)
         s = embs.shape[1] - 1 - n_lang  # language block sits right before the single state token
         b = embs.shape[0]
-        embs = torch.cat([embs[:, :s], code, embs.new_zeros(b, n_lang - K, embs.shape[2]), embs[:, s + n_lang:]], dim=1)
-        keep = torch.zeros(b, n_lang, dtype=pad_masks.dtype, device=pad_masks.device)
-        keep[:, :K] = True
-        pad_masks = torch.cat([pad_masks[:, :s], keep, pad_masks[:, s + n_lang:]], dim=1)
+        if MODE == "hybrid":
+            assert not lang_masks[:, n_lang - K:].any(), "hybrid: instruction reaches the code positions"
+            embs = torch.cat([embs[:, :s + n_lang - K], code, embs[:, s + n_lang:]], dim=1)
+            pad_masks = pad_masks.clone()
+            pad_masks[:, s + n_lang - K:s + n_lang] = True
+        else:
+            embs = torch.cat([embs[:, :s], code, embs.new_zeros(b, n_lang - K, embs.shape[2]), embs[:, s + n_lang:]], dim=1)
+            keep = torch.zeros(b, n_lang, dtype=pad_masks.dtype, device=pad_masks.device)
+            keep[:, :K] = True
+            pad_masks = torch.cat([pad_masks[:, :s], keep, pad_masks[:, s + n_lang:]], dim=1)
         if not getattr(self, "_code_logged", False):
-            print(f"[code-input] first prefix: {b} x {embs.shape[1]} positions, language block {s}..{s + n_lang - 1}, "
+            print(f"[code-input] mode {MODE}, first prefix: {b} x {embs.shape[1]} positions, language block {s}..{s + n_lang - 1}, "
                   f"e.g. {texts[0]!r}", flush=True)
             self._code_logged = True
         return embs, pad_masks, att_masks

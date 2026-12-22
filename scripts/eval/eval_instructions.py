@@ -47,7 +47,7 @@ from libero.libero import benchmark, get_libero_path  # noqa: E402
 from libero.libero.envs.bddl_utils import robosuite_parse_problem  # noqa: E402
 from lerobot.sim.integrations import libero as lib  # noqa: E402
 
-_SUITE = benchmark.get_benchmark_dict()["libero_goal"]()
+_SUITE = benchmark.get_benchmark_dict()[os.environ.get("SUITE", "libero_goal")]()  # step 8: libero_object
 _ORIG = {i: _SUITE.get_task(i).language for i in range(_SUITE.n_tasks)}
 
 
@@ -108,6 +108,7 @@ lib.LiberoEnv.step = _step
 
 if __name__ == "__main__":
     print(f"[eval_instructions] condition={CONDITION}")
+    print(f"[eval_instructions] suite={os.environ.get('SUITE', 'libero_goal')}")
     for i in range(10):
         print(f"[eval_instructions]   task {i}: {_instruction(i)!r}")
     # Step 6: code-input checkpoints (run names code*) need the code input installed before the policy is built,
@@ -116,9 +117,12 @@ if __name__ == "__main__":
     is_code = "/code" in policy_path
     if is_code != (os.environ.get("CODE_INPUT") == "1"):
         sys.exit(f"[eval_instructions] CODE_INPUT={os.environ.get('CODE_INPUT')} does not match policy {policy_path}")
-    want = "mpnet-en" if "/codeen" in policy_path else "labse"
+    want = "mpnet-en" if "/codeen" in policy_path else "e5-base" if "/codee5" in policy_path else "labse"
     if is_code and os.environ.get("CODE_ENCODER", "labse") != want:  # same output size: a mix-up would not fail
         sys.exit(f"[eval_instructions] CODE_ENCODER={os.environ.get('CODE_ENCODER')} but policy {policy_path} needs {want}")
+    want_mode = "hybrid" if "/codehyb" in policy_path else "replace"
+    if is_code and os.environ.get("CODE_MODE", "replace") != want_mode:
+        sys.exit(f"[eval_instructions] CODE_MODE={os.environ.get('CODE_MODE')} but policy {policy_path} needs {want_mode}")
     if is_code:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code_input"))
         import code_smolvla  # noqa: F401  (installs the code input, CODE_INPUT=1)
