@@ -42,6 +42,9 @@ if __name__ == "__main__":
 
 CONDITION = os.environ.get("VLA_CONDITION", "original")
 ALT_LOG = os.environ.get("VLA_ALT_LOG", "")
+# step 9: VLA_TRACK_ALL=1 logs, for any condition, the first time each of the other tasks' goals is reached (what does
+# the robot do instead?); same JSON lines as wrongtask, one per (episode, other task)
+TRACK_ALL = os.environ.get("VLA_TRACK_ALL") == "1"
 
 from libero.libero import benchmark, get_libero_path  # noqa: E402
 from libero.libero.envs.bddl_utils import robosuite_parse_problem  # noqa: E402
@@ -79,11 +82,13 @@ def _init(self, *a, **kw):
     self.task_description = _instruction(self.task_id)
     self._named = WRONG[self.task_id] if CONDITION == "wrongtask" else None
     self._named_goal = _goal_states(self._named) if self._named is not None else None
+    self._track = {j: _goal_states(j) for j in range(_SUITE.n_tasks) if j != self.task_id} if TRACK_ALL else {}
 
 
 def _reset(self, *a, **kw):
     self._episode = self.init_state_id  # initial-state index used by this episode (before the stride is added)
     self._named_hit = False
+    self._track_hit = set()
     self._t = 0
     return _orig_reset(self, *a, **kw)
 
@@ -98,6 +103,13 @@ def _step(self, action):
             if ALT_LOG:
                 with open(ALT_LOG, "a") as f:
                     f.write(json.dumps({"task_id": self.task_id, "named_task_id": self._named,
+                                        "episode": self._episode, "step": self._t}) + "\n")
+    for j, goal in self._track.items():
+        if j not in self._track_hit and all(self._env.env._eval_predicate(g) for g in goal):
+            self._track_hit.add(j)
+            if ALT_LOG:
+                with open(ALT_LOG, "a") as f:
+                    f.write(json.dumps({"task_id": self.task_id, "named_task_id": j,
                                         "episode": self._episode, "step": self._t}) + "\n")
     return out
 
