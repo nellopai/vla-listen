@@ -4,6 +4,9 @@ Usage:
   python scripts/text_fixes/llm_select.py --model Qwen/Qwen3.5-4B --quant 4bit --split dev     # prompt tuning
   python scripts/text_fixes/llm_select.py --model Qwen/Qwen3.5-4B --quant 4bit --split test    # once, fixed prompt
   python scripts/text_fixes/llm_select.py --model ... --latency [--device cpu]                 # 100 warm calls
+  python scripts/text_fixes/llm_select.py --backend llamacpp --server http://127.0.0.1:8080 --latency [--no-cache]
+      CPU comparison (2026-12-23): same prompt text (HF chat template), model run by a local llama-server
+      (llama.cpp, 4-bit GGUF converted from the same checkpoint); see notes/05 and scripts/text_fixes/llamacpp_cpu.sh.
 
 Plan fixed in notes/05-remaining-experiments.md (B): prompt = the numbered list of candidate instructions + the
 user's instruction; answer = a number or "none"; greedy decoding, thinking off; the answer is parsed strictly
@@ -26,6 +29,8 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+import urllib.request
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -104,10 +109,26 @@ def load(model_name, quant, device):
     return tok, model
 
 
+class LlamaServer:
+    """Stand-in for the HF model: sends the already formatted prompt text to llama-server's /completion."""
+    device = torch.device("cpu")
+
+    def __init__(self, url, cache):
+        self.url, self.cache = url.rstrip("/") + "/completion", cache
+
+    def complete(self, text, n_predict):
+        body = {"prompt": text, "n_predict": n_predict, "temperature": 0, "top_k": 1, "cache_prompt": self.cache}
+        req = urllib.request.Request(self.url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req) as r:
+            return json.loads(r.read())["content"]
+
+
 @torch.no_grad()
 def answer(tok, model, cands, request):
     text = tok.apply_chat_template(prompt(cands, request), tokenize=False, add_generation_prompt=True,
                                    enable_thinking=False)
+    if isinstance(model, LlamaServer):
+        return model.complete(text, 6 if ANSWER == "number" else 32)
     ids = tok(text, return_tensors="pt").to(model.device)
     out = model.generate(**ids, max_new_tokens=6 if ANSWER == "number" else 32, do_sample=False, temperature=None, top_p=None, top_k=None)
     return tok.decode(out[0, ids["input_ids"].shape[1]:], skip_special_tokens=True)
@@ -137,10 +158,15 @@ def sets(split, goal):
 
 def latency(tok, model, cands, n=100):
     req = "metti la scodella sul piano cottura"
+    reqs = [req] * n
+    if isinstance(model, LlamaServer):  # prompt cache: a repeated request would be fully cached; use distinct ones
+        tr = json.loads((PARA / "dev_translations.json").read_text())["items"]
+        mix = [r["text"] for r in json.loads((PARA / "dev.json").read_text())] + [r[k] for r in tr for k in ("de", "it")]
+        reqs = np.random.default_rng(0).permutation(mix)[:n].tolist()
     for _ in range(5):
         answer(tok, model, cands, req)
     ts = []
-    for _ in range(n):
+    for req in reqs:
         if model.device.type == "cuda":
             torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -162,6 +188,10 @@ def main():
     ap.add_argument("--answer", choices=["number", "text"], default="number")
     ap.add_argument("--prompt", choices=["v3", "v4"], default="v3", help="copy-answer prompt version")
     ap.add_argument("--skip", default="", help="comma-separated sets to leave out, e.g. libero_para_test")
+    ap.add_argument("--backend", choices=["hf", "llamacpp"], default="hf")
+    ap.add_argument("--server", default="http://127.0.0.1:8080", help="llama-server URL (--backend llamacpp)")
+    ap.add_argument("--no-cache", action="store_true", help="llamacpp: no prompt (prefix) cache reuse")
+    ap.add_argument("--tag", default="", help="llamacpp: name of the run, e.g. q4km-cpu-t6")
     ap.add_argument("--limit", type=int, default=0, help="first N sentences per set (smoke test)")
     args = ap.parse_args()
     global ANSWER, SYSTEM_TEXT
@@ -172,10 +202,15 @@ def main():
     goal = train["libero_goal"]
     cands = goal if args.candidates == "goal" else [s for suite in train.values() for s in suite]
     t0 = time.perf_counter()
-    tok, model = load(args.model, args.quant, args.device)
+    if args.backend == "llamacpp":  # the server holds the model; load time not measured here
+        tok, model, args.device = AutoTokenizer.from_pretrained(args.model), LlamaServer(args.server, not args.no_cache), "cpu"
+    else:
+        tok, model = load(args.model, args.quant, args.device)
     load_s = time.perf_counter() - t0
     mem = torch.cuda.max_memory_allocated() / 2**30 if args.device == "cuda" else float("nan")
     tag = f"{args.model.split('/')[-1]}{'-4bit' if args.quant == '4bit' else ''}_{args.candidates}_{args.answer}{'_v4' if args.prompt == 'v4' else ''}"
+    if args.backend == "llamacpp":
+        tag = f"{args.model.split('/')[-1]}-llamacpp-{args.tag or 'q4km'}{'-nocache' if args.no_cache else ''}_{args.candidates}_{args.answer}{'_v4' if args.prompt == 'v4' else ''}"
     print(f"{tag}: load {load_s:.1f} s, GPU memory {mem:.2f} GB, device {args.device}")
 
     if args.latency:

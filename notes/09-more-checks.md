@@ -16,4 +16,26 @@ episodes per task, about 8 h on two GPUs).
 3. **Noisy input** (`scripts/text_fixes/make_noise_sets.py`): typos, speech style (lower case, no articles,
    fillers), both; official, aug x3, codeaug x3.
 
-Predictions by the author: (to be filled in before the results)
+Translation check (2026-12-23, before any Spatial/Object foreign-language run): French and Chinese back-translated
+with DeepL, German back-translated by the author from a German-only list (the English had been shown earlier) (`data/instructions/checks/*_back.txt`).
+All 60 sentences keep the location (Spatial) or the object (Object); only synonyms differ (biscuit tin = cookie
+box, small baking dish / small mold = ramekin). Chinese task 9 comes back as "from the wooden cabinet"; the source
+says 木柜上 ("on the cabinet"), distinct from task 4 (顶层抽屉里, "in the top drawer"). Ketchup and tomato sauce stay
+distinct in Chinese. No changes; `SUITES_REVIEWED` set 2026-12-23.
+
+Predictions by the author (2026-12-23 15:27, given as multiple-choice answers in the chat, before anyone looked at a
+step-9 result; 17-25 of the 80 evaluations had finished on the remote at that time, unseen). Known reference points:
+Goal official 88.4% (original), 0.0% empty, ~1% in foreign languages; codeaug ~55-68% in foreign languages on Goal;
+Object English: official 92.0, aug 91.7, codeaug 88.8. (The question for Spatial wrongly quoted ~92% as its English
+result; Spatial English was not yet measured.)
+
+1. Other suites
+   - Official, empty instruction: Spatial 0-20%, Object 0-20% (language needed in both suites).
+   - Official on DE/FR/ZH, Spatial and Object: higher than on Goal (~1%).
+   - codeaug on DE/FR/ZH, Spatial and Object: lower than on Goal (<50%; no paraphrase training for these suites).
+2. What does the robot do instead? (codeaug_s1000, foreign Goal sets)
+   - Of the failed episodes, <20% complete another task's goal (mostly fumbling, not a confident wrong task).
+   - Substitutes: scattered, no dominant confusion (not mainly task 5 -> task 1).
+3. Noisy input (Goal)
+   - Official, noise3 (typos + speech style): small drop, <10 points.
+   - Loses the least from clean to noise3: aug.

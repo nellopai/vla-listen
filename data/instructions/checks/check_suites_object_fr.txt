@@ -1,0 +1,10 @@
+0. prends la soupe alphabet et mets-la dans le panier
+1. prends le fromage à la crème et mets-le dans le panier
+2. prends la vinaigrette et mets-la dans le panier
+3. prends la sauce barbecue et mets-la dans le panier
+4. prends le ketchup et mets-le dans le panier
+5. prends la sauce tomate et mets-la dans le panier
+6. prends le beurre et mets-le dans le panier
+7. prends le lait et mets-le dans le panier
+8. prends le pudding au chocolat et mets-le dans le panier
+9. prends le jus d'orange et mets-le dans le panier

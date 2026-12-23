@@ -5,3 +5,9 @@ lookup-labse,cuda,3.9,6.9,25.4
 lookup-minilm,cpu,4.8,8.9,11.5
 lookup-labse,cpu,2.2,18.7,22.3
 Qwen3.5-2B_all_text,cpu,4.8,6614.9,6761.4
+Qwen3.5-4B-llamacpp-q4km-cpu-t14_all_text,cpu,1.6,4198.1,4569.8
+Qwen3.5-4B-llamacpp-q4km-cpu-t14-nocache_all_text,cpu,1.5,5924.6,6398.9
+Qwen3.5-4B-llamacpp-q4km-cpu-t14_goal_text,cpu,2.1,2676.7,2979.4
+Qwen3.5-2B-llamacpp-q4km-cpu-t14_all_text,cpu,4.6,1775.2,2090.4
+Qwen3.5-2B-llamacpp-q4km-cpu-t14-nocache_all_text,cpu,1.2,2385.1,2862.2
+Qwen3.5-2B-llamacpp-q4km-cpu-t14_goal_text,cpu,2.2,1030.3,1128.1

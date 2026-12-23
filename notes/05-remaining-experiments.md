@@ -254,8 +254,9 @@ v4 behaves like a stricter threshold: it refuses every ambiguous request in the 
 result; v4 shows that the LLM's refusal behaviour can be steered by the prompt, with the same trade-off as a gate.
 
 LLM on the laptop CPU (2026-12-21, Qwen3.5-2B, fp32, env lerobot without the GPU kernels, warm, 100 calls): median
-6615 ms per instruction (p95 6761). The 4-bit 4B model cannot run on the CPU (bitsandbytes). So the LLM front end
-needs a GPU for interactive use; the lookup and the code input run on the CPU in 9-19 ms.
+6615 ms per instruction (p95 6761). The 4-bit 4B model cannot run on the CPU (bitsandbytes). This CPU number is
+pessimistic (PyTorch fp32, reference kernels, no quantization); an optimised CPU runtime (llama.cpp, 4-bit) is
+measured below. The lookup and the code input run on the CPU in 9-19 ms.
 
 ## B measured: rollouts of the LLM-selected sentences (2026-12-22, `scripts/analysis/collect_llm_rollouts.py`)
 
@@ -275,3 +276,31 @@ The fallback is the best system on every set, but it gives up the LLM's refusals
 would be executed by codeaug. Two operating points: LLM alone (safe, asks to rephrase) or LLM -> codeaug (most
 successes). Behind the LLM the official checkpoint is the right policy (88.4 on the training sentence vs 80.3).
 Post hoc: the fallback was decided after the rollouts, from data already collected.
+
+## B: LLM on the laptop CPU with llama.cpp (2026-12-23, `scripts/text_fixes/llamacpp_cpu.sh`)
+
+Fair CPU number instead of PyTorch fp32. llama.cpp (CPU build, commit 15dd768), checkpoints converted from the same
+HF snapshots and quantized to Q4_K_M; same prompt text (HF chat template, v3, copy answer). Intel Core Ultra 7 155H,
+14 threads (best of 6/8/14/22 in llama-bench), WSL2, on mains power, Windows power plan "Balanced". 100 warm calls
+with 100 distinct dev requests (EN/DE/IT), so the prompt cache can only reuse the fixed task list. A first run was
+discarded (laptop slept, then ran on battery: ~25% slower).
+
+| model (Q4_K_M, CPU) | 40 candidates, no cache | 40 candidates, prompt cache | 10 scene candidates, cache |
+|---|---|---|---|
+| Qwen3.5-4B | 5925 ms (p95 6399) | 4198 ms (p95 4570) | 2677 ms (p95 2979) |
+| Qwen3.5-2B | 2385 ms (p95 2862) | 1775 ms (p95 2090) | 1030 ms (p95 1128) |
+| *PyTorch fp32 2B (before)* | *6615 ms* | | |
+
+Time is mostly prompt reading (~110 tokens/s for the 4B, 733-token prompt); the answer (~7 tokens) adds ~0.5 s.
+The cache saves only ~30%: Qwen3.5 is a hybrid (linear-attention layers), and llama.cpp restores the recurrent
+state only from a checkpoint (~225 tokens into the prompt), so the rest of the task list is recomputed.
+
+Does the quantization change the answers? 4B Q4_K_M on the test sets without LIBERO-Para (110 valid, 60 invalid),
+compared sentence by sentence with the bitsandbytes 4-bit run: same choice on 94.5% of valid and 85% of invalid
+sentences; valid correct 93.6% vs 97.3%, invalid refused 83% vs 73%. Q4_K_M is a little stricter (more "none"),
+like a slightly higher gate threshold. Valid sentences correct in only one run: 5 GPU-only, 1 CPU-only (exact
+McNemar p = 0.22, small sample: not a significant difference). 2B accuracy not rerun here (dev: worse than 4B, see above).
+
+Conclusion: "needs a GPU" was too strong. On a laptop CPU the 4B selects in 2.7-4.2 s, the 2B in 1.0-1.8 s: a
+pause before the robot moves, not a control-rate cost. Shortening the prompt (scene candidates) helps more than the
+cache. The code input and the lookup stay ~100x cheaper (9-19 ms).

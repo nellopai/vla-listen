@@ -1,0 +1,10 @@
+0. Pick up the alphabet soup and put it in the basket
+1. Pick up the cream cheese and put it in the basket
+2. Pick up the salad dressing and put it in the basket
+3. Pick up the barbecue sauce and put it in the basket
+4. Pick up the ketchup and put it in the basket
+5. Pick up the tomato sauce and put it in the basket
+6. Pick up the butter and put it in the basket
+7. Pick up the milk and put it in the basket
+8. Pick up the chocolate pudding and put it in the basket
+9. Pick up the orange juice and put it in the basket
