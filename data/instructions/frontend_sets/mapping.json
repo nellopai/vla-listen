@@ -1,0 +1,1862 @@
+{
+ "lookup_noise1": [
+  {
+   "task": 0,
+   "test": "open the middle drawr of the cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the bowl on the sotve",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the cabbinet",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "open the top drawer and put the bowl insied",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put the boowl on top of the cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "push the plate to the frnt of the stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the cream chesee in the boowl",
+   "chosen": "put both the alphabet soup and the cream cheese box in the basket",
+   "correct": false
+  },
+  {
+   "task": 7,
+   "test": "tun on the stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the palte",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wie bottle on the rck",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise1_d2": [
+  {
+   "task": 0,
+   "test": "opn the middle drawer of the cabient",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the boowl on the stovve",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the cabiinet",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "open the top drawer and put the bwl inside",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": false
+  },
+  {
+   "task": 4,
+   "test": "put the bowl on top of the cabient",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "push the plate to the front of the stoce",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the cream cheese in the bwl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "tunr on the stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the poate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wne bottle on the raack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise1_d3": [
+  {
+   "task": 0,
+   "test": "opn the middle drawer of the cabunet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the bowl on the stofe",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the caibnet",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "ooen the top drawre and put the bowl inskde",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put the bolw on top of the cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "puh the plate to the front of the stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the crwam cheesse in the bowl",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 7,
+   "test": "turn on the stoe",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the pate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wine bottle on the rcak",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise2": [
+  {
+   "task": 0,
+   "test": "um, please open middle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl uh on stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wine like bottle on uh top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top drawer and put uh bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on uh top uh of cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "um, please push like plate to front of stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream cheese in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn on um stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put bowl on um like plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put wine bottle on uhm rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise2_d2": [
+  {
+   "task": 0,
+   "test": "open like uh middle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on um uh stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wine bottle on top of uhm cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open um, please top drawer and put bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put uhm bowl on top uh of cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push like plate to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put cream cheese uh in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn uhm on like stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "uh put bowl on uh plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise2_d3": [
+  {
+   "task": 0,
+   "test": "open like middle drawer of uhm cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on uh stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put uh wine bottle on top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top drawer uh and um put bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on top um of uh cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push uhm plate to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream cheese in like bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "uh turn on stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put bowl on uh plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise3": [
+  {
+   "task": 0,
+   "test": "um, please open middlle drawer of cainet",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": false
+  },
+  {
+   "task": 1,
+   "test": "put bol uh on stove",
+   "chosen": "turn on the stove",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put wihe like bottle on uh top of cbainet",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "opeen top drawer and put uh bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on uh top uh of cbainet",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "um, please push like platte to frnot of stove",
+   "chosen": "turn on the stove",
+   "correct": false
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream chese in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn on um stve",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put boowl on um lkie plate",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 9,
+   "test": "put wine botgle on uhm rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise3_d2": [
+  {
+   "task": 0,
+   "test": "opeen like uh miedle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bwol on um uh stove",
+   "chosen": "turn on the stove and put the moka pot on it",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put wine bpttle on top of uhm cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open um, please top drawer and put bowl inisde",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put uhm bowwl on top uh of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "push lke platte to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put cream chheese uh in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "trun uhm on lkke stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "uh put bowl on uh palte",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wien bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_noise3_d3": [
+  {
+   "task": 0,
+   "test": "open lie middel draser of uhm cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on uh stoev",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "put uh wune bottle on top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top draweer uh and um put blwl insied",
+   "chosen": "put the yellow and white mug in the microwave and close it",
+   "correct": false
+  },
+  {
+   "task": 4,
+   "test": "put bowl on top um of uh cabnet",
+   "chosen": "put the bowl on the plate",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "push uhm plate to front of uh sotve",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, plase put cream chesee in like bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "uh tuurn on stve",
+   "chosen": "turn on the stove and put the moka pot on it",
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "put boql on uh plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottlle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_spatial_de": [
+  {
+   "task": 0,
+   "test": "nimm die schwarze Schüssel zwischen dem Teller und dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 1,
+   "test": "nimm die schwarze Schüssel neben dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "nimm die schwarze Schüssel aus der Tischmitte und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "nimm die schwarze Schüssel auf der Keksschachtel und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "nimm die schwarze Schüssel in der obersten Schublade des Holzschranks und stell sie auf den Teller",
+   "chosen": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "nimm die schwarze Schüssel auf dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 6,
+   "test": "nimm die schwarze Schüssel neben der Keksschachtel und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 7,
+   "test": "nimm die schwarze Schüssel auf dem Herd und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "nimm die schwarze Schüssel neben dem Teller und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 9,
+   "test": "nimm die schwarze Schüssel auf dem Holzschrank und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "lookup_spatial_fr": [
+  {
+   "task": 0,
+   "test": "prends le bol noir entre l'assiette et le ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 1,
+   "test": "prends le bol noir à côté du ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "prends le bol noir au centre de la table et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "prends le bol noir sur la boîte de biscuits et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "prends le bol noir dans le tiroir du haut du meuble en bois et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "prends le bol noir sur le ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "prends le bol noir à côté de la boîte de biscuits et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 7,
+   "test": "prends le bol noir sur la cuisinière et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "prends le bol noir à côté de l'assiette et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 9,
+   "test": "prends le bol noir sur le meuble en bois et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "lookup_spatial_zh": [
+  {
+   "task": 0,
+   "test": "拿起盘子和小烤碗之间的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the plate and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 1,
+   "test": "拿起小烤碗旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "拿起桌子中间的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "拿起饼干盒上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "拿起木柜顶层抽屉里的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "拿起小烤碗上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": false
+  },
+  {
+   "task": 6,
+   "test": "拿起饼干盒旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "拿起炉灶上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "拿起盘子旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the plate and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "拿起木柜上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "lookup_object_de": [
+  {
+   "task": 0,
+   "test": "nimm die Buchstabensuppe und leg sie in den Korb",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "nimm den Frischkäse und leg ihn in den Korb",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "nimm das Salatdressing und leg es in den Korb",
+   "chosen": "pick up the salad dressing and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "nimm die Barbecuesoße und leg sie in den Korb",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "nimm den Ketchup und leg ihn in den Korb",
+   "chosen": "pick up the ketchup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "nimm die Tomatensoße und leg sie in den Korb",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "nimm die Butter und leg sie in den Korb",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "nimm die Milch und leg sie in den Korb",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "nimm den Schokoladenpudding und leg ihn in den Korb",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "nimm den Orangensaft und leg ihn in den Korb",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ],
+ "lookup_object_fr": [
+  {
+   "task": 0,
+   "test": "prends la soupe alphabet et mets-la dans le panier",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "prends le fromage à la crème et mets-le dans le panier",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "prends la vinaigrette et mets-la dans le panier",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "prends la sauce barbecue et mets-la dans le panier",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "prends le ketchup et mets-le dans le panier",
+   "chosen": "pick up the ketchup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "prends la sauce tomate et mets-la dans le panier",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "prends le beurre et mets-le dans le panier",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "prends le lait et mets-le dans le panier",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "prends le pudding au chocolat et mets-le dans le panier",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "prends le jus d'orange et mets-le dans le panier",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ],
+ "lookup_object_zh": [
+  {
+   "task": 0,
+   "test": "拿起字母汤，放进篮子里",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "拿起奶油奶酪，放进篮子里",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "拿起沙拉酱，放进篮子里",
+   "chosen": "pick up the salad dressing and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "拿起烧烤酱，放进篮子里",
+   "chosen": "pick up the ketchup and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 4,
+   "test": "拿起番茄酱，放进篮子里",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "拿起番茄酱汁，放进篮子里",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "拿起黄油，放进篮子里",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "拿起牛奶，放进篮子里",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "拿起巧克力布丁，放进篮子里",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "拿起橙汁，放进篮子里",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ],
+ "llm_noise1": [
+  {
+   "task": 0,
+   "test": "open the middle drawr of the cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the bowl on the sotve",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the cabbinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open the top drawer and put the bowl insied",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put the boowl on top of the cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push the plate to the frnt of the stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the cream chesee in the boowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "tun on the stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the palte",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wie bottle on the rck",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise1_d2": [
+  {
+   "task": 0,
+   "test": "opn the middle drawer of the cabient",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the boowl on the stovve",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the cabiinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open the top drawer and put the bwl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put the bowl on top of the cabient",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push the plate to the front of the stoce",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the cream cheese in the bwl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "tunr on the stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the poate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wne bottle on the raack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise1_d3": [
+  {
+   "task": 0,
+   "test": "opn the middle drawer of the cabunet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put the bowl on the stofe",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put the wine bottle on top of the caibnet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "ooen the top drawre and put the bowl inskde",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put the bolw on top of the cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "puh the plate to the front of the stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put the crwam cheesse in the bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn on the stoe",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put the bowl on the pate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put the wine bottle on the rcak",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise2": [
+  {
+   "task": 0,
+   "test": "um, please open middle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl uh on stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wine like bottle on uh top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top drawer and put uh bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on uh top uh of cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "um, please push like plate to front of stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream cheese in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn on um stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put bowl on um like plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put wine bottle on uhm rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise2_d2": [
+  {
+   "task": 0,
+   "test": "open like uh middle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on um uh stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wine bottle on top of uhm cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open um, please top drawer and put bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put uhm bowl on top uh of cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push like plate to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put cream cheese uh in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn uhm on like stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "uh put bowl on uh plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise2_d3": [
+  {
+   "task": 0,
+   "test": "open like middle drawer of uhm cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on uh stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put uh wine bottle on top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top drawer uh and um put bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on top um of uh cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push uhm plate to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream cheese in like bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "uh turn on stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put bowl on uh plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise3": [
+  {
+   "task": 0,
+   "test": "um, please open middlle drawer of cainet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bol uh on stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wihe like bottle on uh top of cbainet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "opeen top drawer and put uh bowl inside",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on uh top uh of cbainet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "um, please push like platte to frnot of stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, please put cream chese in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "turn on um stve",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put boowl on um lkie plate",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "put wine botgle on uhm rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise3_d2": [
+  {
+   "task": 0,
+   "test": "opeen like uh miedle drawer of cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bwol on um uh stove",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put wine bpttle on top of uhm cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open um, please top drawer and put bowl inisde",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put uhm bowwl on top uh of cabinet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push lke platte to front of uh stove",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "put cream chheese uh in bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "trun uhm on lkke stove",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "uh put bowl on uh palte",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "uhm put wien bottle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_noise3_d3": [
+  {
+   "task": 0,
+   "test": "open lie middel draser of uhm cabinet",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "put bowl on uh stoev",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "put uh wune bottle on top of cabinet",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "open top draweer uh and um put blwl insied",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "put bowl on top um of uh cabnet",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "push uhm plate to front of uh sotve",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "um, plase put cream chesee in like bowl",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "uh tuurn on stve",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "put boql on uh plate",
+   "chosen": null,
+   "correct": false
+  },
+  {
+   "task": 9,
+   "test": "uhm put wine bottlle on rack",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_spatial_de": [
+  {
+   "task": 0,
+   "test": "nimm die schwarze Schüssel zwischen dem Teller und dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "nimm die schwarze Schüssel neben dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl next to the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "nimm die schwarze Schüssel aus der Tischmitte und stell sie auf den Teller",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "nimm die schwarze Schüssel auf der Keksschachtel und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "nimm die schwarze Schüssel in der obersten Schublade des Holzschranks und stell sie auf den Teller",
+   "chosen": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "nimm die schwarze Schüssel auf dem Förmchen und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "nimm die schwarze Schüssel neben der Keksschachtel und stell sie auf den Teller",
+   "chosen": "pick up the black bowl next to the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "nimm die schwarze Schüssel auf dem Herd und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "nimm die schwarze Schüssel neben dem Teller und stell sie auf den Teller",
+   "chosen": "pick up the black bowl next to the plate and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "nimm die schwarze Schüssel auf dem Holzschrank und stell sie auf den Teller",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "llm_spatial_fr": [
+  {
+   "task": 0,
+   "test": "prends le bol noir entre l'assiette et le ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "prends le bol noir à côté du ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl next to the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "prends le bol noir au centre de la table et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "prends le bol noir sur la boîte de biscuits et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "prends le bol noir dans le tiroir du haut du meuble en bois et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "prends le bol noir sur le ramequin et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "prends le bol noir à côté de la boîte de biscuits et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl next to the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "prends le bol noir sur la cuisinière et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "prends le bol noir à côté de l'assiette et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl next to the plate and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "prends le bol noir sur le meuble en bois et pose-le sur l'assiette",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "llm_spatial_zh": [
+  {
+   "task": 0,
+   "test": "拿起盘子和小烤碗之间的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "拿起小烤碗旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "拿起桌子中间的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl from table center and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "拿起饼干盒上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "拿起木柜顶层抽屉里的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "拿起小烤碗上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the ramekin and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "拿起饼干盒旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the cookie box and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "拿起炉灶上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the stove and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "拿起盘子旁边的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl next to the plate and place it on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "拿起木柜上的黑碗，放到盘子上",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": true
+  }
+ ],
+ "llm_object_de": [
+  {
+   "task": 0,
+   "test": "nimm die Buchstabensuppe und leg sie in den Korb",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "nimm den Frischkäse und leg ihn in den Korb",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "nimm das Salatdressing und leg es in den Korb",
+   "chosen": "pick up the salad dressing and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "nimm die Barbecuesoße und leg sie in den Korb",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "nimm den Ketchup und leg ihn in den Korb",
+   "chosen": "pick up the ketchup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "nimm die Tomatensoße und leg sie in den Korb",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "nimm die Butter und leg sie in den Korb",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "nimm die Milch und leg sie in den Korb",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "nimm den Schokoladenpudding und leg ihn in den Korb",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "nimm den Orangensaft und leg ihn in den Korb",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ],
+ "llm_object_fr": [
+  {
+   "task": 0,
+   "test": "prends la soupe alphabet et mets-la dans le panier",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "prends le fromage à la crème et mets-le dans le panier",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "prends la vinaigrette et mets-la dans le panier",
+   "chosen": "pick up the salad dressing and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "prends la sauce barbecue et mets-la dans le panier",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "prends le ketchup et mets-le dans le panier",
+   "chosen": "pick up the ketchup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "prends la sauce tomate et mets-la dans le panier",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "prends le beurre et mets-le dans le panier",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "prends le lait et mets-le dans le panier",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "prends le pudding au chocolat et mets-le dans le panier",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "prends le jus d'orange et mets-le dans le panier",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ],
+ "llm_object_zh": [
+  {
+   "task": 0,
+   "test": "拿起字母汤，放进篮子里",
+   "chosen": "pick up the alphabet soup and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "拿起奶油奶酪，放进篮子里",
+   "chosen": "pick up the cream cheese and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "拿起沙拉酱，放进篮子里",
+   "chosen": "pick up the salad dressing and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "拿起烧烤酱，放进篮子里",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "拿起番茄酱，放进篮子里",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "拿起番茄酱汁，放进篮子里",
+   "chosen": "pick up the tomato sauce and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "拿起黄油，放进篮子里",
+   "chosen": "pick up the butter and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "拿起牛奶，放进篮子里",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "拿起巧克力布丁，放进篮子里",
+   "chosen": "pick up the chocolate pudding and place it in the basket",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "拿起橙汁，放进篮子里",
+   "chosen": "pick up the orange juice and place it in the basket",
+   "correct": true
+  }
+ ]
+}

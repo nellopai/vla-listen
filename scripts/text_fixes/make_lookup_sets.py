@@ -2,7 +2,7 @@
 
 Usage: python scripts/text_fixes/make_lookup_sets.py      -> data/instructions/lookup_sets/lookup_<set>.json
 
-For each evaluated set (para1-3, de, it, and the four LIBERO-Para rollout sets) every test sentence is replaced by
+For each evaluated set (para1-3, de, it, fr1-3, zh1-3 (added 2026-12-23), and the four LIBERO-Para rollout sets) every test sentence is replaced by
 the nearest of the 40 LIBERO training instructions (multilingual model, no reject), exactly what the robot would
 receive. Rolling these out with the official checkpoint measures lookup success; a correct match must reproduce
 the `original` episodes, a wrong match shows what the robot does with another task's sentence (from LIBERO-Goal or
@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lookup import lookup  # noqa: E402
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-SETS = {name: Path(f"data/instructions/sets/{name}.json") for name in ("para1", "para2", "para3", "de", "it")}
+SETS = {name: Path(f"data/instructions/sets/{name}.json") for name in ("para1", "para2", "para3", "de", "it",
+                                                                     "fr1", "fr2", "fr3", "zh1", "zh2", "zh3")}
 SETS |= {f.stem: f for f in sorted(Path("data/instructions/libero_para/rollout_sets").glob("lp_*.json"))}
 OUT = Path("data/instructions/lookup_sets")
 

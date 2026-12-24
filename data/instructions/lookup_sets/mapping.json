@@ -359,6 +359,438 @@
    "chosen_suite": "libero_goal"
   }
  ],
+ "fr1": [
+  {
+   "task": 0,
+   "test": "ouvre le tiroir du milieu du meuble",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "mets le bol sur la cuisinière",
+   "chosen": "put the bowl on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 2,
+   "test": "mets la bouteille de vin sur le meuble",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "ouvre le tiroir du haut et mets le bol dedans",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "mets le bol sur le meuble",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "pousse l'assiette devant la cuisinière",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "mets le fromage à la crème dans le bol",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "allume la cuisinière",
+   "chosen": "turn on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 8,
+   "test": "mets le bol sur l'assiette",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": false,
+   "chosen_suite": "libero_object"
+  },
+  {
+   "task": 9,
+   "test": "mets la bouteille de vin sur le casier à bouteilles",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
+ "fr2": [
+  {
+   "task": 0,
+   "test": "peux-tu ouvrir le tiroir central du meuble ?",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "pose le bol sur la plaque de cuisson, s'il te plaît",
+   "chosen": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "correct": false,
+   "chosen_suite": "libero_spatial"
+  },
+  {
+   "task": 2,
+   "test": "pourrais-tu poser la bouteille de vin sur le dessus du meuble ?",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "ouvre le tiroir supérieur, puis range le bol à l'intérieur",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "pose le bol sur le dessus du meuble, s'il te plaît",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "peux-tu glisser l'assiette jusqu'à l'avant de la cuisinière ?",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "range le fromage frais dans le bol, s'il te plaît",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "tu peux allumer la plaque ?",
+   "chosen": "pick up the book and place it in the back compartment of the caddy",
+   "correct": false,
+   "chosen_suite": "libero_10"
+  },
+  {
+   "task": 8,
+   "test": "pose le bol sur l'assiette, s'il te plaît",
+   "chosen": "put the bowl on the plate",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 9,
+   "test": "range la bouteille de vin dans le porte-bouteilles",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
+ "fr3": [
+  {
+   "task": 0,
+   "test": "le tiroir du milieu du meuble, ouvre-le",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "le bol va sur la cuisinière",
+   "chosen": "put the bowl on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 2,
+   "test": "prends la bouteille de vin et pose-la en haut du meuble",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "il faut ouvrir le tiroir le plus haut et y mettre le bol",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "place le bol en haut du meuble",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "déplace l'assiette vers l'avant de la cuisinière",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "il faut mettre le fromage frais dans le bol",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "mets la cuisinière en marche",
+   "chosen": "turn on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 8,
+   "test": "place le bol sur l'assiette",
+   "chosen": "pick up the bbq sauce and place it in the basket",
+   "correct": false,
+   "chosen_suite": "libero_object"
+  },
+  {
+   "task": 9,
+   "test": "place la bouteille sur le range-bouteilles",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
+ "zh1": [
+  {
+   "task": 0,
+   "test": "打开柜子中间的抽屉",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "把碗放到炉子上",
+   "chosen": "put the bowl on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 2,
+   "test": "把酒瓶放到柜子顶上",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "打开最上面的抽屉，把碗放进去",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "把碗放到柜子顶上",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "把盘子推到炉子前面",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "把奶油奶酪放进碗里",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "打开炉子",
+   "chosen": "turn on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 8,
+   "test": "把碗放到盘子上",
+   "chosen": "put the bowl on the plate",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 9,
+   "test": "把酒瓶放到酒架上",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
+ "zh2": [
+  {
+   "task": 0,
+   "test": "请把柜子中间那个抽屉打开",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "请把碗放在灶台上",
+   "chosen": "put the bowl on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 2,
+   "test": "你能把葡萄酒瓶放在柜子上面吗？",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "请先打开顶层抽屉，再把碗放进去",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "麻烦把碗放到柜子上面",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "你能把盘子推到炉灶前面吗？",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "请把奶油芝士放到碗里",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "请把炉子点着",
+   "chosen": "turn on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 8,
+   "test": "麻烦把碗放在盘子上",
+   "chosen": "put the bowl on the plate",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 9,
+   "test": "请把葡萄酒放到酒架上",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
+ "zh3": [
+  {
+   "task": 0,
+   "test": "拉开柜子的中间抽屉",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 1,
+   "test": "碗放炉子上",
+   "chosen": "put the bowl on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 2,
+   "test": "拿起酒瓶，放到柜顶",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 3,
+   "test": "把最上层的抽屉拉开，然后把碗放在里面",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 4,
+   "test": "把碗搁到柜子顶部",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 5,
+   "test": "将盘子往前推到炉子前方",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 6,
+   "test": "奶油奶酪放到碗里去",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 7,
+   "test": "开火",
+   "chosen": "turn on the stove",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 8,
+   "test": "将碗放在盘子上",
+   "chosen": "put the bowl on the plate",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  },
+  {
+   "task": 9,
+   "test": "将酒瓶放在酒架上",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true,
+   "chosen_suite": "libero_goal"
+  }
+ ],
  "lp_act": [
   {
    "task": 0,

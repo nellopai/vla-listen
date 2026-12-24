@@ -1,0 +1,6 @@
+family,comparison,suite,sets,diff,ci_lo,ci_hi,p,p_holm
+suites,encoder model - paraphrase-trained,spatial,de+fr+zh,55.4,48.2,63.6,0.0001,0.0002
+suites,encoder model - paraphrase-trained,object,de+fr+zh,63.6,59.5,68.0,0.0001,0.0002
+noise,encoder model - paraphrase-trained,goal,noise1+noise2+noise3,21.3,16.4,26.2,0.0001,0.00030000000000000003
+noise,encoder model - original model,goal,noise1+noise2+noise3,36.4,31.7,41.2,0.0001,0.00030000000000000003
+noise,paraphrase-trained - original model,goal,noise1+noise2+noise3,15.2,11.9,18.5,0.0001,0.00030000000000000003

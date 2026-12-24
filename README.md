@@ -23,6 +23,12 @@ compare cheap fixes on the text side, with three training seeds and paired signi
   points on the training sentence. French and Chinese played no part in choosing the encoder.
 - **The multilingual training of the encoder is the cause:** the same setup with an English-only encoder stays at
   ~1% in all four languages, while it does as well on English paraphrases.
+- **It carries over to other suites:** on LIBERO-Object German/French/Chinese reach 84-85% (English 89%), on
+  LIBERO-Spatial 47-74%, while the original and paraphrase-trained models stay at 1-30%. Both suites fail without
+  the instruction (0-2%), so they do test language.
+- **A single typo breaks SmolVLA:** one misspelled word per sentence drops it from 88% to 16%, typos plus speech
+  style to 6%. The encoder input keeps 46% (+36 points). Training on German/Italian translations does not
+  transfer to French/Chinese (~4%); the encoder input does (54-66%).
 
 ## Main results
 
@@ -32,8 +38,8 @@ Success (%), LIBERO-Goal, 500 episodes per set (250 for LIBERO-Para sets); train
 |---|---|---|---|---|---|---|---|
 | none (official checkpoint) | 88.4 | 28.7 | 14.8 | 0.4 | 0.2 | 0.4 | 0.1 |
 | paraphrase training (English) | 84.8 | 55.6 | 38.1 | 0.4 | 2.1 | 1.4 | 0.7 |
-| training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 | – | – |
-| lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 | – | – |
+| training on translations (German, Italian) | 78.9 | 32.6 | 22.6 | 43.0 | 19.0 | 4.4 | 3.5 |
+| lookup: nearest training sentence | 88.4* | 88.4 | 70.9 | 40.4 | 51.8 | 70.4 | 90.4 |
 | LLM picks the training sentence (Qwen3.5-4B, local)† | 88.4* | 85.4 | 69.0 | **88.4** | **75.0** | **90.5** | **90.4** |
 | LLM, and the code-input policy when the LLM is unsure‡ | 88.4* | 88.1 | **80.0** | **88.4** | **75.0** | **90.5** | **90.4** |
 | **multilingual code input** (English training only) | 80.3 | 72.9 | 51.5 | **63.2** | **57.3** | **54.3** | **66.3** |
@@ -65,8 +71,9 @@ Latency of the text-side fixes is measured on the laptop.
 - **Done:** diagnosis (step 2), lookup with reject option (step 3), paraphrase training (step 4), training on
   translations, measured lookup and a small local LLM that selects the instruction (step 5), multilingual code input
   and language gate (step 6), held-out languages French and Chinese and the English-only encoder ablation (step 7).
-- **Running:** LIBERO-Object (does the code input harm another suite?);
-  a second multilingual encoder (multilingual-E5); code tokens added to the words instead of replacing them.
+- **Also done:** encoder variants and LIBERO-Object (step 8); other suites, noisy input and what the robot does instead
+  (step 9); LLM on the laptop CPU.
+- **Running:** step 10, more noise draws and the LLM and lookup front-ends on noisy input and the other suites.
 - **Next:** write-up.
 
 Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:

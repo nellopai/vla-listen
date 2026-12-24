@@ -201,3 +201,95 @@ x 3 languages and the valid test sets.
 
 A similarity threshold sees the form of a sentence, not whether its objects exist: "put the ketchup in the fridge"
 is accepted as "put the cream cheese in the bowl". Details: `notes/06-code-input.md`.
+
+## Encoder variants (step 8)
+
+Two variants of the multilingual code input, trained like it (3 seeds, English sentences and paraphrases only),
+LIBERO-Goal (descriptive; no test planned):
+
+| policy | training sentence | English paraphrases | German | Italian | French | Chinese |
+|---|---|---|---|---|---|---|
+| code input, LaBSE, replaces the words (main) | 80.3 | 72.9 | 63.2 | 57.3 | 54.3 | 66.3 |
+| code tokens **added** to the words (hybrid) | 82.9 | 62.9 | 1.7 | 6.1 | 3.1 | 2.9 |
+| code input with multilingual-E5 instead of LaBSE | 75.5 | 68.1 | 16.0 | 22.9 | 22.7 | 24.3 |
+
+With the words still present, the policy ignores the code tokens: it learns the shortcut through the English words
+(all training sentences are English) and fails in every other language. Replacing the words is what forces the
+policy to use the encoder. E5 transfers far less than LaBSE, as the encoder screening of step 6 predicted
+(LaBSE maps translations to the right training sentence more often).
+
+LIBERO-Object, original English instructions, 500 episodes (no-harm check): original model 92.0, paraphrase-trained
+91.7 (89.6 / 93.8 / 91.6), code input 88.8 (88.0 / 88.0 / 90.4). The code input costs ~3 points here, about as on
+the Goal training sentence.
+
+## Other suites: LIBERO-Spatial and LIBERO-Object (step 9)
+
+The checkpoints were trained on all four LIBERO suites with English sentences (paraphrases only for Goal). German,
+French and Chinese translations of the 20 sentences, checked by back-translation before the runs
+(`data/instructions/checks/`). 25 episodes per task (250 per set); trained rows: mean of 3 seeds.
+
+**Can these suites test language?** Original model with an empty instruction: Spatial 0.0%, Object 2.0%. Without
+the sentence, the robot does not know which bowl (Spatial) or which product (Object) to take: both suites need
+the instruction.
+
+| suite | policy | English | German | French | Chinese |
+|---|---|---|---|---|---|
+| Spatial | original model | 83.6 | 0.8 | 2.8 | 2.8 |
+| Spatial | paraphrase-trained | 86.1 | 4.9 | 7.3 | 1.1 |
+| Spatial | **code input** | 83.1 | **58.4** | **74.3** | **46.9** |
+| Object | original model | 92.0* | 12.8 | 18.4 | 3.2 |
+| Object | paraphrase-trained | 91.7* | 30.4 | 26.3 | 5.7 |
+| Object | **code input** | 88.8* | **84.5** | **83.5** | **85.3** |
+
+\* 500 episodes (step 8). Post hoc tests (hierarchical paired bootstrap, Holm): code input - paraphrase-trained on
+German + French + Chinese pooled, Spatial **+55.4** [+48.2, +63.6], Object **+63.6** [+59.5, +68.0], both p < 0.001.
+On Object the code input reaches the English level in all three languages; Spatial (where only a place phrase like
+"next to the ramekin" separates the tasks) transfers less. The original and paraphrase-trained models get some
+Object tasks in German/French, probably from product names that are the same or similar across languages
+(Ketchup, Butter; not checked per task).
+
+## Noisy input (step 9)
+
+The ten Goal training sentences with rule-based noise (`scripts/text_fixes/make_noise_sets.py`, seeded): typos
+(one character edit in ~30% of the longer words, at least one per sentence), speech style (lower case, no articles,
+fillers "uh", "um, please"), and both. Example: "put the bowl on the sotve"; "put bol uh on stove".
+
+| policy | clean | typos | speech style | both |
+|---|---|---|---|---|
+| original model | 88.4 | **16.0** | 33.6 | **6.0** |
+| paraphrase-trained | 84.8 | 28.0 | 51.7 | 21.3 |
+| code input | 80.3 | **46.9** | **71.9** | **46.1** |
+
+A single typo per sentence drops the original model from 88% to 16%. Post hoc tests on the three noise sets pooled
+(Holm): code input - paraphrase-trained **+21.3** [+16.4, +26.2], code input - original **+36.4** [+31.7, +41.2],
+paraphrase-trained - original +15.2 [+11.9, +18.5], all p < 0.001. Two more random draws of each noise type and
+the two front-ends on noisy input are running (step 10).
+
+## What does the robot do when it fails? (step 9)
+
+Code input (seed 1000) on the eight foreign Goal sets, every other task's goal tracked during each episode: of 763
+failed episodes, **87 (11.4%) complete another task**; most failures do nothing useful. The wrong tasks are
+systematic: 69 of the 87 are three pairs, each with the right object and the wrong place: "push the plate to the
+front of the stove" -> bowl on the stove (33), bowl on top of the cabinet -> bowl on the plate (22), wine bottle on
+top of the cabinet -> wine bottle on the rack (14). Objects transfer across languages better than places and
+actions (consistent with Object > Spatial above). `results/step9_track.csv`.
+
+## French and Chinese: lookup and training on translations
+
+Filled on 2026-12-23 (25 episodes per task, as the other French/Chinese rows):
+
+| | German | Italian | French | Chinese |
+|---|---|---|---|---|
+| training on translations (German, Italian; 3 seeds) | 43.0 | 19.0 | **4.4** | **3.5** |
+| lookup front-end (MiniLM, nearest training sentence) | 40.4 | 51.8 | 70.4 | 90.4 |
+
+Training on German and Italian does not carry over to French or Chinese: the policy learns the languages it saw.
+The lookup maps all 30 Chinese sentences and 24 of 30 French ones to the right training sentence; its German
+failures all contain "Herd" (stove), mapped to "pick up the milk ...": one badly embedded word fails a task.
+
+## LLM selection on the laptop CPU
+
+llama.cpp, Q4_K_M, 14 threads, laptop CPU (Intel Core Ultra 7 155H, WSL2, mains power), median of 100 distinct
+requests: Qwen3.5-4B 5.9 s (40 candidates), 4.2 s (with prompt cache), 2.7 s (10 scene candidates); Qwen3.5-2B
+2.4 / 1.8 / 1.0 s. Same choices as the GPU 4-bit model on 94.5% of the valid test sentences (McNemar p = 0.22).
+Details: `notes/05-remaining-experiments.md`.

@@ -5,7 +5,8 @@ produce them. Rule-based and seeded (reproducible), no review needed: the meanin
           double, or replace by a keyboard neighbour); at least one edit per sentence
   noise2  speech style: lower case, no articles ("the", "a"), and fillers/hesitations ("uh", "um, please") inserted
   noise3  both: noise2, then the typos of noise1
-Writes data/instructions/sets/noise1-3.json ({task_id: sentence}).
+Writes data/instructions/sets/noise1-3.json ({task_id: sentence}); draws 2 and 3 (new seeds, step 10) as
+noise1-3_d2.json and noise1-3_d3.json.
 """
 
 import json
@@ -51,11 +52,17 @@ def speech(s, rng):
 
 def main():
     train = json.load(open("data/instructions/libero_train.json"))["libero_goal"]
-    sets = {"noise1": {}, "noise2": {}, "noise3": {}}
+    for d in (1, 2, 3):  # draw 1 = the step-9 sets; draws 2-3 (added 2026-12-24) = new random draws, same rules
+        make(train, d)
+
+
+def make(train, d):
+    sfx, o = ("" if d == 1 else f"_d{d}"), 10000 * (d - 1)
+    sets = {f"noise1{sfx}": {}, f"noise2{sfx}": {}, f"noise3{sfx}": {}}
     for i, s in enumerate(train):
-        sets["noise1"][str(i)] = typos(s, random.Random(1000 + i))
-        sets["noise2"][str(i)] = speech(s, random.Random(2000 + i))
-        sets["noise3"][str(i)] = typos(speech(s, random.Random(2000 + i)), random.Random(3000 + i))
+        sets[f"noise1{sfx}"][str(i)] = typos(s, random.Random(o + 1000 + i))
+        sets[f"noise2{sfx}"][str(i)] = speech(s, random.Random(o + 2000 + i))
+        sets[f"noise3{sfx}"][str(i)] = typos(speech(s, random.Random(o + 2000 + i)), random.Random(o + 3000 + i))
     for k, v in sets.items():
         json.dump(v, open(f"data/instructions/sets/{k}.json", "w"), ensure_ascii=False, indent=1)
         print(k)
