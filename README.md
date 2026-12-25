@@ -27,8 +27,12 @@ compare cheap fixes on the text side, with three training seeds and paired signi
   LIBERO-Spatial 47-74%, while the original and paraphrase-trained models stay at 1-30%. Both suites fail without
   the instruction (0-2%), so they do test language.
 - **A single typo breaks SmolVLA:** one misspelled word per sentence drops it from 88% to 16%, typos plus speech
-  style to 6%. The encoder input keeps 46% (+36 points). Training on German/Italian translations does not
-  transfer to French/Chinese (~4%); the encoder input does (54-66%).
+  style to 4-6% (three random draws). The encoder input keeps 44-46% (+38 points); the LLM front-end restores
+  87-90%. Training on German/Italian translations does not transfer to French/Chinese (~4%); the encoder input
+  does (54-66%).
+- **A cascade keeps the LLM's accuracy at about half the cost:** the lookup answers when it is confident, the LLM
+  only otherwise. As good as the LLM alone on every set, better on LIBERO-Para (78% vs 69% correct). Smaller LLMs
+  (2B, 0.8B) do not work: 4B is the minimum.
 
 ## Main results
 
@@ -73,7 +77,7 @@ Latency of the text-side fixes is measured on the laptop.
   and language gate (step 6), held-out languages French and Chinese and the English-only encoder ablation (step 7).
 - **Also done:** encoder variants and LIBERO-Object (step 8); other suites, noisy input and what the robot does instead
   (step 9); LLM on the laptop CPU.
-- **Running:** step 10, more noise draws and the LLM and lookup front-ends on noisy input and the other suites.
+- **Also done:** step 10, noise over three draws, front-ends on noise and other suites, cascade, smaller LLMs.
 - **Next:** write-up.
 
 Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:

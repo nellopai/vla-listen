@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:57,  5.52it/s]Loading weights:   7%|▋         | 22/320 [00:00<00:03, 94.53it/s]Loading weights:  18%|█▊        | 56/320 [00:00<00:01, 187.82it/s]Loading weights:  25%|██▍       | 79/320 [00:00<00:01, 202.68it/s]Loading weights:  32%|███▏      | 102/320 [00:00<00:01, 206.83it/s]Loading weights:  42%|████▏     | 133/320 [00:00<00:00, 238.31it/s]Loading weights:  50%|█████     | 161/320 [00:00<00:00, 250.11it/s]Loading weights:  62%|██████▎   | 200/320 [00:00<00:00, 289.78it/s]Loading weights:  79%|███████▉  | 252/320 [00:01<00:00, 356.31it/s]Loading weights:  95%|█████████▌| 304/320 [00:01<00:00, 403.45it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 277.30it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/home/sysgen/pusht-vla-run/miniconda3/envs/libero/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Qwen3.5-2B-4bit_all_text: load 55.3 s, GPU memory 1.68 GB, device cuda
+
+set                    n  correct  wrong   none  invalid  exp. success
+para1                 10    60.0%   0.0%  40.0%    30.0%         52.2%
+para2                 10    70.0%  10.0%  20.0%    20.0%         63.6%
+para3                 10    70.0%  20.0%  10.0%    10.0%         59.4%
+de                    10    50.0%  40.0%  10.0%    10.0%         43.8%
+it                    10    40.0%  40.0%  20.0%    20.0%         36.4%
+fr1                   10    70.0%  20.0%  10.0%    10.0%         59.6%
+fr2                   10    70.0%  20.0%  10.0%     0.0%         63.6%
+fr3                   10    60.0%  10.0%  30.0%    20.0%         53.8%
+zh1                   10    80.0%  20.0%   0.0%     0.0%         69.4%
+zh2                   10    80.0%   0.0%  20.0%    20.0%         69.4%
+zh3                   10    80.0%  10.0%  10.0%    10.0%         69.4%
+libero_para_test    3762    39.2%  14.7%  46.0%    11.9%         34.6%
+
+invalid requests refused (answered none):
+  not_in_scene     27% (n=15)
+  nonsense         76% (n=33)
+  ambiguous        58% (n=12)
+  all              60% (n=60)

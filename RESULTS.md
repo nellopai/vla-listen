@@ -262,8 +262,7 @@ fillers "uh", "um, please"), and both. Example: "put the bowl on the sotve"; "pu
 
 A single typo per sentence drops the original model from 88% to 16%. Post hoc tests on the three noise sets pooled
 (Holm): code input - paraphrase-trained **+21.3** [+16.4, +26.2], code input - original **+36.4** [+31.7, +41.2],
-paraphrase-trained - original +15.2 [+11.9, +18.5], all p < 0.001. Two more random draws of each noise type and
-the two front-ends on noisy input are running (step 10).
+paraphrase-trained - original +15.2 [+11.9, +18.5], all p < 0.001.
 
 ## What does the robot do when it fails? (step 9)
 
@@ -293,3 +292,32 @@ llama.cpp, Q4_K_M, 14 threads, laptop CPU (Intel Core Ultra 7 155H, WSL2, mains 
 requests: Qwen3.5-4B 5.9 s (40 candidates), 4.2 s (with prompt cache), 2.7 s (10 scene candidates); Qwen3.5-2B
 2.4 / 1.8 / 1.0 s. Same choices as the GPU 4-bit model on 94.5% of the valid test sentences (McNemar p = 0.22).
 Details: `notes/05-remaining-experiments.md`.
+
+## Noise over three draws, front-ends on noise and other suites, smaller LLMs (step 10)
+
+Two more random draws of each noise type (same rules): mean of the three draws, typos / speech style / both:
+original model 14.7 / 30.5 / 3.5, paraphrase-trained 27.3 / 49.9 / 18.4, encoder model 48.3 / 69.6 / 44.4. Nine
+noisy sets pooled (post hoc, Holm): encoder - paraphrase-trained +22.3 [+17.9, +26.9], encoder - original +37.9
+[+33.8, +42.4], both p < 0.001. Per draw: `notes/10-cheaper-llm-and-noise.md`.
+
+Measured rollouts of the original model on the sentence each front-end returns:
+
+| | typos | speech style | both | Spatial DE / FR / ZH | Object DE / FR / ZH |
+|---|---|---|---|---|---|
+| LLM front-end (Qwen3.5-4B) | **90.4** | **90.4** | **87.2** | **83.6 / 83.6 / 83.6** | **90.4 / 90.4** / 82.0 |
+| lookup front-end (MiniLM) | 54.3 | 90.4 | 50.5 | 35.2 / 50.8 / 61.6 | 90.4 / 90.4 / 73.6 |
+| encoder model (3 seeds) | 48.3 | 69.6 | 44.4 | 58.4 / 74.3 / 46.9 | 84.5 / 83.5 / **85.3** |
+
+The LLM front-end gives the clean English result on every noisy and translated set (the original model reaches
+90.4 on these Goal episodes and 83.6 on Spatial in English); its one loss is Chinese 番茄酱 (ketchup) read as
+tomato sauce. The lookup survives speech style but not typos, and fails on Spatial.
+
+**Cascade** (lookup when it is confident by the step-3 rule fixed on dev, else the LLM; `scripts/text_fixes/cascade.py`,
+per sentence, correct training sentence picked): English paraphrases 100%, LIBERO-Para 78.2% (LLM alone 69.4,
+lookup alone 79.3 with 20.7% wrong tasks; cascade 4.1% wrong), German/Italian 90%, French/Chinese 100%, with 3-65%
+of the requests reaching the LLM. Mean latency with the 4B on the laptop GPU: 48 ms (English) to 754 ms
+(German/Italian). Weakness: 18% of invalid requests pass the lookup's rule and never reach the LLM.
+
+**Smaller LLMs** (same prompt, unchanged): correct on LIBERO-Para 4B 69.4%, 2B 39.2%, 0.8B 17.2%; German/Italian
+90 / 45 / 15%. The 4B is the smallest that works; in the cascade the 2B reaches 65.8% on LIBERO-Para and 50% on
+German/Italian.

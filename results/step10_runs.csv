@@ -1,0 +1,46 @@
+policy,set,pc_success
+original model,noise1,16.0
+original model,noise1_d2,20.4
+original model,noise1_d3,7.6
+original model,noise2,33.6
+original model,noise2_d2,25.2
+original model,noise2_d3,32.8
+original model,noise3,6.0
+original model,noise3_d2,0.4
+original model,noise3_d3,4.0
+paraphrase-trained,noise1,28.0
+paraphrase-trained,noise1_d2,33.1
+paraphrase-trained,noise1_d3,20.8
+paraphrase-trained,noise2,51.7
+paraphrase-trained,noise2_d2,48.9
+paraphrase-trained,noise2_d3,48.9
+paraphrase-trained,noise3,21.3
+paraphrase-trained,noise3_d2,13.6
+paraphrase-trained,noise3_d3,20.3
+encoder model,noise1,46.9
+encoder model,noise1_d2,47.3
+encoder model,noise1_d3,50.7
+encoder model,noise2,71.9
+encoder model,noise2_d2,65.6
+encoder model,noise2_d3,71.2
+encoder model,noise3,46.1
+encoder model,noise3_d2,45.2
+encoder model,noise3_d3,42.0
+llm front-end,noise1,90.4
+llm front-end,noise2,90.4
+llm front-end,noise3,87.2
+llm front-end,spatial_de,83.6
+llm front-end,spatial_fr,83.6
+llm front-end,spatial_zh,83.6
+llm front-end,object_de,90.4
+llm front-end,object_fr,90.4
+llm front-end,object_zh,82.0
+lookup front-end,noise1,54.3
+lookup front-end,noise2,90.4
+lookup front-end,noise3,50.5
+lookup front-end,spatial_de,35.2
+lookup front-end,spatial_fr,50.8
+lookup front-end,spatial_zh,61.6
+lookup front-end,object_de,90.4
+lookup front-end,object_fr,90.4
+lookup front-end,object_zh,73.6
