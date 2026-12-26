@@ -120,3 +120,21 @@ paper train on or align with translated data); (2) the direct comparison with tr
 (codeaug 60% vs multi 31% on de/it); (3) a pooled sentence vector as 4 code tokens (GSR and DEM use token
 sequences); (4) several training seeds and paired tests on SmolVLA. Must cite GSR prominently and compare with its
 SmolVLA LIBERO-Para numbers (different protocol: their native SmolVLA reaches only 72% canonical).
+
+## Fourth check (2026-12-26): before the write-up
+
+Searches: VLA paraphrase robustness with LLM rewriting; multilingual instructions for VLAs; VLA robustness to typos
+and speech noise, frozen sentence encoders. Already covered: Rephrase Before You Act (2610.10526), Paraphrase
+Consensus (2610.19438; typos and casing cost ~29 points), GSR/ParaVLA (2608.02497), the multilingual ACL paper
+(2606.11906), LIBERO-MOR (2611.28867). New:
+
+| paper | what | relation to this work |
+|---|---|---|
+| **CoBoVLA** (Arora, Agarwal, Agrawal, arXiv 2611.22395, 17 Nov 2026, no venue) | 250M VLA in three stages: a sentence encoder (bge, top layers fine-tuned) maps the instruction to discrete "step codes" (32-entry codebook); a planner and an actor that never see language. 27k Claude-written training paraphrases. LIBERO-Goal 91.4% (SmolVLA 82.8%), LIBERO-Para 81.1% (SmolVLA 8%, SmolVLA + paraphrase LoRA 36.5%). | **Closest to the code input**: language reaches the policy only through codes from a sentence encoder. Differences: a new architecture trained from scratch with 27k paraphrases vs our minimal change to SmolVLA (frozen LaBSE, small adapter, English-only data); no multilingual, no typo/noise tests, one policy, no front-ends. Its LIBERO-Para result is far above our code input (51.5%): must be stated. It cites a "lookup-table" argument: a 0.5M-parameter policy with 40 task identifiers reaches 95.8% on LIBERO (source not yet checked), i.e. LIBERO language is close to a task ID. |
+| What Can One Sentence Fix? (Kwon et al., arXiv 2608.29967) | Human correction sentence -> GPT-5 mini -> additive action bias on a frozen OpenVLA-OFT / pi0.5; LIBERO and a real xArm7. | Not instruction robustness (execution corrections); cite at most in passing. |
+| Audio-language-action, direct speech conditioning (arXiv 2610.33866, late-breaking) | Frozen Whisper encoder as the policy input; held-out accents. | Related to the speech/noise angle; no ASR-noise test. |
+
+Consequences for the write-up: (1) position the code input against CoBoVLA (minimal change, multilingual zero-shot,
+noise; theirs is better on English paraphrases); (2) the "LIBERO language is almost a task ID" point supports the
+scope statement for the front-ends (closed task list) and has to be addressed, not hidden; (3) still no paper found
+with multilingual zero-shot transfer through a frozen encoder, the typo collapse across policies, or a cascade.

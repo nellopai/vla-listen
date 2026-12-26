@@ -181,7 +181,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3.5-4B")
     ap.add_argument("--quant", choices=["none", "4bit"], default="none")
-    ap.add_argument("--candidates", choices=["all", "goal"], default="all")
+    ap.add_argument("--candidates", choices=["all", "goal", "libero"], default="all",
+                    help="all: the 40 training sentences; goal: the scene's 10; libero (step 12): the 40 plus the "
+                         "LIBERO-90 sentences, 112 distinct")
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--latency", action="store_true")
@@ -201,6 +203,8 @@ def main():
     train = json.loads(Path("data/instructions/libero_train.json").read_text())
     goal = train["libero_goal"]
     cands = goal if args.candidates == "goal" else [s for suite in train.values() for s in suite]
+    if args.candidates == "libero":  # step 12: more candidates (LIBERO-90 sentences not among the 40)
+        cands += [s for s in dict.fromkeys(json.loads(Path("data/instructions/libero90.json").read_text())) if s not in cands]
     t0 = time.perf_counter()
     if args.backend == "llamacpp":  # the server holds the model; load time not measured here
         tok, model, args.device = AutoTokenizer.from_pretrained(args.model), LlamaServer(args.server, not args.no_cache), "cpu"
