@@ -1858,5 +1858,501 @@
    "chosen": "pick up the orange juice and place it in the basket",
    "correct": true
   }
+ ],
+ "lookup_de2": [
+  {
+   "task": 0,
+   "test": "kannst du bitte die mittlere Schublade des Schranks öffnen?",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "stell bitte die Schüssel auf den Herd",
+   "chosen": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "könntest du die Weinflasche oben auf den Schrank stellen?",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "öffne bitte die oberste Schublade und tu die Schüssel hinein",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "kannst du die Schüssel oben auf den Schrank stellen?",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "könntest du den Teller nach vorne vor den Herd schieben?",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "leg bitte den Frischkäse in die Schüssel",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "kannst du bitte den Herd anmachen?",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "stell die Schüssel bitte auf den Teller",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "könntest du die Weinflasche ins Flaschenregal stellen?",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_de3": [
+  {
+   "task": 0,
+   "test": "die mittlere Schublade vom Schrank aufmachen",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "die Schüssel soll auf den Herd",
+   "chosen": "pick up the milk and place it in the basket",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "die Weinflasche soll ganz oben auf den Schrank",
+   "chosen": "put the wine bottle on the rack",
+   "correct": false
+  },
+  {
+   "task": 3,
+   "test": "mach die oberste Schublade auf und pack die Schüssel rein",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "die Schüssel oben auf dem Schrank abstellen",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": false
+  },
+  {
+   "task": 5,
+   "test": "den Teller nach vorn an den Herd schieben",
+   "chosen": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "correct": false
+  },
+  {
+   "task": 6,
+   "test": "den Frischkäse in die Schüssel packen",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "Herd an, bitte",
+   "chosen": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "die Schüssel auf dem Teller abstellen",
+   "chosen": "push the plate to the front of the stove",
+   "correct": false
+  },
+  {
+   "task": 9,
+   "test": "die Flasche Wein kommt ins Regal",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": false
+  }
+ ],
+ "lookup_it2": [
+  {
+   "task": 0,
+   "test": "puoi aprire il cassetto centrale dell'armadio, per favore?",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "metti la ciotola sui fornelli, per favore",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "potresti mettere la bottiglia di vino sopra l'armadio?",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "apri il cassetto più in alto e mettici dentro la ciotola, per favore",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "puoi mettere la ciotola sopra l'armadio?",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "potresti spostare il piatto davanti ai fornelli?",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "metti il formaggio cremoso nella ciotola, per favore",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "puoi accendere i fornelli?",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "per favore, metti la ciotola sul piatto",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "potresti mettere la bottiglia di vino nella rastrelliera?",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "lookup_it3": [
+  {
+   "task": 0,
+   "test": "il cassetto di mezzo dell'armadio, aprilo",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "la ciotola va sul fornello",
+   "chosen": "put both the alphabet soup and the tomato sauce in the basket",
+   "correct": false
+  },
+  {
+   "task": 2,
+   "test": "la bottiglia di vino va messa in cima all'armadio",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "bisogna aprire il cassetto più alto e metterci la ciotola",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "sistema la ciotola in cima all'armadio",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "sposta il piatto verso la parte anteriore dei fornelli",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "il formaggio cremoso finisce nella ciotola",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "il fornello va acceso",
+   "chosen": "turn on the stove and put the moka pot on it",
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "la ciotola sopra il piatto, appoggiala lì",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "la bottiglia va sul portabottiglie",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_de2": [
+  {
+   "task": 0,
+   "test": "kannst du bitte die mittlere Schublade des Schranks öffnen?",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "stell bitte die Schüssel auf den Herd",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "könntest du die Weinflasche oben auf den Schrank stellen?",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "öffne bitte die oberste Schublade und tu die Schüssel hinein",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "kannst du die Schüssel oben auf den Schrank stellen?",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "könntest du den Teller nach vorne vor den Herd schieben?",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "leg bitte den Frischkäse in die Schüssel",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "kannst du bitte den Herd anmachen?",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "stell die Schüssel bitte auf den Teller",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "könntest du die Weinflasche ins Flaschenregal stellen?",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_de3": [
+  {
+   "task": 0,
+   "test": "die mittlere Schublade vom Schrank aufmachen",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "die Schüssel soll auf den Herd",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "die Weinflasche soll ganz oben auf den Schrank",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "mach die oberste Schublade auf und pack die Schüssel rein",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "die Schüssel oben auf dem Schrank abstellen",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "den Teller nach vorn an den Herd schieben",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "den Frischkäse in die Schüssel packen",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "Herd an, bitte",
+   "chosen": null,
+   "correct": false
+  },
+  {
+   "task": 8,
+   "test": "die Schüssel auf dem Teller abstellen",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "die Flasche Wein kommt ins Regal",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_it2": [
+  {
+   "task": 0,
+   "test": "puoi aprire il cassetto centrale dell'armadio, per favore?",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "metti la ciotola sui fornelli, per favore",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "potresti mettere la bottiglia di vino sopra l'armadio?",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "apri il cassetto più in alto e mettici dentro la ciotola, per favore",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "puoi mettere la ciotola sopra l'armadio?",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "potresti spostare il piatto davanti ai fornelli?",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "metti il formaggio cremoso nella ciotola, per favore",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "puoi accendere i fornelli?",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "per favore, metti la ciotola sul piatto",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "potresti mettere la bottiglia di vino nella rastrelliera?",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
+ ],
+ "llm_it3": [
+  {
+   "task": 0,
+   "test": "il cassetto di mezzo dell'armadio, aprilo",
+   "chosen": "open the middle drawer of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 1,
+   "test": "la ciotola va sul fornello",
+   "chosen": "put the bowl on the stove",
+   "correct": true
+  },
+  {
+   "task": 2,
+   "test": "la bottiglia di vino va messa in cima all'armadio",
+   "chosen": "put the wine bottle on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 3,
+   "test": "bisogna aprire il cassetto più alto e metterci la ciotola",
+   "chosen": "open the top drawer and put the bowl inside",
+   "correct": true
+  },
+  {
+   "task": 4,
+   "test": "sistema la ciotola in cima all'armadio",
+   "chosen": "put the bowl on top of the cabinet",
+   "correct": true
+  },
+  {
+   "task": 5,
+   "test": "sposta il piatto verso la parte anteriore dei fornelli",
+   "chosen": "push the plate to the front of the stove",
+   "correct": true
+  },
+  {
+   "task": 6,
+   "test": "il formaggio cremoso finisce nella ciotola",
+   "chosen": "put the cream cheese in the bowl",
+   "correct": true
+  },
+  {
+   "task": 7,
+   "test": "il fornello va acceso",
+   "chosen": "turn on the stove",
+   "correct": true
+  },
+  {
+   "task": 8,
+   "test": "la ciotola sopra il piatto, appoggiala lì",
+   "chosen": "put the bowl on the plate",
+   "correct": true
+  },
+  {
+   "task": 9,
+   "test": "la bottiglia va sul portabottiglie",
+   "chosen": "put the wine bottle on the rack",
+   "correct": true
+  }
  ]
 }

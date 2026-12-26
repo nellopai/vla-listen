@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4802.40it/s]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:16<01:16, 76.66s/it]Fetching 2 files: 100%|██████████| 2/2 [01:17<00:00, 32.25s/it]Fetching 2 files: 100%|██████████| 2/2 [01:17<00:00, 38.92s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:50,  3.85it/s]Loading weights:   6%|▌         | 24/426 [00:00<00:04, 84.13it/s]Loading weights:  11%|█         | 45/426 [00:00<00:03, 125.05it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:01, 177.49it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:01, 188.10it/s]Loading weights:  30%|██▉       | 126/426 [00:00<00:01, 215.29it/s]Loading weights:  35%|███▌      | 150/426 [00:00<00:01, 212.57it/s]Loading weights:  41%|████      | 173/426 [00:01<00:01, 208.76it/s]Loading weights:  47%|████▋     | 200/426 [00:01<00:01, 222.20it/s]Loading weights:  53%|█████▎    | 224/426 [00:01<00:00, 225.98it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:00, 228.56it/s]Loading weights:  64%|██████▍   | 273/426 [00:01<00:00, 229.98it/s]Loading weights:  70%|██████▉   | 297/426 [00:01<00:00, 229.95it/s]Loading weights:  75%|███████▌  | 321/426 [00:01<00:00, 223.22it/s]Loading weights:  83%|████████▎ | 352/426 [00:01<00:00, 247.79it/s]Loading weights:  89%|████████▉ | 379/426 [00:01<00:00, 254.15it/s]Loading weights:  96%|█████████▌| 410/426 [00:01<00:00, 267.70it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 210.64it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+/home/sysgen/pusht-vla-run/miniconda3/envs/libero/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+lookup_de2             correct 7/10, refused 0/10
+   1: 'stell bitte die Schüssel auf den Herd' -> 'put the white mug on the left plate and put the yellow and white mug on the right plate'
+   2: 'könntest du die Weinflasche oben auf den Schrank stellen?' -> 'put the wine bottle on the rack'
+   7: 'kannst du bitte den Herd anmachen?' -> 'pick up the milk and place it in the basket'
+lookup_de3             correct 3/10, refused 0/10
+   1: 'die Schüssel soll auf den Herd' -> 'pick up the milk and place it in the basket'
+   2: 'die Weinflasche soll ganz oben auf den Schrank' -> 'put the wine bottle on the rack'
+   4: 'die Schüssel oben auf dem Schrank abstellen' -> 'open the top drawer and put the bowl inside'
+   5: 'den Teller nach vorn an den Herd schieben' -> 'put the white mug on the left plate and put the yellow and white mug on the right plate'
+   7: 'Herd an, bitte' -> 'put the white mug on the left plate and put the yellow and white mug on the right plate'
+   8: 'die Schüssel auf dem Teller abstellen' -> 'push the plate to the front of the stove'
+   9: 'die Flasche Wein kommt ins Regal' -> 'put the wine bottle on top of the cabinet'
+lookup_it2             correct 10/10, refused 0/10
+lookup_it3             correct 8/10, refused 0/10
+   1: 'la ciotola va sul fornello' -> 'put both the alphabet soup and the tomato sauce in the basket'
+   7: 'il fornello va acceso' -> 'turn on the stove and put the moka pot on it'
+llm_de2                correct 10/10, refused 0/10
+llm_de3                correct 9/10, refused 1/10
+   7: 'Herd an, bitte' -> None
+llm_it2                correct 10/10, refused 0/10
+llm_it3                correct 10/10, refused 0/10
