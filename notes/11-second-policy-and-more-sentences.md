@@ -44,3 +44,6 @@ LIBERO-Plus model).
 - German/Italian, 3 sets: code input 61.4 / 57.9 (set 1 alone was 63.2 / 57.3); translation-trained 38.5 / 27.4;
   LLM front-end 86.4 / 85.3; lookup 41.2 / 70.1 (it varies most between sets: 23.6-59.6 German).
 - Token for the gated PaliGemma tokenizer on the remote: to be revoked by the author now that the runs are done.
+
+**Token (2026-12-26):** the Hugging Face read token used for the gated PaliGemma tokenizer was revoked by the author
+after the π0.5 runs, and the login was removed from the remote (`hf auth logout`).

@@ -145,6 +145,11 @@ def sets(split, goal):
         s["dev_it"] = [(r["task"], r["it"], "valid") for r in tr]
         inv = json.loads(Path("data/instructions/nonsense.json").read_text())["dev"]
         inv += json.loads(Path("data/instructions/ambiguous_dev.json").read_text())["dev"]  # prompt v4 tuning
+    elif split == "mt":  # step 13: LIBERO-Para test, machine-translated with OPUS-MT (make_mt_sets.py)
+        for lang in ("de", "it", "fr", "zh"):
+            rows = json.loads(Path(f"data/instructions/mt/libero_para_test_{lang}.json").read_text())
+            s[f"mt_lp_{lang}"] = [(r["task"], r["text"], "valid") for r in rows]
+        inv = json.loads(Path("data/instructions/nonsense.json").read_text())["test"]
     else:
         for name in ("para1", "para2", "para3", "de", "it", "fr1", "fr2", "fr3", "zh1", "zh2", "zh3"):
             d = json.loads(Path(f"data/instructions/sets/{name}.json").read_text())
@@ -184,7 +189,7 @@ def main():
     ap.add_argument("--candidates", choices=["all", "goal", "libero"], default="all",
                     help="all: the 40 training sentences; goal: the scene's 10; libero (step 12): the 40 plus the "
                          "LIBERO-90 sentences, 112 distinct")
-    ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test", "mt"], default="dev")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--latency", action="store_true")
     ap.add_argument("--answer", choices=["number", "text"], default="number")
