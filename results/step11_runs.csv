@@ -1,0 +1,57 @@
+policy,set,pc_success
+"SmolVLA, LIBERO-Plus",training sentence,87.2
+"SmolVLA, LIBERO-Plus",empty,0.4
+"SmolVLA, LIBERO-Plus",English paraphrases,21.5
+"SmolVLA, LIBERO-Plus",German,0.5
+"SmolVLA, LIBERO-Plus",Italian,0.0
+"SmolVLA, LIBERO-Plus",French,0.0
+"SmolVLA, LIBERO-Plus",Chinese,0.3
+"SmolVLA, LIBERO-Plus",typos,12.9
+"SmolVLA, LIBERO-Plus",speech style,11.2
+"SmolVLA, LIBERO-Plus",both,1.1
+pi0.5,training sentence,95.2
+pi0.5,empty,9.2
+pi0.5,English paraphrases,40.3
+pi0.5,German,5.1
+pi0.5,Italian,10.1
+pi0.5,French,9.5
+pi0.5,Chinese,7.9
+pi0.5,typos,64.0
+pi0.5,speech style,79.6
+pi0.5,both,45.9
+"SmolVLA, LIBERO-Plus + LLM front-end",training sentence,
+"SmolVLA, LIBERO-Plus + LLM front-end",empty,
+"SmolVLA, LIBERO-Plus + LLM front-end",English paraphrases,84.7
+"SmolVLA, LIBERO-Plus + LLM front-end",German,83.7
+"SmolVLA, LIBERO-Plus + LLM front-end",Italian,82.1
+"SmolVLA, LIBERO-Plus + LLM front-end",French,87.2
+"SmolVLA, LIBERO-Plus + LLM front-end",Chinese,87.2
+"SmolVLA, LIBERO-Plus + LLM front-end",typos,87.2
+"SmolVLA, LIBERO-Plus + LLM front-end",speech style,87.2
+"SmolVLA, LIBERO-Plus + LLM front-end",both,83.7
+pi0.5 + LLM front-end,training sentence,
+pi0.5 + LLM front-end,empty,
+pi0.5 + LLM front-end,English paraphrases,92.1
+pi0.5 + LLM front-end,German,91.6
+pi0.5 + LLM front-end,Italian,91.9
+pi0.5 + LLM front-end,French,95.2
+pi0.5 + LLM front-end,Chinese,94.9
+pi0.5 + LLM front-end,typos,95.2
+pi0.5 + LLM front-end,speech style,94.9
+pi0.5 + LLM front-end,both,91.3
+original model,German (3 sets),0.1
+original model,Italian (3 sets),0.3
+paraphrase-trained,German (3 sets),0.4
+paraphrase-trained,Italian (3 sets),3.6
+encoder model,German (3 sets),61.4
+encoder model,Italian (3 sets),57.9
+translation-trained,German (3 sets),38.5
+translation-trained,Italian (3 sets),27.4
+LLM front-end,German (3 sets),86.4
+LLM front-end,Italian (3 sets),85.3
+lookup front-end,German (3 sets),41.2
+lookup front-end,Italian (3 sets),70.1
+"SmolVLA, LIBERO-Plus",German (3 sets),0.5
+"SmolVLA, LIBERO-Plus",Italian (3 sets),0.0
+pi0.5,German (3 sets),5.1
+pi0.5,Italian (3 sets),10.1

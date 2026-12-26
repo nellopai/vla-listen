@@ -6,6 +6,9 @@
 set -euo pipefail
 COND=$1; N=${2:-50}; GPU=${3:-0}; TASKS=${4:-}; FILE=${5:-}
 POLICY=${POLICY:-lerobot/smolvla_libero}; PREFIX=${PREFIX:-}
+# camera keys: SmolVLA checkpoints expect camera1/camera2; step 11: pi05-libero uses the simulator's names (RENAME='{}')
+EXTRA=${EXTRA:-}  # extra lerobot-eval arguments, e.g. EXTRA=--policy.compile_model=false (pi05: no 10-min compile)
+RENAME=${RENAME:-'{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}'}
 SUITE=${SUITE:-libero_goal}; export SUITE  # step 8: libero_object (no-harm check, original instructions only)
 CONDA=${CONDA_SH:-~/miniconda3/etc/profile.d/conda.sh}
 source "$CONDA"; conda activate libero
@@ -19,5 +22,5 @@ python scripts/eval/eval_instructions.py "${SEL[@]}" --policy.path=$POLICY \
   --env.type=libero --env.task=$SUITE ${TASKS:+--env.task_ids=$TASKS} \
   --eval.n_episodes=$N --eval.batch_size=25 --eval.use_async_envs=true \
   --policy.device=cuda --seed=1000 \
-  --rename_map='{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}' \
-  --output_dir=$OUT 2>&1 | tee outputs/logs/$TAG.log
+  --rename_map="$RENAME" \
+  --output_dir=$OUT $EXTRA 2>&1 | tee outputs/logs/$TAG.log

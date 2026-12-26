@@ -1,6 +1,8 @@
 """Step 10: the two front-ends (LLM front-end, lookup front-end) on the step-9 sets, for measured rollouts.
 
-Usage: python scripts/text_fixes/make_frontend_sets.py      (env llm; laptop GPU, no simulator)
+Usage: python scripts/text_fixes/make_frontend_sets.py [--sets de2 de3 it2 it3]      (env llm or the remote llmvenv)
+  --sets: only these sets (step 11: the new German/Italian Goal sets); tasks.json and mapping.json are merged, not
+  overwritten.
 
 Sets: noisy Goal instructions (noise1-3, three draws each: typos, speech style, both) and the Spatial/Object
 translations (spatial_/object_ de, fr, zh). Front-ends exactly as in steps 5A/5B, all 40 LIBERO training sentences
@@ -12,6 +14,7 @@ tasks only), tasks.json = {<front-end>_<set>: [accepted task ids]} for the run q
 sentence: chosen sentence, correct = the target task's own training sentence of that suite).
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -30,9 +33,14 @@ OUT = Path("data/instructions/frontend_sets")
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sets", nargs="*", help="set names in data/instructions/sets (default: the step-10 sets)")
+    names = ap.parse_args().sets
+    sets = {n: ("libero_" + n.split("_")[0] if n.startswith(("spatial_", "object_")) else "libero_goal")
+            for n in names} if names else SETS
     train = json.loads(Path("data/instructions/libero_train.json").read_text())
     cands = [s for suite in train.values() for s in suite]
-    data = {n: json.loads(Path(f"data/instructions/sets/{n}.json").read_text()) for n in SETS}
+    data = {n: json.loads(Path(f"data/instructions/sets/{n}.json").read_text()) for n in sets}
     picks = {}
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -53,10 +61,11 @@ def main():
             picks[f"llm_{n}"][i] = None if idx is None else cands[idx]
 
     OUT.mkdir(parents=True, exist_ok=True)
-    tasks, mapping = {}, {}
+    old = lambda f: json.loads((OUT / f).read_text()) if names and (OUT / f).exists() else {}  # noqa: E731
+    tasks, mapping = old("tasks.json"), old("mapping.json")
     for key, p in picks.items():
         n = key.split("_", 1)[1]
-        target = train[SETS[n]]
+        target = train[sets[n]]
         acc = {i: v for i, v in sorted(p.items(), key=lambda kv: int(kv[0])) if v is not None}
         (OUT / f"{key}.json").write_text(json.dumps(acc, indent=1, ensure_ascii=False) + "\n")
         tasks[key] = [int(i) for i in acc]

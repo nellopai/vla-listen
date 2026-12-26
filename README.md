@@ -30,6 +30,9 @@ compare cheap fixes on the text side, with three training seeds and paired signi
   style to 4-6% (three random draws). The encoder input keeps 44-46% (+38 points); the LLM front-end restores
   87-90%. Training on German/Italian translations does not transfer to French/Chinese (~4%); the encoder input
   does (54-66%).
+- **The problem is not specific to one checkpoint:** SmolVLA trained on LIBERO-Plus (varied instructions) is as
+  brittle (0-1% in other languages, 21% on paraphrases), and pi0.5 (~3B) is more robust to typos but still 5-10%
+  in other languages. The same LLM front-end, untouched, brings both to 82-95%.
 - **A cascade keeps the LLM's accuracy at about half the cost:** the lookup answers when it is confident, the LLM
   only otherwise. As good as the LLM alone on every set, better on LIBERO-Para (78% vs 69% correct). Smaller LLMs
   (2B, 0.8B) do not work: 4B is the minimum.
@@ -78,6 +81,7 @@ Latency of the text-side fixes is measured on the laptop.
 - **Also done:** encoder variants and LIBERO-Object (step 8); other suites, noisy input and what the robot does instead
   (step 9); LLM on the laptop CPU.
 - **Also done:** step 10, noise over three draws, front-ends on noise and other suites, cascade, smaller LLMs.
+- **Also done:** step 11, two more policies (SmolVLA LIBERO-Plus, pi0.5) and three sentence sets for German and Italian.
 - **Next:** write-up.
 
 Literature and how this work relates to it: `notes/00-literature.md`. Plans, predictions and decisions per step:

@@ -321,3 +321,38 @@ of the requests reaching the LLM. Mean latency with the 4B on the laptop GPU: 48
 **Smaller LLMs** (same prompt, unchanged): correct on LIBERO-Para 4B 69.4%, 2B 39.2%, 0.8B 17.2%; German/Italian
 90 / 45 / 15%. The 4B is the smallest that works; in the cascade the 2B reaches 65.8% on LIBERO-Para and 50% on
 German/Italian.
+
+## Two more policies and more German/Italian sentences (step 11)
+
+**Other policies** (no training; LIBERO-Goal, 25 episodes per task; languages and noise: mean of 3 sets):
+`lerobot/smolvla_libero_plus` (SmolVLA trained on LIBERO-Plus, a LIBERO variant that perturbs, among other things,
+the instructions) and `lerobot/pi05-libero` (pi0.5, ~3B parameters, PaliGemma backbone).
+
+| policy | training sentence | empty | English paraphrases | German | Italian | French | Chinese | typos | speech style | both |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SmolVLA, LIBERO-Plus | 87.2 | 0.4 | 21.5 | 0.5 | 0.0 | 0.0 | 0.3 | 12.9 | 11.2 | 1.1 |
+| + LLM front-end | | | **84.7** | **83.7** | **82.1** | **87.2** | **87.2** | **87.2** | **87.2** | **83.7** |
+| pi0.5 | 95.2 | 9.2 | 40.3 | 5.1 | 10.1 | 9.5 | 7.9 | 64.0 | 79.6 | 45.9 |
+| + LLM front-end | | | **92.1** | **91.6** | **91.9** | **95.2** | **94.9** | **95.2** | **94.9** | **91.3** |
+
+Training on LIBERO-Plus does not make SmolVLA follow reworded, foreign or noisy instructions (it is as brittle as
+the original checkpoint). pi0.5 is more robust to noise (typos 64%, speech style 80%) and somewhat better on
+English paraphrases (40%), but still near 0-10% in other languages. The LLM front-end, unchanged, brings both
+policies to within 0-5 points of their training-sentence level on every set. Post hoc paired bootstrap over all
+non-English and noisy sets pooled, Holm: LIBERO-Plus model +79.4 [+78.4, +80.5], pi0.5 +60.6 [+59.3, +62.0],
+both p < 0.001. (The encoder input needs training per policy and was not tried on these two.)
+
+**German and Italian with three sentence sets each** (set 1 = step 2, 50 episodes per task; sets 2 and 3 = polite
+forms and other wording, 25 episodes per task; mean of the three sets):
+
+| | German | Italian |
+|---|---|---|
+| original model | 0.1 | 0.3 |
+| paraphrase-trained (3 seeds) | 0.4 | 3.6 |
+| **code input** (3 seeds) | **61.4** (63.2 / 65.2 / 55.7) | **57.9** (57.3 / 61.3 / 55.2) |
+| training on German/Italian translations (3 seeds) | 38.5 | 27.4 |
+| LLM front-end | 86.4 | 85.3 |
+| lookup front-end | 41.2 | 70.1 |
+
+The step-2 sentences were representative: the code input stays at ~60% on the new sets, and it beats training on
+the translations of these very languages. Per-set values: `results/step11_runs.csv`, notes/11.
